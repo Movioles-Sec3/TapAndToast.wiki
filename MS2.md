@@ -91,10 +91,10 @@ This interview structure is designed to explore the problem: **Friction and Inse
 | 7. From a security and trust perspective, what would your biggest concerns be with using an app to pay at a venue like this? (e.g., data privacy, fake apps, connection issues) | To proactively uncover potential barriers to adoption and identify the fears that the design must address.                                                                          |
 | 8. What specific feature or guarantee would make you feel 100% confident and secure using such a system to handle your payment? (e.g., seeing the charge in your bank app instantly, a clear order history) | To move from problems to solutions by asking the user to define what "secure" and "trustworthy" means to them, generating key feature requirements for the app. |
 
-#### D. Closing (1 minutes)
+### D. Closing (1 minutes)
 *   **Purpose:** To thank the interviewee and open the door for future feedback and testing.
 
 | Question                                                                                                                              | Purpose of the Question                                                                                                |
 | :------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------- |
-| 11. Is there anything else you’d like to share about your experiences with payments at busy venues that we haven’t talked about?        | To catch any final insights or important details that might not have fit into the structured questions.                |
-| 12. Thank you for your time; this has been incredibly helpful. We are in the early stages of designing a solution. Would you be willing to look at a prototype in the near future? | To show appreciation, reinforce that their input is valued, and build a list of potential users for future usability testing. |
+| 9. Is there anything else you’d like to share about your experiences with payments at busy venues that we haven’t talked about?        | To catch any final insights or important details that might not have fit into the structured questions.                |
+| 10. Thank you for your time; this has been incredibly helpful. We are in the early stages of designing a solution. Would you be willing to look at a prototype in the near future? | To show appreciation, reinforce that their input is valued, and build a list of potential users for future usability testing. |
