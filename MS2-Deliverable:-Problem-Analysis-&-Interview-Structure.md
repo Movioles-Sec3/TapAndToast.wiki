@@ -1,5 +1,3 @@
-# MS2 Deliverable: Problem Analysis & Interview Structure
-
 ## 1. Selected Problems
 
 [cite_start]This section lists the four problems selected by the group for the MS2 deliverable, as required by the course guidelines[cite: 116, 152].
