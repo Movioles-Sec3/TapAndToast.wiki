@@ -1,1 +1,1 @@
-[MS2 Deliverable](MS2-Deliverable-Problem-Analysis-Interview-Structure)
+[MS2 Deliverable: Problem Analysis & Interview Structure](MS2-Deliverable-Problem-Analysis-Interview-Structure)
