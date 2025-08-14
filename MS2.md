@@ -1,12 +1,12 @@
 ## 1. Selected Problems
 
-1.  **QR-Based Order and Entry Management for Venues:** The administrative process for sales and entry at busy bars and events is inefficient, leading to long queues, operational bottlenecks, and a poor customer experience. 
+1.  **QR-Based Order and Entry Management for Venues:** The administrative process for sales and entry at busy bars and events is inefficient, leading to long queues, operational bottlenecks, and a poor customer experience.
 
-2.  **Local Event Discovery:** People often miss out on local events like concerts, festivals, or workshops because the information is scattered and not personalized. This problem focuses on creating a centralized platform that uses user interests and location to provide a tailored guide to local happenings.
+2.  **Friction and Insecurity in High-Volume Transactions:** In high-traffic environments like festivals and nightclubs, the payment and order confirmation process is fragmented and insecure. Staff must handle cash in chaotic conditions or rely on slow point-of-sale terminals, leading to payment errors, long transaction times, and a lack of a clear, verifiable record for both the customer and the business.
 
-3.  **University Parking Management:** Finding available parking at or near the university is a constant challenge. This problem addresses the need for a real-time system to check parking availability, potentially including features like indoor navigation to a specific spot or a virtual queue.
+3.  **Degraded Attendee Experience and Engagement:** During live performances and events, attendees face a critical trade-off: either miss key moments of the event by waiting in line for refreshments or forgo purchasing altogether. The current system forces a disconnect from the primary experience, reducing overall event satisfaction and causing patrons to feel their time is not valued.
 
-4.  **Sports Group Finder:** Students lack a dedicated platform to connect with others for sports activities. This hinders community building and makes it difficult to organize games or training sessions, relying mostly on word-of-mouth.
+4.  **Lack of Real-Time Operational Data for Venue Management:** Venue operators lack real-time visibility into their sales operations during peak hours. They cannot effectively track inventory, identify sales trends as they happen, or dynamically manage staff allocation between different service points. This results in stockouts of popular items, inefficient service, and lost opportunities for revenue optimization.
 
 ---
 
