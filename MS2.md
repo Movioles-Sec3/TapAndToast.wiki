@@ -1,7 +1,5 @@
 ## 1. Selected Problems
 
-[cite_start]This section lists the four problems selected by the group for the MS2 deliverable, as required by the course guidelines[cite: 116, 152].
-
 1.  **QR-Based Order and Entry Management for Venues:** The administrative process for sales and entry at busy bars and events is inefficient, leading to long queues, operational bottlenecks, and a poor customer experience. This project aims to centralize operations through a mobile app where users order, pay, and receive a QR code for quick pickup or entry.
 
 2.  **Local Event Discovery:** People often miss out on local events like concerts, festivals, or workshops because the information is scattered and not personalized. This problem focuses on creating a centralized platform that uses user interests and location to provide a tailored guide to local happenings.
