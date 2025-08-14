@@ -1,3 +1,3 @@
-# Índice de la Wiki
+# Índice
 
 *   [MS2: Problem Analysis & Interview Structure](MS2)
