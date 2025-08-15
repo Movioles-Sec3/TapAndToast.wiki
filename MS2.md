@@ -149,6 +149,16 @@ This interview structure is designed to explore the problem: **Friction and Inse
 
 **Juan Diego:** Thanks to you for this.
 
+### 3.2 Interview (Andrés Chaparro)
+
+This summary presents the key findings from our interview with Juan Pablo Chaparro, a 25-year-old who works in Human Resources and occasionally goes out to bars. The interview was held in English.
+
+Below you will find the required 5-minute audio summary highlighting the most important segments of the conversation. As evidence, we have also provided a link to the full 10-minute interview.
+
+*   **[5-Minute Interview Summary](https://drive.google.com/file/d/1gvP1-AGvs0WjWAGjZInQybEnO9aN0zWe/view?usp=sharing)**
+*   **[Full 10-Minute Interview](https://drive.google.com/file/d/1HP_hjLe-0BA0Tl4LdBNYXDZYyTSapHmB/view?usp=sharing)**
+
+
 ## 4. "What/How/Why" Situations per Interview
 
 ### 4.1 "What/How/Why" Situations (Andrés Caballero)
