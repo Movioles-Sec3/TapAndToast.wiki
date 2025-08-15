@@ -261,6 +261,88 @@ Below you will find the required 5-minute audio summary highlighting the most im
 
 ### 3.3 Interview (Daniel Arias)
 
+### 3.4 Interview (Sergio Gonzalez)
+
+**Interviewer:** Sergio Gonzalez
+**Interviewee:** Santiago Giraldo
+
+**Sergio:** Hi, Santiago. Thanks for talking with me today. My name is Sergio. I am a system engineering student at Universidad de Los Andes. My team and I are working on a project for our mobile application development course. We want to understand how managers like you run events and how technology could help with faster decision making. This talk will take about 5 to 10 minutes. There are no right or wrong answers, just your honest opinion. Is it okay if I record this conversation?  
+
+**Santiago:** What's up, Sergio? Sure. I have no problem. You can record.  
+
+**Sergio:** Okay, we start. Can you tell me about your role and the type of events or venues you manage?  
+
+**Santiago:** Yeah, sure. Basically, I'm the operations. We have small shows with a few hundred people and big ones with more than a thousand, I think. Sometimes we also do private events and corporate parties.  
+
+**Sergio:** On a typical high traffic night, how would you describe the pace and flow of the operation from your perspective?  
+
+**Santiago:** I mean, it's very busy, like nonstop. Mainly because people are coming in, bars are full, security is checking everyone, and I'm walking around trying to solve problems as they come up. There's a lot happening at the same for a long time.  
+
+**Sergio:** During that event, what information do you actually monitor to make sure everything is going smoothly?  
+
+**Santiago:** I look at sales at the bars, like stock levels of drinks and how long the lines are. But I think I also check if there are any security issues.  
+
+**Sergio:** How do you currently access or receive that information?  
+
+**Santiago:** Mostly people tell me by radio or send me messages on WhatsApp. I mean, for sales, I usually have to go to the bar and look at the POS system myself.  
+
+**Sergio:** And how frequently is this information updated during the event?  
+
+**Santiago:** It depends. If the staff remember, I get updates maybe every 10 or 15 minutes, but sometimes I don't hear anything until there's a problem.  
+
+**Sergio:** Could you share a situation where you had to make an important decision without having real time data?  
+
+**Santiago:** Sure. I got a lot. Last month, one of the bars ran out of the most popular beer, so I didn't know until about 20 minutes later. By then, customers had left the line. And eventually, we lost some sales. But if I had known right away, I could have sent more stock from another bar.  
+
+**Sergio:** Where do you see the biggest operational bottlenecks during peak times? Why do you think they occur?  
+
+**Santiago:** No, at the same bar, for sure. It's the first one people see, so they all go there. Even if other bars have shorter lines, they stick to that one.  
+
+**Sergio:** How do you currently detect issues like a stock shortage or excessive queue times?  
+
+**Santiago:** Someone calls me on the radio, or I see it when I walk past, but it's not instant.  
+
+**Sergio:** When you decide to reallocate staff between service points, what information do you base that on?  
+
+**Santiago:** Mostly on what I see with my own eyes or what I hear from other staff.  
+
+**Sergio:** How do you track inventory during the event, especially for high demand items?  
+
+**Santiago:** Staff sometimes count drinks quickly and tell me if we are low. But they're busy. They're busy serving customers, so they can't do it often.  
+
+**Sergio:** At the end of the night, how difficult is it to reconcile sales with what was actually served?  
+
+**Santiago:** It takes time. We check the POS numbers, cash, and the stock left. Sometimes the numbers don't match and we have to check again.  
+
+**Sergio:** Imagine you had a live dashboard showing sales per minute, stock alerts, queue times, and staff positions. Which of these would be the most valuable to you?  
+
+**Santiago:** Definitely stock alerts and queue times. Those help me to act before a problem gets too big.  
+
+**Sergio:** How would you prefer to receive this information? A fixed screen in the office, a mobile app, push notifications, or periodic summaries?  
+
+**Santiago:** I think mobile app with notifications. I'm always moving during events.  
+
+**Sergio:** What would make you distrust or stop using such a dashboard?  
+
+**Santiago:** I think if the data is slow or wrong, if I make a decision based on bad info, I wouldn't trust it again.  
+
+**Sergio:** How would you measure the success of a real-time operational data system in your venue?  
+
+**Santiago:** Oh, of course. If lines are shorter, stock never runs out, and we sell more during the busy hours.  
+
+**Sergio:** Is there anything I haven't asked that would be crucial for improving real-time decision-making during events?  
+
+**Santiago:** It should work with the POS and the inventory systems we already have. If it's too hard to use, staff won't want to use it.  
+
+**Sergio:** We are working on potential solutions. Would you be open to testing a prototype when it's ready?  
+
+**Santiago:** Yes, of course. I'd be happy to test it.  
+
+**Sergio:** Perfect, Santiago. Thank you so much for your time and for sharing your experience. This will help us a lot in our project.  
+
+**Santiago:** You're welcome. There's no problem. Good luck with the project.  
+
+
 ## 4. "What/How/Why" Situations per Interview
 
 ### 4.1 "What/How/Why" Situations (Andrés Caballero)
