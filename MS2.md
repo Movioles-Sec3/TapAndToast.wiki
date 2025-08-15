@@ -261,6 +261,62 @@ Below you will find the required 5-minute audio summary highlighting the most im
 
 ### 3.3 Interview (Daniel Arias)
 
+[Full Interview](https://drive.google.com/file/d/1aaA58624kkCkqCGz2V_Kgo9o_uwA-Nr9/view?usp=drive_link)
+
+**Interviewer:** Daniel Arias
+**Interviewee:** Sebastián, frecuent concert attendee.
+
+[English Transcript]
+**Daniel**: Hello Sebastian, thank you for giving me a few minutes of your time for this interview. My name is Daniel, I'm taking a course on movile app development. Along with my team we are looking to comprehend how we can take the experience to the next level in concerts and live events. We would like to have your vision as someone who frecuents these types of events. There are no right or wrong answers, we just want to see how you would describe the experience and your opinion on this issue. For starters, would you allow me to record this interview with academic purposes?
+
+**Sebastian**: Hi, sure, there is no problem.
+
+**Daniel**: Thanks, first of all, could you please tell me about the last concert, festival or live event you have been to?
+
+**Sebastian**: Yes, it was a concert on the MedPlus, an american singer, and I had a seat for this one, more on the "normal" side. 
+
+**Daniel**: Okay, which part of the event did you enjoy the most? And why?
+
+**Sebastian**: I believe between the middle and the end, when the show's energy was at it's maximum, I would say.
+
+**Daniel**: Great, and during the event did you ever consider buying food or beverages? What did you think about that? If you did have such an idea. 
+
+**Sebastian**: Yeah, I actually brougth food to the event but had to throw it away before entering as the did not allow food entry, so later on I did get hungry as we waited for long, about four hours was the whole event, and truthfully I did not consider buying food as... I just did not consider it. 
+
+**Daniel**: Could you describe how it feels when you have to decide between staying in the live event or having to leave for a bit to buy something?
+
+**Sebastian**: Honestly, I would not like to be in that situation, as you do get hungry close to the middle or nearing the end, but I don't think it's worth it to miss a section or well a small bit of the event for that.
+
+**Daniel**: Have you ever made the decision to go and purchase something? And have you missed an important part of the event for that reason?
+
+**Sebastian**: Precisely in this last one not really, however to another one I went, we were in plateau, as that sector doesn't have seats and you move more, the thirst started to be a problem and we couldn't leave as we would miss the show or even lose our spot and we had to go through a lot of people.
+
+**Daniel**: And how did that situation affect your overall impression of the event?
+
+**Sebastian**: In general it was great, but it would have been way better if we had water at least, as were way to thirsty and hot. 
+
+**Daniel**: Perfect, now imagine there is a system which allows you to order your food and beverages from your phone, and notifies you when it is ready and you don't lose too much of your time waiting in line and ordering. What would yo think of this tool?
+
+**Sebastian**: Yeah, it would be great to not miss much of the event, it would be plenty useful.
+
+**Daniel**: Great, in which ways do you think this could improve your time at the event? Do you think this app could have barriers or be harmful to other aspects?
+
+**Sebastian**: Rigth now I don't really see any problem with it, no barriers I think.
+
+**Daniel**: What features of the app do you think are needed for you to feel it values your time and tries to really shorten the time you are away?
+
+**Sebastian**: It would need for payment to be electronic in some way, not only cash, as that transaction time can be saved if done through the app. I would also like, I don't know if it's possible, for it to have a kind of delivery service, maybe for an extra tariff, and they bring it ti your seat. 
+
+**Daniel**: Of course, finally, about your last experiences on these events, what do you think aditionally needs to be improved?
+
+**Sebastian**: I would say leaving the event, as leaving your parking is always way too slow and even you have to leave before the event really ends to not be stuck in a traffic jam.
+
+**Daniel**: Thank you so much for your time, we are working to bring a solution to this issue. If we do go ahead with the app would you be inclined to help with the testing of the prototype?
+
+**Sebastian**: Yes, of course, no problem. 
+
+**Daniel**: Again, thank you so much, hope you have a good day. 
+
 ### 3.4 Interview (Sergio Gonzalez)
 - <a href="https://drive.google.com/file/d/1vITgHVgS33EkGZuhAuf0Ady627tZGw-W/view?usp=sharing" target="_blank">Shortened Interview (4:59)</a>
 - <a href="https://drive.google.com/file/d/1Ud5L68zb6_0ZWqapr8JrW_NzTiLfycV3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Full Interview (6:45)</a>
