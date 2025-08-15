@@ -267,6 +267,7 @@ Below you will find the required 5-minute audio summary highlighting the most im
 **Interviewee:** Sebastián, frecuent concert attendee.
 
 [English Transcript]
+
 **Daniel**: Hello Sebastian, thank you for giving me a few minutes of your time for this interview. My name is Daniel, I'm taking a course on movile app development. Along with my team we are looking to comprehend how we can take the experience to the next level in concerts and live events. We would like to have your vision as someone who frecuents these types of events. There are no right or wrong answers, we just want to see how you would describe the experience and your opinion on this issue. For starters, would you allow me to record this interview with academic purposes?
 
 **Sebastian**: Hi, sure, there is no problem.
