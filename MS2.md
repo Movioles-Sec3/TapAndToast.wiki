@@ -96,6 +96,50 @@ This interview structure is designed to explore the problem: **Friction and Inse
 | 9. Is there anything else you’d like to share about your experiences with payments at busy venues that we haven’t talked about? | To catch any final insights or important details that might not have fit into the structured questions. |
 | 10. Thank you for your time; this has been incredibly helpful. We are in the early stages of designing a solution. Would you be willing to look at a prototype in the near future? | To show appreciation, reinforce that their input is valued, and build a list of potential users for future usability testing. |
 
+### 2.3 Interview Structure (Daniel Arias)
+
+This interview structure is designed to explore the problem: Degraded Attendee Experience and Engagement. The goal is to understand how attendees perceive the tradeoffs they make during live performances when deciding whether to stay engaged with the event or leave their spot to purchase refreshments, and to uncover how these tradeoffs affect their satisfaction, connection to the event, and overall sense of value.
+
+**Interview Title:** Balancing Enjoyment and Access at Live Events
+**Interviewer:** Daniel Arias 
+**General Objective:** To uncover how attendees experience interruptions, lost moments, or disengagement during live performances and events when they need to purchase food or drinks, in order to validate the need for a solution that minimizes disruption and enhances continuous engagement.
+
+**Introduction & Warm-up**
+* **Purpose:** Build rapport, create comfort, and place the interviewee in the event context.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 1. Could you tell me about the last concert, festival, or live event you attended? | To set the scene and recall a vivid, real experience in the interviewee’s memory. |
+| 2. What was the part of the event you enjoyed the most? Why? | To highlight what matters most to attendees and what they value in the experience. |
+
+**Problem Exploration & Current Process**
+* **Purpose:** Map the attendee journey, identify the friction between event enjoyment and accessing refreshments, and understand its emotional impact.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 3. During that event, did you ever consider getting food or drinks? What went through your mind at that moment? | To uncover the thought process and hesitation before leaving the event moment, if they did. |
+| 4.Can you describe how it feels when you have to decide between staying engaged in the show or stepping away to get something? | To capture the emotional tradeoff and frustration of missing part of the experience. |
+| 5. Have you ever missed a key moment because you were away buying? How did that affect your overall impression of the event? | To gather strong anecdotes that illustrate the cost of disengagement. |
+| 6. If you chose not to leave your spot, how did that decision impact your comfort and satisfaction with the event? | To understand the other choice, the sacrifices attendees make when they don’t get refreshments. |
+
+**Proposed Solution Validation**
+* **Purpose:** Test openness to solutions that let attendees stay connected to the event while still accessing purchases.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 7. Imagine a system where you could order food or drinks from your phone and get notified when it’s ready for pickup, so you don’t have to wait in line or miss the show. What’s your reaction to that?| To test initial resonance of the solution concept with their frustrations. |
+| 8. In what ways would this improve your event experience? And do you see any drawbacks or concerns with it? | To capture perceived benefits and possible barriers. |
+| 9. What features would make you feel that the app values your time and keeps you connected to the event? | To define the functional expectations and must-haves from the attendee’s perspective. |
+
+**Closing**
+* **Purpose:** Wrap up, capture extra insights, and invite them to remain engaged for future feedback.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 10. Is there anything else about your past experiences at events that you think could be improved to help you feel more present and valued as an attendee? | To surface insights beyond refreshments that might inform broader engagement solutions. |
+| 11. Thank you so much for your time. We’re working on potential solutions to enhance event engagement. Would you be open to testing a prototype in the future? | To show gratitude and establish potential participants for user testing. |
+
+
 ## 3. Audio Summary and Interviews
 
 ### 3.1 Interview (Andrés Caballero)
