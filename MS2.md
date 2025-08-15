@@ -262,6 +262,8 @@ Below you will find the required 5-minute audio summary highlighting the most im
 ### 3.3 Interview (Daniel Arias)
 
 ### 3.4 Interview (Sergio Gonzalez)
+- [Shortened Interview (4:59)](https://drive.google.com/file/d/1vITgHVgS33EkGZuhAuf0Ady627tZGw-W/view?usp=sharing)
+- [Full Interview (6:45)](https://drive.google.com/file/d/1Ud5L68zb6_0ZWqapr8JrW_NzTiLfycV3/view?usp=sharing)
 
 **Interviewer:** Sergio Gonzalez
 **Interviewee:** Santiago Giraldo
