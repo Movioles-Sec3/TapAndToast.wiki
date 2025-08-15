@@ -2,15 +2,10 @@
 
 ## 1. Selected Problems
 
-[cite_start]This section lists the four problems selected by the group for the MS2 deliverable, as required by the course guidelines[cite: 116, 152].
-
-1.  **QR-Based Order and Entry Management for Venues:** The administrative process for sales and entry at busy bars and events is inefficient, leading to long queues, operational bottlenecks, and a poor customer experience. This project aims to centralize operations through a mobile app where users order, pay, and receive a QR code for quick pickup or entry.
-
-2.  **Local Event Discovery:** People often miss out on local events like concerts, festivals, or workshops because the information is scattered and not personalized. This problem focuses on creating a centralized platform that uses user interests and location to provide a tailored guide to local happenings.
-
-3.  **University Parking Management:** Finding available parking at or near the university is a constant challenge. This problem addresses the need for a real-time system to check parking availability, potentially including features like indoor navigation to a specific spot or a virtual queue.
-
-4.  **Sports Group Finder:** Students lack a dedicated platform to connect with others for sports activities. This hinders community building and makes it difficult to organize games or training sessions, relying mostly on word-of-mouth.
+1.  **QR-Based Order and Entry Management for Venues:** The administrative process for sales and entry at busy bars and events is inefficient, leading to long queues, operational bottlenecks, and a poor customer experience.
+2.  **Friction and Insecurity in High-Volume Transactions:** In high-traffic environments like festivals and nightclubs, the payment and order confirmation process is fragmented and insecure. Staff must handle cash in chaotic conditions or rely on slow point-of-sale terminals, leading to payment errors, long transaction times, and a lack of a clear, verifiable record for both the customer and the business.
+3.  **Degraded Attendee Experience and Engagement:** During live performances and events, attendees face a critical trade-off: either miss key moments of the event by waiting in line for refreshments or forgo purchasing altogether. The current system forces a disconnect from the primary experience, reducing overall event satisfaction and causing patrons to feel their time is not valued.
+4.  **Lack of Real-Time Operational Data for Venue Management:** Venue operators lack real-time visibility into their sales operations during peak hours. They cannot effectively track inventory, identify sales trends as they happen, or dynamically manage staff allocation between different service points. This results in stockouts of popular items, inefficient service, and lost opportunities for revenue optimization.
 
 ---
 
@@ -56,6 +51,41 @@ This document outlines the interview structure for the primary problem: **QR-Bas
 | :--- | :--- |
 | 10. To wrap up, is there anything else you think is important for me to know about this topic, or anything I haven't asked? | To capture any valuable information that might have been missed during the structured part of the interview. |
 | 11. Thank you so much for your time. We are developing a solution for this—would you be open to being contacted in the future to test a prototype? | To show gratitude and validate the interviewee's interest in becoming an early adopter for future usability testing. |
+
+## 2.2 Interview Structure (Andres Chaparro)
+
+This interview structure is designed to explore the problem: **Friction and Insecurity in High-Volume Transactions**. The goal is to understand the user's experience and perceptions surrounding the act of payment and order confirmation in crowded, high-pressure environments.
+**Interview Title:** Deconstructing the Moment of Payment at High-Traffic Venues
+**Interviewer:** Andres Chaparro
+**General Objective:** To uncover the specific frictions, anxieties, and security concerns that users (both customers and staff) experience during the payment and order confirmation process at busy events, in order to validate the need for a more secure and streamlined digital transaction system.
+### Introduction & Warm-up
+*   **Purpose:** To build rapport, establish a comfortable atmosphere, and understand the interviewee's general context regarding payments in social settings.
+| Question                                                                                                                              | Purpose of the Question                                                                                               |
+| :------------------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------- |
+| 1. To get started, could you tell me a bit about the last live event or crowded bar you went to? What was the general vibe?             | To warm up the interviewee and transport them mentally into the relevant environment.                                 |
+| 2. When you're at a place like that, how do you typically prefer to pay for things—cash, card, or something else? Why do you prefer that method? | To understand the user's current payment habits and the reasoning (convenience, security, speed) behind them. |
+### Problem Exploration: The Transaction Journey
+*   **Purpose:** To dive deep into the specific moment of the transaction, mapping out the steps, emotions, and potential points of failure.
+| Question                                                                                                                                | Purpose of the Question                                                                                                                                     |
+| :-------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3. Can you walk me through the step-by-step process of paying for an order during a peak hour? Start from the moment you have your wallet or phone out. | To map the micro-journey of the payment itself, identifying each action and potential delay.                                                               |
+| 4. What is the most stressful or anxious part of that process for you? Is it waiting for the card machine, handing over your card, checking the change, or something else? | To pinpoint the exact emotional low points and identify the primary source of "friction" and "insecurity."                                                  |
+| 5. Tell me about a time when a payment went wrong in a crowded place. For example, you were charged the wrong amount, the terminal failed, or there was a mix-up with your order after paying. | To gather specific, powerful anecdotes that highlight the real-world consequences of a fragmented and insecure payment system.                               |
+### Solution Ideation & Validation 
+*   **Purpose:** To gauge reactions to a system that digitizes and secures the transaction, and to identify key features needed to build trust.
+| Question                                                                                                                                                                | Purpose of the Question                                                                                                                                                           |
+| :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 6. Imagine a system where you could handle the entire payment securely on your phone before you even get to the counter. Your payment is confirmed with a unique digital code. What is your gut reaction to that idea? | To get an unfiltered, initial response to the core concept of pre-payment and digital verification, separating it from the queuing problem.                                        |
+| 7. From a security and trust perspective, what would your biggest concerns be with using an app to pay at a venue like this? (e.g., data privacy, fake apps, connection issues) | To proactively uncover potential barriers to adoption and identify the fears that the design must address.                                                                          |
+| 8. What specific feature or guarantee would make you feel 100% confident and secure using such a system to handle your payment? (e.g., seeing the charge in your bank app instantly, a clear order history) | To move from problems to solutions by asking the user to define what "secure" and "trustworthy" means to them, generating key feature requirements for the app. |
+
+### Closing
+*   **Purpose:** To thank the interviewee and open the door for future feedback and testing.
+
+| Question                                                                                                                              | Purpose of the Question                                                                                                |
+| :------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------- |
+| 9. Is there anything else you’d like to share about your experiences with payments at busy venues that we haven’t talked about?        | To catch any final insights or important details that might not have fit into the structured questions.                |
+| 10. Thank you for your time; this has been incredibly helpful. We are in the early stages of designing a solution. Would you be willing to look at a prototype in the near future? | To show appreciation, reinforce that their input is valued, and build a list of potential users for future usability testing. |
 
 ## 3. Audio Summary and Interviews
 
