@@ -387,7 +387,7 @@ Based on the interview with Santiago, the following four complete situations wer
 
 This map visualizes a generic customer's process when buying a drink in a crowded bar, following the guide's format.
 
-* **Persona:** A customer in a crowded bar or event.
+* **Person:** A customer in a crowded bar or event.
 * **Scenario:** A weekend night, the place is full, and the music is loud.
 * **Goal:** To buy a drink.
 
@@ -400,6 +400,11 @@ This map visualizes a generic customer's process when buying a drink in a crowde
 | **5. Payment and Waiting** | They make the payment and wait for their drink to be prepared amidst the crowd. | **Neutral 😐.** <br> *It's a purely transactional step, but the wait can be uncomfortable.* | - **Streamline payment and minimize waiting time at the bar.** |
 | **6. Consumption** | They return to their table or space, if it's still available, to have their drink. | **Positive 😊.** <br> *Feels relieved to finally have their drink.* | - |
 
+##5.2 Staff Journey Map: "Fulfilling a Digital QR Order"
+This map visualizes the process for a staff member (bartender or runner) using the proposed digital system to fulfill an order.
+* **Persona**: A staff member at a busy venue.
+* **Scenario**: A peak weekend night, but now orders are managed through a digital interface.
+* **Goal**: To prepare and deliver orders quickly and accurately.
 ---
 
 ## 6. Brainstorming Process and Derived Solution
