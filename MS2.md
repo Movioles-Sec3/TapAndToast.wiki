@@ -139,6 +139,63 @@ This interview structure is designed to explore the problem: Degraded Attendee E
 | 10. Is there anything else about your past experiences at events that you think could be improved to help you feel more present and valued as an attendee? | To surface insights beyond refreshments that might inform broader engagement solutions. |
 | 11. Thank you so much for your time. We’re working on potential solutions to enhance event engagement. Would you be open to testing a prototype in the future? | To show gratitude and establish potential participants for user testing. |
 
+### 2.4 Interview Structure (Sergio GOnzalez)
+
+This interview structure is designed to explore the problem: **Lack of Real-Time Operational Data for Venue Management**. The goal is to understand how managers make operational decisions during peak hours without real-time data, the challenges this creates, and the type of live insights that would improve their ability to optimize service and revenue.
+
+**Interview Title:** Real-Time Decision Making in Venue Operations  
+**Interviewer:** Sergio  
+**General Objective:** To understand how managers make operational decisions during peak hours without real-time data, what challenges this creates, and what live insights would truly improve their ability to optimize service.
+
+---
+
+**Introduction & Warm-up**  
+*Purpose:* Build rapport, establish context, and understand the interviewee’s role.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 1. Can you tell me about your role and the type of events or venues you manage? | Establish context and operational environment. |
+| 2. On a typical high-traffic night, how would you describe the pace and flow of the operation from your perspective? | Capture the dynamic and demands of peak operations. |
+
+---
+
+**Problem Exploration & Current Process**  
+*Purpose:* Identify current data sources, frequency of updates, operational bottlenecks, and decision-making criteria.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 3. During an event, what kind of information do you actively monitor to make sure everything is running smoothly? | Identify operational KPIs and monitoring focus. |
+| 4. How do you currently access or receive that information? | Map existing data channels and limitations. |
+| 5. How frequently is this information updated during the event? | Assess data latency and timeliness. |
+| 6. Could you share a situation where you had to make an important decision without having real-time data? | Obtain a concrete example of impact due to lack of data. |
+| 7. Where do you see the biggest operational bottlenecks during peak times? Why do you think they occur? | Pinpoint critical friction points. |
+| 8. How do you currently detect issues like stock shortages or excessive queue times? | Understand detection methods and their speed. |
+| 9. When you decide to reallocate staff between service points, what information do you base that on? | Learn about decision-making triggers and criteria. |
+| 10. How do you track inventory during the event, especially for high-demand items? | Identify tracking practices and challenges. |
+| 11. At the end of the night, how difficult is it to reconcile sales with what was actually served? | Understand reconciliation process and common issues. |
+
+---
+
+**Solution Ideation & Validation**  
+*Purpose:* Test receptivity to a real-time dashboard, prioritize features, and uncover adoption barriers.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 12. Imagine you had a live dashboard showing sales per minute, stock alerts, queue times, and staff positions. Which of these would be the most valuable to you? | Prioritize desired features. |
+| 13. How would you prefer to receive this information, a fixed screen in the office, a mobile app, push notifications, or periodic summaries? | Define preferred delivery format. |
+| 14. What would make you distrust or stop using such a dashboard? | Identify risks and adoption barriers. |
+| 15. How would you measure the success of a real-time operational data system in your venue? | Define measurable success indicators. |
+
+---
+
+**Closing**  
+*Purpose:* Collect final insights and invite for prototype testing.
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 16. Is there anything I haven’t asked that would be crucial for improving real-time decision-making during events? | Capture additional insights not covered. |
+| 17. We’re working on potential solutions, would you be open to testing a prototype when it’s ready? | Recruit for future testing and feedback. |
+
 
 ## 3. Audio Summary and Interviews
 
