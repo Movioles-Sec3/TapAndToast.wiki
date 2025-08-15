@@ -139,7 +139,7 @@ This interview structure is designed to explore the problem: Degraded Attendee E
 | 10. Is there anything else about your past experiences at events that you think could be improved to help you feel more present and valued as an attendee? | To surface insights beyond refreshments that might inform broader engagement solutions. |
 | 11. Thank you so much for your time. We’re working on potential solutions to enhance event engagement. Would you be open to testing a prototype in the future? | To show gratitude and establish potential participants for user testing. |
 
-### 2.4 Interview Structure (Sergio GOnzalez)
+### 2.4 Interview Structure (Sergio Gonzalez)
 
 This interview structure is designed to explore the problem: **Lack of Real-Time Operational Data for Venue Management**. The goal is to understand how managers make operational decisions during peak hours without real-time data, the challenges this creates, and the type of live insights that would improve their ability to optimize service and revenue.
 
