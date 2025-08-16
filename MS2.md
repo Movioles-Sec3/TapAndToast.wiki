@@ -249,6 +249,58 @@ This interview structure is designed to explore the problem: **Inefficiency and 
 |:-----------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------|
 | 13. Is there anything else you’d like to share about your experiences or ideas for improving ordering at events? | To allow open-ended insights that were not captured by structured questions. |
 | 14. Thanks for your time — this will be very helpful for our project.                                            | To thank the interviewee and close the session positively.                   |
+### 2.6 Interview Structure (Bar Owners/Managers)
+
+This interview structure is designed to explore the problem: **Operational Bottlenecks in Ordering and Payment at Bars.**  
+The goal is to understand how bar owners and managers perceive the flow of customer interactions, identify pain points in the ordering and payment processes, and assess openness to technological solutions that can streamline operations and improve customer experience.  
+
+**Interview Title:** Enhancing Efficiency in Bar Operations  
+**Interviewer:** Tomas Pardo
+**General Objective:** To uncover current operational challenges in the ordering and payment process at bars, evaluate the impact of these inefficiencies on customer satisfaction and business performance, and validate the potential of digital solutions to optimize the workflow.  
+
+---
+
+**Introduction & Warm-up**  
+* **Purpose:** Build rapport, establish comfort, and set the interviewee in the context of daily bar operations.  
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 1. How would you describe a typical night in your bar in terms of customer flow and internal operations? | To create a clear picture of the operational environment and set a baseline for later questions. |  
+
+---
+
+**Problem Exploration & Current Process**  
+* **Purpose:** Map the ordering and payment process, identify delays, and assess their impact on customer experience and bar efficiency.  
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 2. What is the current process for a customer to place and pay for an order? | To document the step-by-step workflow from the bar’s perspective. |
+| 3. On average, how long does it usually take from the moment a customer places an order until they receive their product? | To measure efficiency and establish benchmarks for waiting times. |
+| 4. Which part of the process do you consider creates the most delays or congestion? | To pinpoint the critical bottlenecks within the workflow. |
+| 5. Regarding payments, which methods do your customers use most often? Do any of them cause more delays than others? | To identify the impact of payment methods on speed and efficiency. |
+| 6. Have you experienced issues with order control during high-traffic nights? How do you currently manage them? | To uncover challenges in peak demand situations and understand existing coping mechanisms. |
+| 7. What impact do these bottlenecks have on the customer experience and on your sales? | To link operational inefficiencies to both customer satisfaction and business performance. |  
+
+---
+
+**Proposed Solution Validation**  
+* **Purpose:** Test openness to adopting a mobile-based ordering and payment system and assess perceived value and barriers.  
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 8. Have you ever implemented or considered a technological solution to optimize the ordering and payment process? | To assess prior exposure and readiness for adopting technology. |
+| 9. Imagine a system where customers could pay directly from their phone and simply show a QR code at the bar to claim their order. What advantages do you think this would bring to your operations? | To validate interest and capture perceived benefits of the proposed solution. |
+| 10. What obstacles or concerns would you have about implementing such a system? | To identify potential adoption barriers such as cost, staff training, or customer acceptance. |  
+
+---
+
+**Closing**  
+* **Purpose:** Wrap up, collect additional insights, and invite interviewees to remain engaged for future feedback.  
+
+| Question | Purpose of the Question |
+| :--- | :--- |
+| 11. Is there anything else about your bar’s operations that you think could be improved to enhance efficiency and customer satisfaction? | To capture broader insights that may inform additional solutions. |
+| 12. Thank you for your time. We are working on potential solutions to optimize ordering and payment processes. Would you be open to testing a prototype in the future? | To show appreciation and establish potential participants for future testing. |  
 
 
 ## 3. Audio Summary and Interviews
