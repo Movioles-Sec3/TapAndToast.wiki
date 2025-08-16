@@ -456,7 +456,7 @@ Below you will find the required 5-minute audio summary highlighting the most im
 **Santiago:** You're welcome. There's no problem. Good luck with the project.  
 
 ### 3.5 Interview (David Mateo Barbosa)
-> [!NOTE]
+> [!IMPORTANT]
 > See [Interview](https://github.com/Movioles-Sec3/TapAndToast/tree/main/profile)
 
 ## 4. "What/How/Why" Situations per Interview
