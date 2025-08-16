@@ -469,6 +469,12 @@ This map visualizes the process for a staff member (bartender or runner) using t
 ## 6. Brainstorming Process and Derived Solution
 
 ### Brainstorming
+<img width="1920" height="1080" alt="brainstorming" src="https://github.com/user-attachments/assets/89ddf764-b1b4-4ee3-96ae-396e8eb55a58" />
+
+
+Our team of six members met for a synchronous brainstorming session using **Canva** as our collaboration platform. Before starting the ideation process, we reviewed the evidence gathered in the previous stages: the interviews, the “What/How/Why” situations, and the customer journey map for ordering a drink in a crowded bar. These sources clearly highlighted recurring pain points such as long queues at the most visible bar, delays in receiving operational information, the stress of shouting orders over loud music, and the need for reliable confirmation when making a purchase.  
+
+We followed a structured process inspired by the “How Might We” technique. First, we reviewed the validated problems and their emotional peaks from the journey map. Then, each team member generated ideas individually in a silent ideation round, focusing on how we could reduce queues, remove the need to shout orders, and allow customers to complete the entire process on their phone. All ideas were added to our shared Canva board. We then grouped similar concepts into clusters such as **Navigation**, **Ordering & Payment**, and **Pickup & QR**, and performed a dot-voting round to prioritize solutions with the highest impact on the problems and the highest feasibility for the MVP.  
 
 Based on the pain points identified in the Journey Map, our team focused on solving the most critical customer frustrations. We used the **"How Might We...?"** technique to guide ideation:
 
