@@ -493,4 +493,4 @@ The solution is a mobile application designed to transform the purchasing experi
 3.  **QR Code Pickup System:** Upon payment confirmation, the app generates a unique QR code for the order. The customer receives a notification when their order is ready and heads to a quick pickup point or "CounterPass Lane." There, they simply show the QR code for instant verification and receive their order. This system solves the problem of **verbal communication in noisy environments** and makes delivery fast and error-free.
 
 # 7. Video Prototype 
-https://youtu.be/SV3GGq0dOlY
+[Prototype here](https://youtu.be/SV3GGq0dOlY)
