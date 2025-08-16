@@ -459,6 +459,39 @@ Below you will find the required 5-minute audio summary highlighting the most im
 > [!IMPORTANT]
 > See [Interview](https://github.com/Movioles-Sec3/TapAndToast/tree/main/profile)
 
+
+### 3.6 Interview (Tomás Pardo)
+[Interview](https://uniandes-my.sharepoint.com/:u:/g/personal/t_pardo_uniandes_edu_co/EdTr9K4_yyZFnxV1quAxGOcBDtckUNK_k1nl2Yl_O58gSA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=IXBt39)
+
+**Tomas** : Hello, my name is Tomás Pardo, right now I'm studying Systems Engineering and I'm looking at a subject called Mobile Application Development. Is it okay if I record you? 
+**Elena**: Yes, Tomás, it's fine.
+**Tomas**: Well, please introduce yourself a little bit, tell us a little bit about your experience.
+**Elena**: Well, my name is Elena Ramos, I have worked for more or less 20 years in the gastronomic and bar sector and I am still in this same sector today. 
+**Tomas**: Okay, as I was saying, we are now developing an application to optimize operationally such as the tasks of the bars.
+So I'm going to ask you a series of questions and please answer me. Perfect, of course, with taste. Ready. How would you describe a typical night out at a bar in terms of customer flow and internal operations? 
+**Elena**: Well, in the bar where I'm currently working, we're usually there from Thursday to Saturday and some holidays. So, let's say, in this place the busiest days are Thursdays and Fridays and we have managed a flow of people more or less than 3,000, that is, a lot of movement.
+**Tomas**: In other words, those are more or less, I imagine, that on specific holidays Saturdays and Fridays must be full.
+**Elena**: Yes, we are full of people, full of movement, everyone with their requests who want us to heal as soon as possible.
+**Tomas**: Okay, and what is the current process like for a customer to place an order and pay for it?
+**Elena**: Well, there the customer must approach first, make a line, scan the QR code that we have with the entire menu and prices, make the choice at the checkout and pay. After that, they are provided with a ticket where they approach the bar and there we give them the product they have requested. It has to be another line, that is, this issue takes about 20 minutes between payment and delivery of the product.
+**Tomas**: Okay, and like... Yes, well, you already answered me how long more or less...  He has a client on average on a busy night, I guess. And I would like you to tell me more or less what this time is going on. In what especially? In taking orders, preparing, collecting, delivering?
+**Elena**: yes, look, as I was saying, the first row is for payment and the second row is for order delivery. So, when they are busy nights like the ones I'm telling you, we do spend more or less 20 minutes in both things, 20, 25 minutes, it also depends on the order, well, in the form of payment.
+**Tomas**: Well, since you take, since you brought payment into the conversation, what methods do your customers use the most?
+**Elena**: We only accept cash or card there. Okay, and of these two, which one causes you the most delays? Cash, cash, you have to check the money, you have to count it, so obviously it takes longer to receive cash than card.
+**Tomas**: Okay? And have you had problems with the control of orders of Noche Alta Influencia? How do you manage it?
+**Elena**: Our employees there and the barcodes on the products are very similar on some occasions, so, let's say, they end up delivering a product that isn't. For example, the code says a shot of whiskey and they get confused and hand it over to be a bottle of whiskey. Things like the ones I'm talking about can happen. and at night at closing is a little delayed because the crosses between inventory and the products sold have to be done very manually with the receipts that from the customers well what is delivered to them is very manual, we have spent up to four hours after the closing of the place, in making this inventory,  this crossing of accounts, of orders
+**Tomas**: Regarding these bottlenecks that you mention, first I would like to ask you, what impact do they have on the customer and then operationally on the bar?
+**Elena**: Well, the customer, you know, sometimes they're past the night.. Well, they should do things faster and obviously you can't give them a service a little faster because we don't have the technology at this time to speed up that moment. And with our employees as well, the issue of inventory crossing, because as it is done a little manually or very manually, then obviously they have to have the patience to wait as long as necessary for that crossing to be perfect, night after night.
+**Tomas**: Ready Elena, they have implemented, they have previously considered a technological solution to optimize the ordering and payment processes.
+**Elena**: Yes, we currently have a technological tool, but it is a bit rudimentary, precisely because the ATMs in that case must learn the codes, that is, the customer goes, places his order and the cashiers must know the codes to be able to type them correctly. There are some human errors, in that order taking it has happened to us, being so manual and so dependent on a person.
+**Tomas**: Well Elena, if there were a tool where the customer already pays from their cell phone and only has to show a QR code in the bar to claim their order, what advantages do you think it would have for your operation?
+**Elena**: Oh, it would be very interesting, it would be super because it would speed up that moment of payment of the order, of delivery, it would make it a little more effective, that is, there would not be so many mistakes and at the end of the day obviously that inventory crossing would be more agile, that is, it would be like instantly. Ok, okay. Yes, it would be very good. Perfect.
+**Tomas**: And what obstacles would you see or what concerns would you have about implementing this application in your business?
+**Elena**: Maybe, well, thinking about it, some clients that they may not have like the Wi-Fi, the issue of the Internet of some clients. And well, I don't know how expensive it can be to create and apply and train people, etc. All that about an application, also maintenance, I imagine that requires constant maintenance of the application, updates, well, I don't know, the issue of costs could suddenly be, if they are very high, a barrier as well
+**Tomas**: Okay, Elena, those would be all my questions. Thank you so much. We will be in touch. Well, I remind you that we recorded the meeting and I will present it to my classmates and my teachers.
+
+
+
 ## 4. "What/How/Why" Situations per Interview
 
 ### 4.1 "What/How/Why" Situations (Andrés Caballero)
