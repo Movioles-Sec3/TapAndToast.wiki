@@ -196,6 +196,60 @@ This interview structure is designed to explore the problem: **Lack of Real-Time
 | 16. Is there anything I haven’t asked that would be crucial for improving real-time decision-making during events? | Capture additional insights not covered. |
 | 17. We’re working on potential solutions, would you be open to testing a prototype when it’s ready? | Recruit for future testing and feedback. |
 
+### 2.5 Interview Structure (Mateo)
+
+This interview structure is designed to explore the problem: **Inefficiency and Frustration in Ordering at Busy Venues**. The goal is to understand the user's experience with waiting times, staff shortages, and order management in crowded environments, in order to validate the need for a digital ordering and QR-based pickup system.
+
+**Interview Title:** Exploring Ordering Inefficiencies at High-Demand Venues  
+**Interviewer:** Mateo  
+**General Objective:** To uncover the specific pain points customers face when ordering food or drinks at crowded restaurants, bars, or live events, and to evaluate their perception of a digital ordering and pickup solution.
+
+---
+
+**Introduction & Warm-up**  
+- **Purpose:** To establish rapport, provide context, and understand the interviewee’s baseline habits in social dining or event settings.
+
+| Question                                                                                       | Purpose of the Question                                                    |
+|:-----------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------|
+| 1. Can you tell me your name and what you do?                                                  | To get to know the interviewee and provide basic context.                  |
+| 2. Do you usually attend bars, concerts, or live events?                                       | To establish relevance to the problem space and frequency of exposure.     |
+| 3. Could you describe your most recent experience ordering food, drinks, or entering an event? | To capture a real-life scenario and set the stage for problem exploration. |
+
+---
+
+**Problem Exploration: The Ordering Journey**  
+- **Purpose:** To dive into the challenges faced during busy periods and capture emotional and practical impacts.
+
+| Question                                                                                           | Purpose of the Question                                                          |
+|:---------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------|
+| 4. When ordering at a busy event, what challenges do you usually face?                             | To identify common pain points such as delays, noise, or mismanagement.          |
+| 5. How do you usually handle the waiting time or the crowd when ordering or validating tickets?    | To uncover coping strategies and user behaviors during delays.                   |
+| 6. What’s the longest you’ve ever had to wait for an order or to get in? How did it make you feel? | To surface emotional impact and extreme cases of frustration.                    |
+| 7. What part of the ordering or entry process do you think takes the most time?                    | To pinpoint where inefficiencies occur in the customer journey.                  |
+| 8. How do staff usually manage orders and payments in those situations?                            | To gather insights into perceived operational bottlenecks and staff limitations. |
+| 9. Why do you think these issues happen so often in crowded venues?                                | To elicit the interviewee’s perspective on systemic or structural causes.        |
+
+---
+
+**Solution Ideation & Validation**  
+- **Purpose:** To evaluate receptiveness to a digital ordering system and identify requirements for adoption.
+
+| Question                                                                                                                             | Purpose of the Question                                                  |
+|:-------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------|
+| 10. If there was an app where you could order and pay in advance, receiving a QR code for pickup, how would you feel about using it? | To assess openness and initial impressions of the proposed solution.     |
+| 11. What features would make you trust and actually use such an app during a live event?                                             | To define essential features and conditions for user trust.              |
+| 12. Do you see any downsides or risks to using a digital ordering and pickup system?                                                 | To identify concerns and barriers to adoption that need to be addressed. |
+
+---
+
+**Closing**  
+- **Purpose:** To conclude the interview, capture final thoughts, and express gratitude.
+
+| Question                                                                                                         | Purpose of the Question                                                      |
+|:-----------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------|
+| 13. Is there anything else you’d like to share about your experiences or ideas for improving ordering at events? | To allow open-ended insights that were not captured by structured questions. |
+| 14. Thanks for your time — this will be very helpful for our project.                                            | To thank the interviewee and close the session positively.                   |
+
 
 ## 3. Audio Summary and Interviews
 
