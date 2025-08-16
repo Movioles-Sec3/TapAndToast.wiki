@@ -464,6 +464,7 @@ This map visualizes the process for a staff member (bartender or runner) using t
 * **Scenario**: A peak weekend night, but now orders are managed through a digital interface.
 * **Goal**: To prepare and deliver orders quickly and accurately.
 ---
+<img width="960" height="513" alt="{75C6BF16-FBA6-480A-9E62-D94770B11961}" src="https://github.com/user-attachments/assets/986ca131-39d4-489a-82ad-d8ab09d2629d" />
 
 ## 6. Brainstorming Process and Derived Solution
 
