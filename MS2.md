@@ -248,10 +248,12 @@ This interview structure is designed to explore the problem: **Inefficiency and 
 | Question                                                                                                         | Purpose of the Question                                                      |
 |:-----------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------|
 | 13. Is there anything else you’d like to share about your experiences or ideas for improving ordering at events? | To allow open-ended insights that were not captured by structured questions. |
-| 14. Thanks for your time — this will be very helpful for our project.                                            | To thank the interviewee and close the session positively.                   |
-### 2.6 Interview Structure (Bar Owners/Managers)
+| 14. Thanks for your time — this will be very helpful for our project.                                            | To thank the interviewee and close the session positively.  
 
-This interview structure is designed to explore the problem: **Operational Bottlenecks in Ordering and Payment at Bars.**  
+                 |
+### 2.6 Interview Structure (Tomas Pardo)
+
+This interview structure is designed to explore the problem: **Friction and Insecurity in High-Volume Transactions**  
 The goal is to understand how bar owners and managers perceive the flow of customer interactions, identify pain points in the ordering and payment processes, and assess openness to technological solutions that can streamline operations and improve customer experience.  
 
 **Interview Title:** Enhancing Efficiency in Bar Operations  
@@ -294,13 +296,6 @@ The goal is to understand how bar owners and managers perceive the flow of custo
 
 ---
 
-**Closing**  
-* **Purpose:** Wrap up, collect additional insights, and invite interviewees to remain engaged for future feedback.  
-
-| Question | Purpose of the Question |
-| :--- | :--- |
-| 11. Is there anything else about your bar’s operations that you think could be improved to enhance efficiency and customer satisfaction? | To capture broader insights that may inform additional solutions. |
-| 12. Thank you for your time. We are working on potential solutions to optimize ordering and payment processes. Would you be open to testing a prototype in the future? | To show appreciation and establish potential participants for future testing. |  
 
 
 ## 3. Audio Summary and Interviews
