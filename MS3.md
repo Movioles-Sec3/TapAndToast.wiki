@@ -16,7 +16,7 @@
 
 The empathy map below reflects the perspective of a venue operations manager, responsible for ensuring smooth sales and logistics during crowded events. 
  
-<img width="300" height="500" alt="Empathy map - Venue Operations Manager_2025-08-21_19-59-20" src="https://github.com/user-attachments/assets/5ce5ab74-ef59-4a33-87cd-3e47a04b7b9e" />
+<img width="370" height="500" alt="Empathy map - Venue Operations Manager_2025-08-21_19-59-20" src="https://github.com/user-attachments/assets/5ce5ab74-ef59-4a33-87cd-3e47a04b7b9e" />
 
 ---
 
