@@ -20,7 +20,7 @@ The empathy map below reflects the perspective of a venue operations manager, re
 
 ---
 
-## 4. YX Personas
+## 4. Personas
 
 ### 4.2 Persona - Venue Operations Manager
 
