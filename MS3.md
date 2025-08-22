@@ -35,9 +35,12 @@ short, and improve the customer experience while increasing sales.
 <img width="500" height="520" alt="image" src="https://github.com/user-attachments/assets/3deaa748-1387-45d0-8f5b-8d930d7ab549" />
 
 
-### 4.3 Persona - Bar Operations Manager
+### 4.3 Persona - Bar Operations Manager (Tomás Pardo)
+
 
 This persona represents Elena, an Operations Director of a renowned bar in Bogotá, showcasing her main pain points and the key operational bottlenecks she faces.
+
+<img width="500" height="520" alt="Diagrama sin título drawio" src="https://github.com/user-attachments/assets/05e11860-9f5f-4d9d-8a40-3ff9309e9564" />
 
 
 ---
