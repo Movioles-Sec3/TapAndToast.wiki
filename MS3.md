@@ -13,8 +13,9 @@
 ## 3. Empathy Maps
 
 ### 3.1 Empathy Map: The Venue Attendee (Andres Chaparro)
-<img width="356" height="490" alt="{0512C6EC-673E-41BA-9823-43E3DC464819}" src="https://github.com/user-attachments/assets/a29fb549-585a-4fed-bcaa-2f5ea50f6609" />
 User Profile: A frequent attendee of busy venues like bars, concerts, and festivals. They go to these places to socialize and enjoy the main event (music, dancing, atmosphere) but find the process of buying food and drinks to be a significant point of friction.
+
+<img width="356" height="490" alt="{0512C6EC-673E-41BA-9823-43E3DC464819}" src="https://github.com/user-attachments/assets/a29fb549-585a-4fed-bcaa-2f5ea50f6609" />
 
 ### 3.2 Empathy Map - Venue Operations Manager (Sergio Gonzalez)
 
