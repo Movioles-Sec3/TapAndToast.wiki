@@ -37,6 +37,13 @@ User Profile: A bartender working at crowded concerts and nightlife venues. They
 
 ![Bartender Empathy Map](https://github.com/Movioles-Sec3/TapAndToast/blob/main/profile/EmpathyMap-Bartender.png)
 
+### 3.5 Empathy Map – Event Technology Coordinator (Andrés Caballero)
+
+User Profile:
+A professional responsible for implementing and maintaining digital tools at live events (such as mobile ordering apps, POS systems, or inventory tracking solutions). Their goal is to improve efficiency and customer satisfaction by reducing queues, optimizing staff communication, and ensuring system reliability. They balance technical setup with real-time problem-solving during events.
+
+<img width="542" height="757" alt="image" src="https://github.com/user-attachments/assets/deedf6f1-058f-4f30-ac51-e892e3f369b4" />
+
 
 ---
 
