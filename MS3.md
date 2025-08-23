@@ -101,3 +101,21 @@ The solution is a mobile application designed to transform the purchasing experi
 3.  **QR Code Pickup System:** Upon payment confirmation, the app generates a unique QR code for the order. The customer receives a notification when their order is ready and heads to a quick pickup point or "CounterPass Lane." There, they simply show the QR code for instant verification and receive their order. This system solves the problem of **verbal communication in noisy environments** and makes delivery fast and error-free.
 
 ---
+
+## 6. Final solution
+
+Our proposed solution is CounterPass, a mobile application that centralizes the entire ordering and payment process for crowded venues such as bars, concerts, and live events. The app directly addresses the main pain points identified—long queues, shouting over loud music, payment inefficiencies, and security concerns—by providing customers with a seamless digital experience.
+
+Key Features of CounterPass:
+
+Digital Menu & Remote Ordering
+Customers can browse the venue’s menu and place their orders directly from their phones, without needing to leave their table, stand in line, or abandon their belongings.
+
+In-App Integrated Payment
+Payments are handled securely within the app, supporting credit/debit cards and other gateways. This eliminates manual payment handling at the bar and reduces transaction errors.
+
+QR Code Pickup System
+After completing the payment, the app generates a unique QR code linked to the order. Customers are notified when their order is ready and simply present the QR code at a designated “CounterPass Lane” for instant pickup. This avoids shouting orders in noisy environments and speeds up the handover process.
+
+Impact
+CounterPass creates a streamlined and reliable system for both customers and venue staff. Customers enjoy faster, safer, and more convenient service, while staff benefit from reduced bottlenecks, fewer errors, and improved operational flow. Ultimately, the app enhances the overall guest experience, increases sales opportunities, and solves the inefficiencies of traditional bar service in busy environments.
