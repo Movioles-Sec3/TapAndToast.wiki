@@ -29,7 +29,7 @@ The empathy map below reflects the perspective of a venue operations manager, re
 ### 3.3 Empathy Map: Live event attendee (Daniel Arias)
 User Profile: An avarage attendee of live events specifically, trying to enjoy the event to the fullest but trying to get something to eat/drink.
 
-<img width="650" height="600" alt="em3 3" src="https://github.com/user-attachments/assets/b8348c2c-72db-450a-b7e2-e4fa34550ec3" />
+<img width="600" height="550" alt="em3 3" src="https://github.com/user-attachments/assets/b8348c2c-72db-450a-b7e2-e4fa34550ec3" />
 
 ### 3.4 Empathy Map – Bartender / Bar Staff (David Mateo)
 
@@ -46,7 +46,7 @@ User Profile: A bartender working at crowded concerts and nightlife venues. They
 
 This persona represents Sebastian, a student finishing his studies that likes to go to live events, like concerts, festivals and others. He just wants to enjoy the most out of the event and not miss a lot if he wants to buy something.
 
-<img width="1000" height="1100" alt="pm1ok" src="https://github.com/user-attachments/assets/ea5ffe46-4196-4ddc-94f5-0776169019a7" />
+<img width="850" height="900" alt="pm1ok" src="https://github.com/user-attachments/assets/ea5ffe46-4196-4ddc-94f5-0776169019a7" />
 
 
 ### 4.2 Persona - Venue Operations Manager
