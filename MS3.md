@@ -74,6 +74,30 @@ This persona represents Elena, an Operations Director of a renowned bar in Bogot
 
 ---
 
-## 5. Solution Description
+## 5. Brainstorming Process and Derived Solution
+
+Our team of six members met for a synchronous brainstorming session using **Canva** as our collaboration platform. Before starting the ideation process, we reviewed the evidence gathered in the previous stages: the interviews, the “What/How/Why” situations, and the customer journey map for ordering a drink in a crowded bar. These sources clearly highlighted recurring pain points such as long queues at the most visible bar, delays in receiving operational information, the stress of shouting orders over loud music, and the need for reliable confirmation when making a purchase.  
+
+We followed a structured process inspired by the “How Might We” technique. First, we reviewed the validated problems and their emotional peaks from the journey map. Then, each team member generated ideas individually in a silent ideation round, focusing on how we could reduce queues, remove the need to shout orders, and allow customers to complete the entire process on their phone. All ideas were added to our shared Canva board. We then grouped similar concepts into clusters such as **Navigation**, **Ordering & Payment**, and **Pickup & QR**, and performed a dot-voting round to prioritize solutions with the highest impact on the problems and the highest feasibility for the MVP. 
+
+<img width="960" height="540" alt="brainstorming" src="https://github.com/user-attachments/assets/89ddf764-b1b4-4ee3-96ae-396e8eb55a58" /> 
+
+Based on the pain points identified in the Journey Map, our team focused on solving the most critical customer frustrations. We used the **"How Might We...?"** technique to guide ideation:
+
+* **How might we** allow a customer to order without feeling the need to leave their table and belongings?
+* **How might we** create an ordering system that doesn't rely on verbal communication in a noisy environment?
+* **How might we** make the payment and pickup process as fast and seamless as possible to minimize time spent in the congested bar area?
+
+The most promising idea was a digital solution that would centralize the ordering and payment process on the user's device, directly addressing the problems of security, communication, and efficiency.
+
+### Derived Solution: The "CounterPass" App
+
+The solution is a mobile application designed to transform the purchasing experience in crowded venues. The features of **CounterPass** directly respond to the needs identified in the analysis:
+
+1.  **Digital Menu and Remote Ordering:** The customer can view the full menu, select their items, and place the order directly from their phone, from anywhere in the establishment. This completely eliminates the **security dilemma** of having to leave their table or group.
+
+2.  **In-App Integrated Payment:** The application allows for secure payment with credit/debit cards or other payment gateways. This streamlines the transaction and reduces reliance on handling cash or card machines at the bar.
+
+3.  **QR Code Pickup System:** Upon payment confirmation, the app generates a unique QR code for the order. The customer receives a notification when their order is ready and heads to a quick pickup point or "CounterPass Lane." There, they simply show the QR code for instant verification and receive their order. This system solves the problem of **verbal communication in noisy environments** and makes delivery fast and error-free.
 
 ---
