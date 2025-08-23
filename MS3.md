@@ -46,7 +46,7 @@ User Profile: A bartender working at crowded concerts and nightlife venues. They
 
 This persona represents Sebastian, a student finishing his studies that likes to go to live events, like concerts, festivals and others. He just wants to enjoy the most out of the event and not miss a lot if he wants to buy something.
 
-<img width="850" height="900" alt="pm1ok" src="https://github.com/user-attachments/assets/ea5ffe46-4196-4ddc-94f5-0776169019a7" />
+<img width="750" height="800" alt="pm1ok" src="https://github.com/user-attachments/assets/ea5ffe46-4196-4ddc-94f5-0776169019a7" />
 
 
 ### 4.2 Persona - Venue Operations Manager
