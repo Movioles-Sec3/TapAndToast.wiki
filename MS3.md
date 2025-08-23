@@ -35,7 +35,7 @@ User Profile: An avarage attendee of live events specifically, trying to enjoy t
 
 User Profile: A bartender working at crowded concerts and nightlife venues. They are responsible for preparing and serving drinks quickly while facing pressure from long lines, noise, and impatient customers.
 
-![Bartender Empathy Map](./profile/EmpathyMap-Bartender.png)
+![Bartender Empathy Map](https://github.com/Movioles-Sec3/TapAndToast/blob/main/profile/EmpathyMap-Bartender.png)
 
 
 ---
