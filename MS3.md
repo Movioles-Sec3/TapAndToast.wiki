@@ -31,6 +31,13 @@ User Profile: An avarage attendee of live events specifically, trying to enjoy t
 
 <img width="650" height="600" alt="em3 3" src="https://github.com/user-attachments/assets/b8348c2c-72db-450a-b7e2-e4fa34550ec3" />
 
+### 3.4 Empathy Map – Bartender / Bar Staff (David Mateo)
+
+User Profile: A bartender working at crowded concerts and nightlife venues. They are responsible for preparing and serving drinks quickly while facing pressure from long lines, noise, and impatient customers.
+
+![Bartender Empathy Map](profile/EmpathyMap-Bartender)
+
+
 ---
 
 ## 4. Personas
