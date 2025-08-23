@@ -32,6 +32,13 @@ User Profile: An avarage attendee of live events specifically, trying to enjoy t
 
 ## 4. Personas
 
+### 4.1 Persona - Live event attendee
+
+This persona represents Sebastian, a student finishing his studies that likes to go to live events, like concerts, festivals and others. He just wants to enjoy the most out of the event and not miss a lot if he wants to buy something.
+
+![per1](https://github.com/user-attachments/assets/8c96bcd1-31d4-4b85-a04b-9cbdc5627179)
+
+
 ### 4.2 Persona - Venue Operations Manager
 
 This persona represents Santiago, a venue manager who oversees operations during concerts, festivals, and private events. His main goals are to avoid stockouts, keep lines 
