@@ -5,7 +5,10 @@
 
 ---
 
-## 2. Problem Description and Decision Process
+## 2. Decision Process
+We began with a divergent phase. As inputs, we reviewed our interviews, the “What/How/Why” situations, the empathy maps, and the customer journey. From these sources we extracted repeated pains: long queues at the most visible bar, shouting to order in noisy spaces, payment friction and trust issues, and the lack of reliable confirmation during pickup. Using How Might We (HMW) prompts on a shared Canva board (e.g., “How might we reduce lines?”, “How might we avoid shouting?”, “How might we let users complete everything on their phone?”, “How might we confirm orders clearly?”), each of the six team members produced ideas in a short silent ideation round. We then ran quick affinity mapping on the board to cluster ideas into three natural groups: Navigation, Ordering & Payment, and Pickup & Confirmation.
+
+Next, we moved into convergence using techniques covered in class. First, we ran Post‑it Voting: each person had three votes and placed them on the ideas they believed would most reduce the pains and were feasible for an MVP this semester. The highest‑voted concepts were: (1) remote ordering from the phone, (2) in‑app payment with instant confirmation, and (3) a unique QR for pickup. Ideas that required new venue hardware or heavy integrations were deprioritized, ideas that the team could prototype quickly and test with users were prioritized. 
 
 
 ---
