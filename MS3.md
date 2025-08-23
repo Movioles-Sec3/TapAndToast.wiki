@@ -26,7 +26,7 @@ The empathy map below reflects the perspective of a venue operations manager, re
 ### 3.3 Empathy Map: Live event attendee (Daniel Arias)
 User Profile: An avarage attendee of live events specifically, trying to enjoy the event to the fullest but trying to get something to eat/drink.
 
-<img width="500" height="600" alt="em3 3" src="https://github.com/user-attachments/assets/d06bc0e4-41c8-4957-ad75-a79b05e5abe3" />
+<img width="799" height="756" alt="em3 3" src="https://github.com/user-attachments/assets/b8348c2c-72db-450a-b7e2-e4fa34550ec3" />
 
 ---
 
