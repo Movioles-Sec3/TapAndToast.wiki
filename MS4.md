@@ -30,8 +30,28 @@
 
 ---
 
-## 5. Business Questions\
+## 5. Business Questions
 
+### Type 1 – App’s Telemetry (1 question)
+- In which step of the flow (menu, cart, payment, QR pickup) does the app register the highest error/failure rate, and with which device/OS combinations?
+
+### Type 2 – Direct User Experience Improvement (4 questions)
+- At which step of the checkout process do most users abandon their orders, and what patterns (payment method, item type, waiting time) are associated with it?
+- What is the average waiting time from order ready notification to order picked up, segmented by event peak hours?  
+- Which product categories are re-ordered the most during events, and at what times?
+- What proportion of QR code scans fail on the first attempt, and what are the main causes (lighting, scanner position, user errors)?
+
+### Type 3 – New or Deprecated/Updated Features (3 questions)
+- What percentage of users adopt the favorite/re-order feature, and how much does it reduce order time compared to the normal flow?  
+- How does the average waiting time in the fast pickup lane compare to the standard bar queue, and how do users perceive this difference in satisfaction?
+- How much interest do users show in a potential seat delivery feature (e.g., attempts to find it, feedback requests), and how would it impact preparation/serving times?
+
+### Type 4 – Benefits from Data (1 question)
+- Which products are most likely to run out of stock during peak times, based on real-time sales velocity and replenishment history?
+  
+### Type 5 – Performance Sensitivity (1 question)
+- What is the 95th percentile of app loading time (from open to usable menu) across different devices and network conditions?  
+ 
 ---
 
 ## 6. VD Map
