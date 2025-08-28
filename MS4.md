@@ -6,7 +6,11 @@
 
 ### Problem Description   
 
+In crowded venues such as bars, concerts, and festivals, the process of ordering food and drinks is inefficient and frustrating. Attendees face long queues, must shout their orders in noisy environments, and often risk leaving their belongings unattended. These inefficiencies not only reduce customer satisfaction but also create payment errors, operational bottlenecks, and lost sales opportunities for venue managers.
+
 ### Proposed Solution Description  
+
+CounterPass is a mobile application that centralizes the ordering and payment process to improve both customer experience and venue operations. Users can browse the digital menu, place orders, and pay directly from their phones. Once confirmed, the app generates a unique QR code that allows fast and secure pickup at a dedicated lane. For managers, CounterPass provides real-time insights into sales, stock levels, and queue times, enabling faster decisions, reducing errors, and maximizing revenue.
 
 ---
 
