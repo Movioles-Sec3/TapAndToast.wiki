@@ -10,7 +10,7 @@ In crowded venues such as bars, concerts, and festivals, the process of ordering
 
 ### Proposed Solution Description  
 
-CounterPass is a mobile application that centralizes the ordering and payment process to improve both customer experience and venue operations. Users can browse the digital menu, place orders, and pay directly from their phones. Once confirmed, the app generates a unique QR code that allows fast and secure pickup at a dedicated lane. For managers, CounterPass provides real-time insights into sales, stock levels, and queue times, enabling faster decisions, reducing errors, and maximizing revenue.
+TapAndToast is a mobile application that centralizes the ordering and payment process to improve both customer experience and venue operations. Users can browse the digital menu, place orders, and pay directly from their phones. Once confirmed, the app generates a unique QR code that allows fast and secure pickup at a dedicated lane. For managers, TapAndToast provides real-time insights into sales, stock levels, and queue times, enabling faster decisions, reducing errors, and maximizing revenue.
 
 ---
 
