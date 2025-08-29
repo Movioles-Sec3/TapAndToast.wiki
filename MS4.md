@@ -40,6 +40,10 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 <img width="500"  alt="{722ACE71-C134-4B85-91AA-6EA81BC46BAE}" src="https://github.com/user-attachments/assets/2518189a-ea84-41bc-a9c7-881d42cda57f" />
 
+### 3.6 PAS 6: Promoting Discounts and Deals (Daniel Arias) 
+
+<img width="500"  alt="{722ACE71-C134-4B85-91AA-6EA81BC46BAE}" src="https://github.com/user-attachments/assets/919e6166-dda3-451a-9eaa-5bc19d2ff71e" />
+
 ---
 
 ## 4. Context Canvas
