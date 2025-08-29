@@ -36,6 +36,10 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 <img width="500"  alt="{722ACE71-C134-4B85-91AA-6EA81BC46BAE}" src="https://github.com/user-attachments/assets/c286fbbe-964e-41e9-bdc1-372fb5eba68c" />
 
+### 3.5 PAS 5: The Attendee's Choice (Daniel Arias) 
+
+<img width="500"  alt="{722ACE71-C134-4B85-91AA-6EA81BC46BAE}" src="https://github.com/user-attachments/assets/2518189a-ea84-41bc-a9c7-881d42cda57f" />
+
 ---
 
 ## 4. Context Canvas
