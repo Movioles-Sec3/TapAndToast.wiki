@@ -28,11 +28,11 @@ CounterPass is a mobile application that centralizes the ordering and payment pr
 
 <img src="https://github.com/user-attachments/assets/b07972d8-339f-4c4c-901c-a49b64e61c20" width="500">
 
-### 3.3 PAS 3: The Bartender's Perspective
+### 3.3 PAS 3: The Bartender's Perspective (Andres Chaparro)
 
 <img width="500"  alt="{8F6220DD-8499-4325-A645-150C1881F331}" src="https://github.com/user-attachments/assets/8320040f-cd91-4acf-a7e1-2a0c606cf170" />
 
-### 3.4 PAS 4: The Customer's Payment Security Perspective
+### 3.4 PAS 4: The Customer's Payment Security Perspective(Andres Chaparro) 
 
 <img width="500"  alt="{722ACE71-C134-4B85-91AA-6EA81BC46BAE}" src="https://github.com/user-attachments/assets/c286fbbe-964e-41e9-bdc1-372fb5eba68c" />
 
