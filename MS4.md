@@ -80,6 +80,9 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 > Solution: Tap and Toast equips venue owners with data-driven insights on sales trends, peak hours, and customer preferences. By automating and streamlining service, owners can reduce waste, optimize staffing, and enhance the customer experience—creating a scalable model for sustained growth and higher profitability.
 
+### 3.11 PAS 11 – The Bar Owner’s Cash Consilier (Tomas Pardo)
+
+<img width="500" alt="PAS (1)" src="https://github.com/user-attachments/assets/f03d5af3-105a-4041-be4d-d21b3d62b2aa" />
 
 ---
 
