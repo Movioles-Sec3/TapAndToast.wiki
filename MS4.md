@@ -14,7 +14,11 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 ---
 
-## 2. Analytics Persona
+## 2. Analytics Persona (Daniel Arias)
+
+<img width="1000" height="1200" alt="analyticsper drawio" src="https://github.com/user-attachments/assets/c01930ba-ad0e-44d8-a7c3-8af84c6ead9f" />
+
+
 
 ---
 
