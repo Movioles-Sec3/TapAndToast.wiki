@@ -84,6 +84,10 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 <img width="500" alt="PAS (1)" src="https://github.com/user-attachments/assets/f03d5af3-105a-4041-be4d-d21b3d62b2aa" />
 
+### 3.12 PAS 12 – The Bar Owner’s Bar Pulse (Tomas Pardo)
+<img width="500"  alt="PAS (3)" src="https://github.com/user-attachments/assets/a195753c-81fe-4889-b125-c0065aa74331" />
+
+
 ---
 
 ## 4. Context Canvas
