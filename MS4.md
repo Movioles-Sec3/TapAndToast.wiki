@@ -48,6 +48,21 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 <img width="500"  alt="{722ACE71-C134-4B85-91AA-6EA81BC46BAE}" src="https://github.com/user-attachments/assets/919e6166-dda3-451a-9eaa-5bc19d2ff71e" />
 
+### 3.7 PAS 7 – The Event Organizer’s Profitability Perspective (David Mateo)
+
+> Problem: Event organizers often lose revenue due to inefficient service operations—long queues discourage purchases, stockouts reduce potential sales,  and customers abandoning the process create direct revenue loss. Organizers lack real-time insights into sales velocity and product popularity during peak hours.
+
+> Agitation: Imagine running a sold-out concert but still watching profits slip away because drinks aren’t being served quickly enough or popular items run out mid-show. Attendees leave frustrated, and the organizer’s reputation suffers. Each delayed order isn’t just a service issue—it’s lost revenue and disappointed customers who may not return.
+
+> Solution: Tap and Toast provides organizers with live dashboards for inventory, sales, and queue lengths. By using real-time analytics, they can restock popular items before they run out, reallocate staff dynamically, and ultimately increase both sales and attendee satisfaction.
+
+### 3.8 PAS 8 – The Staff Efficiency Perspective (David Mateo)
+
+> Problem: Bartenders and serving staff get overwhelmed handling simultaneous orders from large crowds. Stress leads to errors, miscommunication, and lower service speed, reducing the quality of the customer experience. Staff often feel unappreciated and burned out in high-pressure environments.
+
+> Agitation: When staff are constantly shouting over music, handling impatient crowds, and manually tracking orders, the entire atmosphere shifts from fun to chaotic. Frustrated employees mean higher turnover, which increases training costs and lowers long-term service quality for venues.
+
+> Solution: Tap and Toast simplifies staff operations with digital order management—bartenders receive clear, organized orders directly in their system, reducing errors and communication stress. By streamlining workflows, staff can focus on service quality rather than chaos, leading to higher morale, efficiency, and customer satisfaction.
 ---
 
 ## 4. Context Canvas
