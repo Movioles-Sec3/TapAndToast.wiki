@@ -92,7 +92,7 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 ## 4. Context Canvas
 
-<img width="2323" height="1371" alt="MovilesSemana4 drawio" src="https://github.com/user-attachments/assets/2a93cf28-5f87-4920-a03f-6839ff0b25e9" />
+<img width="1000" height="1371" alt="MovilesSemana4 drawio" src="https://github.com/user-attachments/assets/2a93cf28-5f87-4920-a03f-6839ff0b25e9" />
 
 
 ---
