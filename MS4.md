@@ -63,6 +63,22 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 > Agitation: When staff are constantly shouting over music, handling impatient crowds, and manually tracking orders, the entire atmosphere shifts from fun to chaotic. Frustrated employees mean higher turnover, which increases training costs and lowers long-term service quality for venues.
 
 > Solution: Tap and Toast simplifies staff operations with digital order management—bartenders receive clear, organized orders directly in their system, reducing errors and communication stress. By streamlining workflows, staff can focus on service quality rather than chaos, leading to higher morale, efficiency, and customer satisfaction.
+
+### 3.9 PAS 9 – The Marketing & Sponsorship Perspective (Andrés Caballero)
+
+> Problem: Sponsors and marketers at events often struggle to measure the impact of their promotions in real time. They lack data on how discounts, ads, or branded deals translate into actual sales during the event, making ROI measurement and optimization nearly impossible.
+
+> Agitation: Imagine investing thousands of dollars in a sponsorship deal for a major festival, only to leave without knowing if attendees actually engaged with your offers. Traditional methods—like post-event surveys—are too slow, inaccurate, and provide little actionable insight for future campaigns.
+
+> Solution: Tap and Toast integrates marketing analytics directly into the ordering system. Sponsors can see redemption rates for promos instantly, track which campaigns resonate most with attendees, and adjust offers dynamically during the event. This creates measurable ROI, stronger partnerships, and higher event satisfaction.
+
+### 3.10 PAS 10 – The Venue Owner’s Long-Term Growth Perspective (Andrés Caballero)
+
+> Problem: Venue owners face stagnating growth due to outdated sales processes. Manual systems limit scalability, and customer dissatisfaction during peak events hinders repeat attendance. Without clear insights into operational performance, owners struggle to plan effectively for future expansion.
+
+> Agitation: Running a venue that feels "packed" every weekend should mean higher profits, yet owners often find themselves plateauing. Long queues, poor service flow, and lost sales opportunities not only limit immediate revenue but also cap the venue’s long-term growth potential.
+
+> Solution: Tap and Toast equips venue owners with data-driven insights on sales trends, peak hours, and customer preferences. By automating and streamlining service, owners can reduce waste, optimize staffing, and enhance the customer experience—creating a scalable model for sustained growth and higher profitability.
 ---
 
 ## 4. Context Canvas
