@@ -79,6 +79,8 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 > Agitation: Running a venue that feels "packed" every weekend should mean higher profits, yet owners often find themselves plateauing. Long queues, poor service flow, and lost sales opportunities not only limit immediate revenue but also cap the venue’s long-term growth potential.
 
 > Solution: Tap and Toast equips venue owners with data-driven insights on sales trends, peak hours, and customer preferences. By automating and streamlining service, owners can reduce waste, optimize staffing, and enhance the customer experience—creating a scalable model for sustained growth and higher profitability.
+
+
 ---
 
 ## 4. Context Canvas
