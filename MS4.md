@@ -14,7 +14,7 @@ TapAndToast is a mobile application that centralizes the ordering and payment pr
 
 ---
 
-## 2. Personas
+## 2. Analytics Persona
 
 ---
 
