@@ -1,5 +1,6 @@
 # Index
 
-*   [MS2: Problem Analysis & Interview Structure](MS2)
-*   [MS3: Defining a solution](MS3)
-*   [MS4 – Deliverable Report](MS4)
+*   [Sprint 1](Sprint-1)
+*   [Sprint 2](Sprint-2)
+*   [Sprint 3](Sprint-3)
+*   [Sprint 4](Sprint-4)
