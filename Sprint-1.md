@@ -48,3 +48,6 @@ The value proposition of TapAndToast is clearly differentiated for its two main 
 *   **Operational Efficiency:** Minimizes bottlenecks at the bar, reduces order errors, and streamlines the pickup process.
 *   **Data-Driven Decision-Making:** Provides real-time visibility into inventory and sales trends for proactive management.
 *   **Enhanced Customer Satisfaction:** Offers a modern, superior experience that encourages loyalty and repeat business.
+
+### **3. Context Canvas**
+<img width="1200" height="800" alt="MovilesSemana4 drawio" src="https://github.com/user-attachments/assets/2a93cf28-5f87-4920-a03f-6839ff0b25e9" />
