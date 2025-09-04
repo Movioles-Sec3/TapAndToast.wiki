@@ -55,8 +55,6 @@ The value proposition of TapAndToast is clearly differentiated for its two main 
 
 ### **6. Business Questions**
 
-### **6. Business Questions**
-
 ---
 
 #### **Type 1 – App’s Telemetry (2 questions)**  
