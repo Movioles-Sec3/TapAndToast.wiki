@@ -51,3 +51,42 @@ The value proposition of TapAndToast is clearly differentiated for its two main 
 
 ### **3. Context Canvas**
 <img width="1200" height="800" alt="MovilesSemana4 drawio" src="https://github.com/user-attachments/assets/2a93cf28-5f87-4920-a03f-6839ff0b25e9" />
+
+
+### **6. Business Questions**
+
+### **6. Business Questions**
+
+---
+
+#### **Type 1 – App’s Telemetry (2 questions)**  
+- **Q1:** What proportion of QR code scans fail on the first attempt, segmented by device/OS, scanner API version, and ambient-light range, , over the last 30 days?  
+- **Q2:** In which step of the flow (menu, cart, payment, QR pickup) does the app register the highest error/failure rate, and with which device/OS combinations?
+
+---
+
+#### **Type 2 – Direct User Experience Improvement (4 questions)**  
+- **Q3:** At which step of the checkout process do most users abandon their orders, and what patterns (payment method, item type, waiting time) are associated with it, by hour of day?  
+- **Q4:** What is the median waiting time from “order ready” notification to “order picked up,” segmented by peak vs. off-peak hours?  
+- **Q5:** Which product categories are most frequently re-ordered during events, and at what times, by venue/location?  
+- **Q6:** What is the median time-to-success for scanning and validating a QR code, by camera permission status and in-app guidance (with vs. without overlay), and how does it change after UI tweaks?
+
+---
+
+#### **Type 3 – New or Deprecated/Updated Features (4 questions)**  
+- **Q7:** What percentage of users adopt the favorite/re-order feature, and by how much does it reduce order completion time versus the standard flow (median and p95), by cohort?  
+- **Q8:** How does the fast pickup lane perform versus the standard bar queue in measurable outcomes: average wait time, queue abandonment rate, orders per hour (throughput), and % on-time pickups, segmented by peak vs. off-peak?
+- **Q9:** How much interest is there in a potential seat-delivery feature, measured by in-app searches/taps for it and feedback requests, and what is the modeled impact on prep/serving times?  
+- **Q10:** What percentage of users adopt Guest Checkout, and how does it change checkout completion rate and time vs. Login-required, segmented by new vs. returning users and peak vs. off-peak?
+
+---
+
+#### **Type 4 – Benefits from Data (2 questions)**  
+- **Q11:** Which products are most likely to run out of stock during peak times, based on real-time sales velocity and replenishment history, and what is the predicted time-to-stockout (ETA) per item?  
+- **Q12:** Which product pairings drive the highest incremental cross sell probability (add-on within the same order), controlling for time of day and event type?
+
+---
+
+#### **Type 5 – Performance Sensitivity (2 questions)**  
+- **Q13:** What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?  
+- **Q14:** What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
