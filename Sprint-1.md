@@ -139,3 +139,141 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 #### **Type 5 – Performance Sensitivity (2 questions)**  
 - **Q13:** What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?  
 - **Q14:** What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
+
+
+### **9 QS quality scenarios**
+---
+
+#### **QS 1**  
+
+| Scenario name | Loss of connection during order |
+|---------------|---------------------------------|
+| **Quality attributes** | connectivity, resilience |
+| **App status and context** | The customer is browsing the menu and selecting items. |
+| **Changes in the context** | The user loses network connection mid-selection. |
+| **System reaction** | The app saves the current state locally and retries synchronization when connectivity is restored. |
+
+---
+
+#### **QS 2**  
+
+
+| Scenario name | Interrupted payment due to network failure |
+|---------------|--------------------------------------------|
+| **Quality attributes** | Security, resilience, availability |
+| **App status and context** | The customer confirms the purchase and the payment is being processed. |
+| **Changes in the context** | Wi-Fi disconnects or cellular signal drops. |
+| **System reaction** | stores the transaction in a secure queue and retries when connectivity is back, notifying the user of success or failure. |
+
+---
+
+#### **QS 3**  
+
+
+| Scenario name | Low battery |
+|---------------|---------------------------------|
+| **Quality attributes** | Usability, resilience |
+| **App status and context** | The app is running in the background waiting for an order-ready notification. |
+| **Changes in the context** | The phone enters battery saver mode and closes background processes. |
+| **System reaction** | The app persists session state locally and ensures push notification is logged on the server, so the user recovers their order status when reopening the app. |
+---
+
+#### **QS 4**  
+
+
+| Scenario name | Slow load times during peak usage |
+|---------------|-----------------------------------|
+| **Quality attributes** | Performance, scalability |
+| **App status and context** | Thousands of users open the app simultaneously during a concert. |
+| **Changes in the context** | Backend traffic spikes beyond normal load. |
+| **System reaction** | The app prioritizes loading critical data |
+
+---
+
+#### **QS 5**  
+
+
+| Scenario name | QR scan in low-light conditions |
+|---------------|---------------------------------|
+| **Quality attributes** | Usability, accessibility, performance |
+| **App status and context** | The customer reaches the CounterPass Lane to pick up their order. |
+| **Changes in the context** | The venue is dark and the QR reader struggles. |
+| **System reaction** | The app auto-adjusts screen brightness and  displays the code in high-contrast mode|
+
+---
+#### **QS 6**  
+
+
+| Scenario name | Usability errors in noisy environment |
+|---------------|---------------------------------------|
+| **Quality attributes** | Accessibility, usability |
+| **App status and context** | The bartender is viewing incoming orders. |
+| **Changes in the context** | Loud music prevents verbal confirmation. |
+| **System reaction** | The system uses clear icoography, color-coded status, and grouped items  to minimize confusio|
+
+---
+#### **QS 7**  
+
+
+| Scenario name | Memory pressure on the device |
+|---------------|--------------------------------|
+| **Quality attributes** | Performance, resilience |
+| **App status and context** | The user has many apps open while using Tap&Toast. |
+| **Changes in the context** | The OS reclaims memory and closes background apps. |
+| **System reaction** | Tap&Toast saves session and order state locally, resuming  when the user reopens the app. |
+---
+
+#### **QS 8**  
+
+
+| Scenario name | Secure payment under network attack |
+|---------------|-------------------------------------|
+| **Quality attributes** | Security, resilience |
+| **App status and context** | The customer pays via card. |
+| **Changes in the context** | A malicious actor attempts a man in the middle attack on bar's Wi-Fi. |
+| **System reaction** | The app enforces end to end encryption, validates certificates, and prevents sensitive data exposure in logs. |
+
+---
+#### **QS 9**  
+
+
+| Scenario name | Order-ready notification not delivered |
+|---------------|-----------------------------------------|
+| **Quality attributes** | Availability, usability, resilience |
+| **App status and context** | The bartender marks an order as ready. |
+| **Changes in the context** | Push notification fails. |
+| **System reaction** | The app uses real-time order status queries to ensure the user can still see when their order is ready. |
+
+
+---
+#### **QS 10**  
+
+
+| Scenario name | Multi-event scalability |
+|---------------|--------------------------|
+| **Quality attributes** | Scalability, performance, availability |
+| **App status and context** | Tap&Toast is being used at multiple concerts and bars simultaneously. |
+| **Changes in the context** | The backend faces thousands of concurrent requests. |
+| **System reaction** | Cloud auto-scaling and load balancing are triggered to keep latency low. |
+
+---
+#### **QS 11**  
+
+
+| Scenario name | Authentication failure mid-event |
+|---------------|----------------------------------|
+| **Quality attributes** | Security, availability |
+| **App status and context** | The customer has active orders in process. |
+| **Changes in the context** | Session token expires or fails validation. |
+| **System reaction** | The app silently refreshes tokens, keeps order state linked to the account, and avoids disrupting access to already paid orders. |
+
+---
+#### **QS 12**  
+
+
+| Scenario name | Accessibility for visually impaired users |
+|---------------|--------------------------------------------|
+| **Quality attributes** | Accessibility, usability |
+| **App status and context** | A low vision attendee browses the menu in a dark concert environment. |
+| **Changes in the context** | Default font size or contrast is insufficient. |
+| **System reaction** | The app supports screen readers, dynamic font scaling, and high-contrast mode to guarantee accessibility. |
