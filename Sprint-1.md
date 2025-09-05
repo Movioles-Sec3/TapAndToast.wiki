@@ -140,6 +140,117 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 - **Q13:** What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?  
 - **Q14:** What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
 
+### **8 Functional Scenarios (FS)**
+
+---
+
+#### **FS1 – User Login**
+| **Scenario name**          | User Login                                                                               |
+|----------------------------|------------------------------------------------------------------------------------------|
+| **App status and context** | The attendee opens the app and is presented with the login screen.                       |
+| **User action**            | The attendee enters email and password and presses **Login**.                            |
+| **System reaction**        | The system validates credentials, retrieves user data, and redirects to the home screen. |
+
+---
+
+#### **FS2 – Product Browsing**
+| **Scenario name**          | Product Browsing                                                                   |
+|----------------------------|------------------------------------------------------------------------------------|
+| **App status and context** | The attendee is logged in and on the home screen.                                  |
+| **User action**            | The attendee selects a product category (e.g., Beverages).                         |
+| **System reaction**        | The system queries the product database and displays available items with details. |
+
+---
+
+#### **FS3 – Add Item to Cart**
+| **Scenario name**          | Add Item to Cart                                                             |
+|----------------------------|------------------------------------------------------------------------------|
+| **App status and context** | The attendee is viewing a product list.                                      |
+| **User action**            | The attendee taps **Add to Cart** for an item.                               |
+| **System reaction**        | The system updates the cart, sets quantity to 1, and recalculates the total. |
+
+---
+
+#### **FS4 – Modify Cart**
+| **Scenario name**          | Modify Cart                                                      |
+|----------------------------|------------------------------------------------------------------|
+| **App status and context** | The attendee is viewing the cart.                                |
+| **User action**            | The attendee changes the quantity of an item from 1 to 3.        |
+| **System reaction**        | The system updates the item quantity and recalculates the total. |
+
+---
+
+#### **FS5 – Checkout Initiation**
+| **Scenario name**          | Checkout Initiation                                      |
+|----------------------------|----------------------------------------------------------|
+| **App status and context** | The attendee has items in the cart.                      |
+| **User action**            | The attendee presses **Checkout**.                       |
+| **System reaction**        | The system loads and displays available payment options. |
+
+---
+
+#### **FS6 – Payment Confirmation**
+| **Scenario name**          | Payment Confirmation                                                           |
+|----------------------------|--------------------------------------------------------------------------------|
+| **App status and context** | The attendee is on the checkout screen.                                        |
+| **User action**            | The attendee selects a payment method and confirms.                            |
+| **System reaction**        | The system processes the payment, confirms success, and generates an order ID. |
+
+---
+
+#### **FS7 – QR Code Generation**
+| **Scenario name**          | QR Code Generation                                         |
+|----------------------------|------------------------------------------------------------|
+| **App status and context** | The payment has been successfully completed.               |
+| **User action**            | The attendee waits for confirmation.                       |
+| **System reaction**        | The system generates a unique QR code linked to the order. |
+
+---
+
+#### **FS8 – Order Pickup**
+| **Scenario name**          | Order Pickup                                                                         |
+|----------------------------|--------------------------------------------------------------------------------------|
+| **App status and context** | The attendee arrives at the bar counter.                                             |
+| **User action**            | The attendee shows their QR code for scanning.                                       |
+| **System reaction**        | The system validates the QR code, verifies the order, and marks it as **Picked Up**. |
+
+---
+
+#### **FS9 – Reorder Favorite**
+| **Scenario name**          | Reorder Favorite                                                                       |
+|----------------------------|----------------------------------------------------------------------------------------|
+| **App status and context** | The attendee is logged in and browsing their profile.                                  |
+| **User action**            | The attendee selects **Reorder Last Order**.                                           |
+| **System reaction**        | The system retrieves the last order, pre-fills the cart, and updates prices if needed. |
+
+---
+
+#### **FS10 – Notifications**
+| **Scenario name**          | Notifications                                                                  |
+|----------------------------|--------------------------------------------------------------------------------|
+| **App status and context** | The attendee has placed an order.                                              |
+| **User action**            | The attendee waits for the preparation to finish.                              |
+| **System reaction**        | The system sends a mobile notification when the order is **Ready for Pickup**. |
+
+---
+
+#### **FS11 – Error Handling (Payment Failure)**
+| **Scenario name**          | Payment Failure Handling                                          |
+|----------------------------|-------------------------------------------------------------------|
+| **App status and context** | The attendee is at checkout.                                      |
+| **User action**            | The attendee tries to pay with a card with insufficient funds.    |
+| **System reaction**        | The system displays an error and requests another payment method. |
+
+---
+
+#### **FS12 – Analytics & Feedback**
+| **Scenario name**          | Analytics & Feedback                                           |
+|----------------------------|----------------------------------------------------------------|
+| **App status and context** | The attendee has successfully picked up their order.           |
+| **User action**            | The attendee rates the service (1–5 stars).                    |
+| **System reaction**        | The system saves the feedback into the database for analytics. |
+
+---
 
 ### **9 QS quality scenarios**
 ---
