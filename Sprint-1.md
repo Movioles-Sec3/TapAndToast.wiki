@@ -55,12 +55,12 @@ The value proposition of TapAndToast is clearly differentiated for its two main 
 ### **5. Empathy Maps**
 
 ### 5.1 Empathy Map: The Venue Attendee 
-<img width="750" height="1000" alt="Empathy map Template_2025-09-05_02-48-32" src="https://github.com/user-attachments/assets/3be320ad-15b2-47f5-8eb0-b5224973d393" />
+<img width="650" height="800" alt="Empathy map Template_2025-09-05_02-48-32" src="https://github.com/user-attachments/assets/3be320ad-15b2-47f5-8eb0-b5224973d393" />
 
 ### 5.2
 
 ### 5.3 Empathy Map: Live Event Attendee
-<img width="750" height="1000" alt="Empathy map Template_2025-09-05_03-00-36" src="https://github.com/user-attachments/assets/1bbc7203-719a-4623-9337-72dacb1d70f2" />
+<img width="650" height="800" alt="Empathy map Template_2025-09-05_03-00-36" src="https://github.com/user-attachments/assets/1bbc7203-719a-4623-9337-72dacb1d70f2" />
 
 
 ### **6. Business Questions**
