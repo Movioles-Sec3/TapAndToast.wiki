@@ -78,7 +78,9 @@ This persona represents Elena, an Operations Director of a renowned bar in Bogot
 
 #### 4.4 Analytics Persona - Bar Owner
 
+This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals are to analyze sales performance and customer behavior during live events, identify peak hours, and understand which items are most popular. She expects accurate, real-time dashboards for sales, stock, and wait times to make quick operational decisions.
 
+<img width="750" height="800" alt="analyticsper drawio" src="https://github.com/user-attachments/assets/c01930ba-ad0e-44d8-a7c3-8af84c6ead9f" />
 
 ### **5. Empathy Maps**
 
