@@ -52,14 +52,42 @@ The value proposition of TapAndToast is clearly differentiated for its two main 
 ### **3. Context Canvas**
 <img width="1200" height="800" alt="MovilesSemana4 drawio" src="https://github.com/user-attachments/assets/2a93cf28-5f87-4920-a03f-6839ff0b25e9" />
 
+### **4. Personas**
+
+#### 4.1 Prospective Persona - Live event attendee
+
+This persona represents Sebastian, a student finishing his studies that likes to go to live events, like concerts, festivals and others. He just wants to enjoy the most out of the event and not miss a lot if he wants to buy something.
+
+<img width="750" height="800" alt="p1 drawio (1)" src="https://github.com/user-attachments/assets/cffc868c-c462-41ad-bb80-926f46bacb7f" />
+
+
+
+#### 4.2 Prospective Persona - Venue Operations Manager
+
+This persona represents Santiago, a venue manager who oversees operations during concerts, festivals, and private events. His main goals are to avoid stockouts, keep lines short, and improve the customer experience while increasing sales. 
+
+<img width="750" height="800" alt="p2 drawio (3)" src="https://github.com/user-attachments/assets/5d1342df-bfe4-41cd-a2b2-054231ec7d56" />
+
+
+
+#### 4.3 Prospective Persona - Bar Operations Manager 
+
+
+This persona represents Elena, an Operations Director of a renowned bar in Bogotá, showcasing her main pain points and the key operational bottlenecks she faces.
+<img width="750" height="800" alt="p3 drawio" src="https://github.com/user-attachments/assets/1373464f-7d0d-43bd-a3ff-bbd6279050c7" />
+
+#### 4.4 Analytics Persona - Bar Owner
+
+
+
 ### **5. Empathy Maps**
 
-### 5.1 Empathy Map: The Venue Attendee 
+#### 5.1 Empathy Map: The Venue Attendee 
 <img width="650" height="800" alt="Empathy map Template_2025-09-05_02-48-32" src="https://github.com/user-attachments/assets/3be320ad-15b2-47f5-8eb0-b5224973d393" />
 
-### 5.2
+#### 5.2
 
-### 5.3 Empathy Map: Live Event Attendee
+#### 5.3 Empathy Map: Live Event Attendee
 <img width="650" height="800" alt="Empathy map Template_2025-09-05_03-00-36" src="https://github.com/user-attachments/assets/1bbc7203-719a-4623-9337-72dacb1d70f2" />
 
 
