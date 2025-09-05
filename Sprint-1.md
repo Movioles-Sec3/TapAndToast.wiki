@@ -52,6 +52,9 @@ The value proposition of TapAndToast is clearly differentiated for its two main 
 ### **3. Context Canvas**
 <img width="1200" height="800" alt="MovilesSemana4 drawio" src="https://github.com/user-attachments/assets/2a93cf28-5f87-4920-a03f-6839ff0b25e9" />
 
+### **5. Empathy Maps**
+
+
 
 ### **6. Business Questions**
 
