@@ -87,10 +87,21 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 #### 5.1 Empathy Map: The Venue Attendee 
 <img width="650" height="800" alt="Empathy map Template_2025-09-05_02-48-32" src="https://github.com/user-attachments/assets/3be320ad-15b2-47f5-8eb0-b5224973d393" />
 
-#### 5.2
+#### 5.2 Empathy Map: Venue Operations Manager
+<img width="650" height="800" alt="Agregar un título(3)" src="https://github.com/user-attachments/assets/17c338b6-0b7c-4490-906f-17866ae90c9f" />
+
 
 #### 5.3 Empathy Map: Live Event Attendee
 <img width="650" height="800" alt="Empathy map Template_2025-09-05_03-00-36" src="https://github.com/user-attachments/assets/1bbc7203-719a-4623-9337-72dacb1d70f2" />
+
+#### 5.4 Empathy Map: Bartender / Bar Staff
+
+<img width="650" height="800" alt="Agregar un título(4)" src="https://github.com/user-attachments/assets/ccc59390-5e80-4b58-a5f5-ae3124a845c1" />
+
+
+#### 5.5 Empathy Map: Event Technology Coordinator
+
+<img width="650" height="800" alt="Agregar un título(5)" src="https://github.com/user-attachments/assets/3b207a77-95f2-4dee-8617-6107167a01fe" />
 
 
 ### **6. Business Questions**
