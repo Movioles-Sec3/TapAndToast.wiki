@@ -456,3 +456,7 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 | **App status and context** | A low vision attendee browses the menu in a dark concert environment. |
 | **Changes in the context** | Default font size or contrast is insufficient. |
 | **System reaction** | The app supports screen readers, dynamic font scaling, and high-contrast mode to guarantee accessibility. |
+
+# Ethical Video
+
+https://www.canva.com/design/DAGyHug-65I/Tr6jAFlkRf0RJJ8XcmmB4A/edit?utm_content=DAGyHug-65I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
