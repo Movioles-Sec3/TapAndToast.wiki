@@ -205,10 +205,10 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 - **Q13:** What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?  
 - **Q14:** What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
 
-### **7 Value Distribution Map**
+### **7. Value Distribution Map**
 ![VD Map](https://github.com/Movioles-Sec3/TapAndToast/blob/main/profile/VD%20MAP.png)
 
-### **8 Functional Scenarios (FS)**
+### **8. Functional Scenarios (FS)**
 
 ---
 
@@ -320,7 +320,7 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 
 ---
 
-### **9 QS quality scenarios**
+### **9. QS quality scenarios**
 ---
 
 #### **QS 1**  
@@ -457,6 +457,6 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 | **Changes in the context** | Default font size or contrast is insufficient. |
 | **System reaction** | The app supports screen readers, dynamic font scaling, and high-contrast mode to guarantee accessibility. |
 
-# Ethical Video
+## Ethical Video
 
 https://www.canva.com/design/DAGyHug-65I/Tr6jAFlkRf0RJJ8XcmmB4A/edit?utm_content=DAGyHug-65I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
