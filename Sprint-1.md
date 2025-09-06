@@ -459,4 +459,4 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 
 ## Ethical Video
 
-https://www.canva.com/design/DAGyHug-65I/Tr6jAFlkRf0RJJ8XcmmB4A/edit?utm_content=DAGyHug-65I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+https://youtu.be/dzZYg2ew0MA
