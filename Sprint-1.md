@@ -460,3 +460,8 @@ This persona represents Andrea Gonzalez, a bar owner in Bogota. Her main goals a
 ## Ethical Video
 
 https://youtu.be/dzZYg2ew0MA
+
+
+## Task Assignment
+
+For in depth information on task assignment inside the team, please refer to the kanban board on the projects section.
