@@ -14,3 +14,21 @@ While the status quo forces a trade-off between enjoying an event and getting re
 | **Order Accuracy** | **High.** The order is digitally transmitted exactly as the user selected it, removing communication barriers. | **Prone to human error.** Orders are frequently misheard in noisy environments, leading to incorrect drinks and frustration. |
 | **Customer Experience** | **Empowering & Seamless.** The user is in control, saves valuable time, and avoids the most frustrating parts of the venue experience. | **Frustrating & Inefficient.** The process is a major pain point that detracts from the overall enjoyment of the event. |
 | **Value for Venues** | Increased order volume, reduced staff stress, fewer errors, and access to real-time sales data for operational optimization. | Lost revenue from customers who abandon long queues, operational bottlenecks, and a reliance on manual post-event sales reconciliation. |
+
+## 2. UI/UX Design Aspects
+
+### 2.1 Color Palette and Rationale
+
+Our color palette is designed to create an experience that is trustworthy, modern, and easy to navigate in the dynamic environments of live events. We have developed both Light and Dark mode variants to ensure user comfort and accessibility in any lighting condition, from a sunlit festival to a dimly lit bar.
+
+The rationale behind our key color choices is as follows:
+
+| Color Role | Color HEX | Preview | Rationale |
+| :--- | :--- | :--- | :--- |
+| **Primary** | `#4A90E2` | ![#4A90E2](https://via.placeholder.com/15/4A90E2/FFFFFF?text=+) | **Trust and Reliability.** This calm, professional blue is our primary action color. For an app that handles payments, it is crucial to instill a sense of security and trust. This color will be used for key actions like "Pay Now" and "Confirm Order" to make users feel confident in their transactions. |
+| **Secondary** | `#7B61FF` | ![#7B61FF](https://via.placeholder.com/15/7B61FF/FFFFFF?text=+) | **Energy and Modernity.** This vibrant purple adds a dynamic and modern feel that reflects the energetic atmosphere of events. It will be used for secondary actions, highlighting special offers, or adding a touch of brand personality without competing with the primary call-to-action. |
+| **Accent** | `#FF6B6B` | ![#FF6B6B](https://via.placeholder.com/15/FF6B6B/FFFFFF?text=+) | **Attention and Urgency.** This bright, energetic coral-red is used sparingly to draw immediate attention. It is perfect for notifications, error states, or highlighting urgent information (like a "Limited Time Offer" badge), ensuring users see critical information at a glance. |
+| **Backgrounds & Surfaces** | `#FFFFFF` / `#F5F7FA` (Light)<br>`#121212` / `#1E1E1E` (Dark) | N/A | **Clarity and Focus.** Our neutral backgrounds (white/gray for Light Mode, black/dark gray for Dark Mode) provide a clean, uncluttered canvas. This ensures that content, especially product images and text, is highly legible and that the interactive colors stand out, guiding the user's focus. |
+| **Text** | `#1A1A1A` / `#5F6A7D` (Light)<br>`#FFFFFF` / `#B0B3B8` (Dark) | N/A | **Readability and Hierarchy.** The high-contrast text colors are chosen for maximum legibility on mobile screens. The use of a primary and a secondary text color helps to establish a clear visual hierarchy, making information easy to scan and understand quickly. |
+
+The consistent use of these colors across both Light and Dark modes ensures a cohesive brand experience while prioritizing user comfort and accessibility.
