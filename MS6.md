@@ -34,3 +34,17 @@ The rationale behind our key color choices is as follows:
 The consistent use of these colors across both Light and Dark modes ensures a cohesive brand experience while prioritizing user comfort and accessibility.
 
 
+### 2.2 Font Usage and Rationale
+
+Body / UI Font (Inter)
+
+Inter is optimized for screens, offering excellent readability at small sizes, which is critical for menus, receipts, and payment forms in a busy event setting. Its neutral style feels modern and digital-first, ensuring the app communicates trust and efficiency without distraction.
+
+Headers / Branding Font (Montserrat)
+
+Montserrat adds character and presence, making headers, section titles, and taglines stand out. Its geometric style feels bold and energetic, which matches the lively atmosphere of concerts and festivals while reinforcing TapAndToast’s modern brand identity.
+
+Fallback Fonts (SF Pro / Roboto)
+
+Using SF Pro on iOS and Roboto on Android ensures the app always feels native to the platform. These system defaults guarantee smooth performance, wide language support, and user familiarity, reinforcing trust in a payment-handling app.
+
