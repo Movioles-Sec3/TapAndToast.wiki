@@ -48,3 +48,20 @@ Fallback Fonts (SF Pro / Roboto)
 
 Using SF Pro on iOS and Roboto on Android ensures the app always feels native to the platform. These system defaults guarantee smooth performance, wide language support, and user familiarity, reinforcing trust in a payment-handling app.
 
+### 2.3 Icon and images
+
+Venue / Bar Selection
+
+Using real images of bars makes the experience feel personal and event-specific, helping users quickly identify where they want to order from. Adding overlays ensures the text is always readable, while icons like location pins or wait-time clocks give quick, actionable context without clutter.
+
+Menu Items
+
+Small product photos give authenticity and help users feel confident in their choices. When photos aren’t available, vector icons maintain consistency and clarity. Category icons (beer, cocktails, food) make browsing fast and intuitive, reducing friction in a busy event setting.
+
+Order & Pickup Flow
+
+Icons like QR codes, checkmarks, and notifications communicate progress instantly, which is critical in crowded venues where attention is divided. Simple illustrations for pickup instructions keep the experience approachable while avoiding information overload.
+
+Style Guidelines
+
+Outline icons with rounded edges create a modern and friendly look, aligning with the event vibe. Real photos paired with fallback illustrations ensure flexibility, while rounded corners and soft shadows keep the UI visually consistent and trustworthy.
