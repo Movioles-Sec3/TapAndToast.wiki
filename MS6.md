@@ -65,3 +65,37 @@ Icons like QR codes, checkmarks, and notifications communicate progress instantl
 Style Guidelines
 
 Outline icons with rounded edges create a modern and friendly look, aligning with the event vibe. Real photos paired with fallback illustrations ensure flexibility, while rounded corners and soft shadows keep the UI visually consistent and trustworthy.
+
+
+### 2.4 UI Prototype (Figma)
+
+
+### 2.5 Navigation Pattern
+
+Login / Onboarding
+
+Starting with a simple login ensures security and personalization, letting users save payment methods and order history. A quick onboarding screen can explain the core benefit — “Skip the line, not the show” — before entering the main flow.
+
+Bar Selection
+
+Choosing the bar first reflects the real-world event setup, where multiple bars may exist. Showing each bar with an image makes it easy to identify, while small icons for location or wait time help users decide quickly without confusion.
+
+Main Page / Promotions
+
+Highlighting featured products or specials at the top gives venues a way to drive sales while offering users a shortcut if they see something appealing immediately. This reduces steps for those who just want the most popular options fast.
+
+Category Browsing
+
+For users with specific preferences, categories like cocktails, bottles, or food make exploration structured and intuitive. Icons paired with categories reduce cognitive load, making navigation smooth even in noisy, distracting environments.
+
+Item Selection & Cart
+
+Selecting an item with quantity controls and an “Add to Cart” button mirrors e-commerce best practices, giving familiarity. The cart in the top-right corner provides quick access and transparency, so users can see costs and adjust orders without backtracking.
+
+Checkout & Payment
+
+The checkout screen offers a full order summary, reinforcing confidence before paying. Tapping the pay button hands off to a secure banking API, which builds trust for users handling money in a crowded setting.
+
+Order Confirmation & QR Code
+
+After payment, the QR code becomes the digital “ticket” for pickup. A status message (“Not ready yet” → “Your order is ready”) reduces uncertainty and lets users enjoy the event while they wait. The bartender scanning the QR finalizes the flow, closing the loop seamlessly.
