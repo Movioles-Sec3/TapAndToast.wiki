@@ -138,20 +138,20 @@ For this point, we created the following six views:
 📌 **Repository:** [Frontend-Flutter](https://github.com/Movioles-Sec3/Frontend-Flutter.git) 
 
 ### 1. Login 
-<img width="269" height="585"![loginflutter](https://github.com/user-attachments/assets/2a186a2a-5024-4005-92bf-44a3e78958e5)/> 
+<img width="269" height="585" src="https://github.com/user-attachments/assets/2a186a2a-5024-4005-92bf-44a3e78958e5"/> 
 
 
 ### 2. Home  
-<img width="269" height="585"![homeflutter](https://github.com/user-attachments/assets/82db7c4b-11ba-4b45-a1c1-25fd35882870) /> 
+<img width="269" height="585" src="https://github.com/user-attachments/assets/82db7c4b-11ba-4b45-a1c1-25fd35882870" /> 
 
 ### 3. Categories  
-<img width="269" height="585"![categoriesflutter](https://github.com/user-attachments/assets/a76d4a42-c38e-4e41-a6be-3c7f6e6eb789)/> 
+<img width="269" height="585" src="https://github.com/user-attachments/assets/a76d4a42-c38e-4e41-a6be-3c7f6e6eb789" /> 
 
 ### 4. Products  
-<img width="269" height="585"![productflutter](https://github.com/user-attachments/assets/afed72c3-9ad4-444f-87c6-645bd9d12c19)/> 
+<img width="269" height="585" src="https://github.com/user-attachments/assets/afed72c3-9ad4-444f-87c6-645bd9d12c19"/> 
 
 ### 5. Order Summary  
-<img width="269" height="585"![orderflutter](https://github.com/user-attachments/assets/37e6e3cc-9239-4982-9e4f-2fbd275db1ff)/> 
+<img width="269" height="585" src="https://github.com/user-attachments/assets/37e6e3cc-9239-4982-9e4f-2fbd275db1ff"/> 
 
 ### 6. Order Pickup  
-<img width="269" height="585"![qrflutter](https://github.com/user-attachments/assets/950f62d1-8165-4a04-9235-ce0423ac21a3)/> 
+<img width="269" height="585" src="https://github.com/user-attachments/assets/950f62d1-8165-4a04-9235-ce0423ac21a3"/> 
