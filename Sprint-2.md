@@ -5,6 +5,12 @@
 
 # Sprint 2 (Delivery)
 
+## Repositories
+- **Analytics Pipeline and Dashboard:** [Analytics](https://github.com/Movioles-Sec3/Analytics)
+- **Kotlin Front:** [Frontend-Kotlin](https://github.com/Movioles-Sec3/Frontend-Kotlin)
+- **Flutter Front:** [Frontend-Flutter](https://github.com/Movioles-Sec3/Frontend-Flutter)
+- **Backend:** [Backend](https://github.com/Movioles-Sec3/Backend)
+
 ## 1. Business Questions (BQs) Implemented
 
 Below are the Business Questions implemented for Sprint 2, categorized by their respective type and accompanied by a rationale explaining their relevance to TapAndToast’s problem and value proposition.
