@@ -5,13 +5,19 @@
 
 # Sprint 2 (Delivery)
 
-## BQ Implements
+## 1. Business Questions (BQs) Implemented
 
-Q13: What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?
-Q14: What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
+Below are the Business Questions implemented for Sprint 2, categorized by their respective type and accompanied by a rationale explaining their relevance to TapAndToast’s problem and value proposition.
 
-Type 2 used:
-Q4: What is the median waiting time from “order ready” notification to “order picked up,” segmented by peak vs. off-peak hours?
+| **ID** | **Business Question** | **Type** | **Rationale** |
+|:------:|-----------------------|:---------:|----------------|
+| **Q4** | What is the median waiting time from “order ready” notification to “order picked up,” segmented by peak vs. off-peak hours? | **Type 2 – Direct User Experience Improvement** | This question measures one of the main pain points in event venues: long waiting times. Understanding when delays occur helps us improve the pickup process and overall user satisfaction by reducing friction during peak hours. |
+| **Q5** | Which product categories are most frequently re-ordered during events, and at what times? | **Type 2 – Direct User Experience Improvement** | Re-order frequency reveals user preferences and peak demand patterns. By tracking which items are most often re-ordered, we can support event organizers in optimizing menu placement, promotions, and stock management. |
+| **Q7** | What percentage of users adopt the favorite/re-order feature, and by how much does it reduce order completion time versus the standard flow (median and p95), by cohort? | **Type 3 – New or Updated Features** | This question evaluates adoption and efficiency of new features, particularly the “favorite/re-order” option. It helps validate whether these improvements actually speed up the order process and increase user engagement. |
+| **Q9** | How much interest is there in a potential seat-delivery feature, measured by in-app searches/taps for it and feedback requests, and what is the modeled impact on prep/serving times? | **Type 3 – New or Updated Features** | This BQ explores user demand for a future enhancement (seat delivery). Understanding this demand allows us to prioritize new functionalities and assess their potential operational impact before full development. |
+| **Q13** | What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations? | **Type 5 – Performance Sensitivity** | Since performance directly affects user retention, this metric identifies how fast the app becomes usable on different devices and networks. Tracking improvements after optimizations validates the technical quality of the app. |
+| **Q14** | What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class? | **Type 5 – Performance Sensitivity** | The payment stage is critical for conversion. Measuring delays between tapping “Pay” and confirmation helps ensure a seamless transaction flow, reduce user frustration, and detect network-related bottlenecks. |
+
 
 ## Architectural Design — 6 Patterns/Architectures
 
