@@ -57,19 +57,6 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 * Clean testable architecture with clear separation of concerns
 * Scales cleanly per screen with independent ViewModels
 
-**Diagram implementation MVMM** 
-
-<img width="609" height="287" alt="{103122EF-ED70-4586-9D66-A2EE332D515D}" src="https://github.com/user-attachments/assets/e014f58a-3102-4e3b-bf19-15d0cadc4285" />
-
-**Diagram Description:** This diagram shows the MVVM architecture implementation in our TapAndToast mobile app. The View layer (Activities) communicates only with ViewModels, which handle business logic and state management. ViewModels interact with the Model layer (Repositories) that abstract data access from REST APIs and local storage. This separation ensures testability, maintainability, and lifecycle-aware UI updates through LiveData observations.
-
-**Respository + MVVMM + Data Sources**
-
-<img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
-
-**Diagram Description:**
-The MVVM architecture is reflected in the clear separation of Views (Activities), ViewModels, and Repositories layers. Each Activity observes the state of its corresponding ViewModel through LiveData/StateFlow, while ViewModels act as intermediaries that expose processed data from Repositories. This structure completely decouples presentation logic from the UI, allowing ViewModels to survive configuration changes and facilitating independent unit testing. The unidirectional data flow from Repositories to ViewModels and finally to Views ensures a reactive and maintainable architecture.
-
 ---
 
 #### 2) Repository Pattern (Architectural) -> Andrés Chaparro
@@ -98,57 +85,12 @@ The MVVM architecture is reflected in the clear separation of Views (Activities)
 * **Local**: SharedPreferences for session management (`SessionManager`)
 * **Cache**: In-memory cart management (`CartManager`)
 
-**Diagramn implementation Repository**
 
-<img width="626" height="282" alt="{855DAE00-2A3E-4E8B-BE6C-CFDD4934E1E4}" src="https://github.com/user-attachments/assets/20833be0-59eb-4077-81f2-5604f3c175a2" />
-
-**Diagram Description:** This class diagram illustrates the Repository pattern implementation that abstracts data access from ViewModels. Each repository (UsuarioRepository, ProductoRepository, CompraRepository) implements a common interface and encapsulates the logic for accessing different data sources (REST APIs, local storage). ViewModels depend only on repository interfaces, not concrete implementations, making the code more testable and flexible. The repositories handle error management and provide a consistent Result<t> API to ViewModels.
-
-**Respository + MVVMM + Data Sources**
-
-<img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
-
-**Diagram Description:** The Repository pattern centralizes data access through three main repositories (AuthRepository, CatalogRepository, and OrdersRepository) that abstract the underlying data sources. The Data Sources showcase a multi-layered strategy: RemoteAuthDataSource and RemoteCatalogSource for API calls, and LocalCache for local persistence of preferences and cart. This abstraction allows ViewModels to obtain data without knowing its origin (network, cache, or local database), facilitating the change of data source implementations without affecting business logic. The External Services (Auth Service, Catalog API, Orders API) represent the REST APIs consumed by the remote data sources.
-
----
-
-#### 3) Observer Pattern (Reactive with LiveData/Flow) (David Mateo Barbosa Monsalve)
-
-<img width="462" height="410" alt="image" src="https://github.com/user-attachments/assets/a1d2d1de-8326-41ba-b7e8-476923d80034" />
-
-**What observes**
-
-* **All Activities observe ViewModel state**: `vm.uiState.observe(this)` pattern implemented across:
-  - `LoginActivity` observes authentication state and validation errors
-  - `HomeActivity` observes user profile data and recommended products list
-  - `CategoryActivity` observes product categories and navigation state
-  - `ProductActivity` observes product lists for RecyclerView updates
-  - `OrderSummaryActivity` observes cart items, total calculations, and checkout status
-  - `OrderHistoryActivity` observes order history list and loading states
-  - `OrderPickupActivity` observes QR code generation and order status updates
-  - `StaffValidationActivity` observes QR validation results
-
-* **RecyclerView Lists observe data changes**:
-  - `ProductActivity` → `RecommendedProductsAdapter` observes product list updates
-  - `OrderSummaryActivity` → `CartItemsAdapter` observes cart modifications (add/remove items)
-  - `OrderHistoryActivity` → `OrderHistoryAdapter` observes order list refreshes
-  - Dynamic UI updates for quantity changes, item removal, and status changes
-
-* **Global State Observers**:
-  - `CartManager` state observed across multiple activities for cart count updates
-  - `SessionManager` token expiration observed for automatic logout
-  - `AnalyticsLogger` events triggered on state changes
-
-<img width="313" height="440" alt="{94F8775B-E50F-4664-BC78-95CE39EC43B6}" src="https://github.com/user-attachments/assets/6906e361-4a77-4265-ac9e-a36f116e13d1" />
-
-**Diagram Description:** This sequence diagram demonstrates the Observer pattern implementation using LiveData in our Android app. Activities observe ViewModels' LiveData objects to receive automatic UI updates. When data changes (user actions, API responses), the ViewModel updates the LiveData, which automatically notifies all active observers. The pattern is lifecycle-aware, meaning observations are automatically paused/resumed based on the Activity lifecycle, preventing memory leaks and ensuring UI updates only occur when the Activity is in an active state. This creates a reactive UI that automatically reflects data changes without manual polling or callback management.
-
----
 
 ### 💡 Flutter Subgroup
 
 #### 4) Clean Architecture (Architectural)
-<img width="567" height="384" alt="imagen" src="https://github.com/user-attachments/assets/9e5e39df-4f9b-48b9-a209-f4c98c05e374" />
+<img width="772" height="567" alt="imagen" src="https://github.com/user-attachments/assets/9e5e39df-4f9b-48b9-a209-f4c98c05e374" />
 
 Extract from [The Clean Code Blog](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 
@@ -219,6 +161,42 @@ Extract from [geeksforgeeks](https://www.geeksforgeeks.org/system-design/depende
 
 - Reduces tight coupling between components, following the Inversion of Control principle.
 
+
+### Diagrams
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/4af3ff2b-4dae-4271-bf0f-702cd4ee97e0">
+        <img src="https://github.com/user-attachments/assets/4af3ff2b-4dae-4271-bf0f-702cd4ee97e0" width="260" alt="Diagram 1">
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/9aab823d-817b-45ed-afd1-4d1ea68e1108">
+        <img src="https://github.com/user-attachments/assets/9aab823d-817b-45ed-afd1-4d1ea68e1108" width="260" alt="Diagram 2">
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/ae11bb4c-cfda-4180-9cf5-de8ec0b47e69">
+        <img src="https://github.com/user-attachments/assets/ae11bb4c-cfda-4180-9cf5-de8ec0b47e69" width="260" alt="Diagram 3">
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/a9b4b754-fce5-4b52-b49d-46a778850831">
+        <img src="https://github.com/user-attachments/assets/a9b4b754-fce5-4b52-b49d-46a778850831" width="260" alt="Diagram 4">
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011">
+        <img src="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011" width="260" alt="Diagram 5">
+      </a>
+    </td>
+    <td></td>
+  </tr>
+</table>
+
 ## 4. Implemented Features (IF)
 
 This section presents all the functionalities implemented during **Sprint 2**, divided by subgroup.  
@@ -229,19 +207,20 @@ Each functionality corresponds to one of the categories required for the Viva Vo
 ### 🧩 Kotlin Subgroup
 
 #### a) Functionality that uses at least one sensor in the phone  
-**Feature:** Vibration alert on order status changes  
-The app uses the Android `Vibrator` service to provide haptic feedback every time an order changes its status (PAID→ PREPARATION→ READY → DELIVERED). This is implemented in `OrderPickupActivity` and `OrderHistoryActivity` where users can track their order progress. The vibration provides immediate tactile feedback in noisy environments where audio notifications might be missed, enhancing accessibility and user experience.
+**Feature:** Vibration alert when the order is ready  
+When an order changes its status to “Ready,” the app triggers the phone’s vibration motor using the Android `Vibrator` service.  
+This provides immediate feedback in loud environments where sound notifications might be missed.
 
-<img width="393" height="450" alt="{181344E0-5581-4793-AF75-9F696A8A3EA3}" src="https://github.com/user-attachments/assets/c2b4c638-d09a-4ea7-833d-8d4bd3eda28b" />
+*Insert image here*  
 
 ---
 
 #### b) Functionality that answers a Type 2 question  
 **Feature:** Waiting time measurement (Order Ready → Order Pickup)  
 The app records the exact timestamps when an order becomes ready and when it is picked up.  
-These values are stored and used to calculate the **median waiting time**, segmented by **peak vs. off-peak hours**, answering the BQ defined in Sprint 
+These values are stored and used to calculate the **median waiting time**, segmented by **peak vs. off-peak hours**, answering the BQ defined in Sprint 2.
 
-<img width="381" height="438" alt="{8AA645A3-EB29-4D2D-B7C3-AA494DCCE0EE}" src="https://github.com/user-attachments/assets/26f5bafb-2575-4d45-a5a9-0f7a4ee44e9e" />
+*Insert image here*  
 
 ---
 
@@ -250,7 +229,7 @@ These values are stored and used to calculate the **median waiting time**, segme
 When the user opens the pickup QR screen, the app automatically increases the device brightness using the `ScreenBrightness` API.  
 This ensures that the QR code remains clearly visible for scanning in bright environments.
 
-<img width="475" height="443" alt="{EAFB3CE3-3F87-4DA7-B503-99C7C20A6365}" src="https://github.com/user-attachments/assets/c03722a6-42de-462a-9894-85afb58a8c63" />
+*Insert image here*  
 
 ---
 
@@ -259,27 +238,25 @@ This ensures that the QR code remains clearly visible for scanning in bright env
 The app analyzes the user’s previous orders and suggests frequently re-ordered products.  
 This feature enhances the user experience and supports data-driven upselling during events.
 
-<img width="389" height="446" alt="{F425AE08-0337-459C-BA58-51000EDD2BB7}" src="https://github.com/user-attachments/assets/42264d5b-2c2d-44aa-914d-c15167bc78f8" />
- 
+*Insert image here*  
 
 ---
 
 #### e) Functionality that allows user authentication  
 **Feature:** Account creation and login  
-Implemented with tokens created with HS256 algorithm using email and password.  
+Implemented with tokens using email and password.  
 Includes secure login, logout, and automatic session persistence.
 
-<img width="456" height="440" alt="{2AEC4110-1BBB-4EDB-9E4E-8E0195E97236}" src="https://github.com/user-attachments/assets/65fb147b-07b8-44d8-b778-1c85d3db5d86" />
+*Insert image here*  
 
 ---
 
 #### f) Functionality that uses an external service  
 **Feature:** Currency conversion API integration  
+Integrated [ExchangeRate API](https://www.exchangerate-api.com/) to display product prices in different currencies.  
+The conversion is applied dynamically when the user accesses the catalog.
 
-The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to display product prices in multiple currencies (USD, EUR, COP). This external service enhances the user experience by providing real-time currency conversion when browsing the product catalog, making the TapAndToast platform accessible to an international audience. Users can seamlessly view prices in their preferred currency, with conversion rates updated dynamically to ensure accuracy.
-
-
-<img width="485" height="434" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
+*Insert image here*  
 
 ---
 
@@ -290,6 +267,8 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 When the backend notifies that an order is ready for pickup, the app triggers vibration using the `vibration` package.  
 This ensures tactile feedback even if the screen is off or the user is multitasking.
 
+<img width="400" height="820" alt="imagen" src="https://github.com/user-attachments/assets/debac5e6-45df-4ff3-88a2-ff89fee1de2d" />
+
 
 ---
 
@@ -298,7 +277,12 @@ This ensures tactile feedback even if the screen is off or the user is multitask
 Implemented a timestamp-based tracking system that records user pickup times.  
 Data is then processed in the backend to calculate the **median waiting time** and displayed in the admin dashboard.
 
-*Insert image here*  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/33c808bf-0d15-4de2-bf1b-d622c667a403" alt="Screenshot 1" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/c95ac5f7-6e00-47ad-80e2-3b5b73973ae4" alt="Screenshot 2" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/cf44a1da-9035-4a82-b6c8-1683f9c5677b" alt="Screenshot 3" width="400" height="820">
+</p>
+
 
 ---
 
@@ -306,7 +290,7 @@ Data is then processed in the backend to calculate the **median waiting time** a
 **Feature:** Adaptive screen brightness for QR pickup screen  
 The app automatically adjusts the screen brightness to 100% when showing the pickup QR code, ensuring optimal readability under any light condition.
 
-*Insert image here*  
+<img width="400" height="820" alt="imagen" src="https://github.com/user-attachments/assets/debac5e6-45df-4ff3-88a2-ff89fee1de2d" />
 
 ---
 
@@ -323,7 +307,13 @@ This helps personalize the experience and increase order frequency.
 **Feature:** Account creation, login, and logout  
 The Flutter app integrates with the backend authentication API.
 
-*Insert image here*  
+ 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/36ddc4ea-d6d4-4c53-b66e-192f18e87609" alt="Screenshot 1" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/84e53ac2-ed2f-4eb8-954b-391b18f8620e" alt="Screenshot 2" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/e1aab22a-5f37-49f9-ae15-80c5a3b0315e" alt="Screenshot 3" width="400" height="820">
+</p>
+
 
 ---
 
