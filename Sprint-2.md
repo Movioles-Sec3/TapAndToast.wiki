@@ -219,43 +219,6 @@ Extract from [geeksforgeeks](https://www.geeksforgeeks.org/system-design/depende
 
 - Reduces tight coupling between components, following the Inversion of Control principle.
 
-
-### Diagrams
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/user-attachments/assets/4af3ff2b-4dae-4271-bf0f-702cd4ee97e0">
-        <img src="https://github.com/user-attachments/assets/4af3ff2b-4dae-4271-bf0f-702cd4ee97e0" width="260" alt="Diagram 1">
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/user-attachments/assets/9aab823d-817b-45ed-afd1-4d1ea68e1108">
-        <img src="https://github.com/user-attachments/assets/9aab823d-817b-45ed-afd1-4d1ea68e1108" width="260" alt="Diagram 2">
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/user-attachments/assets/ae11bb4c-cfda-4180-9cf5-de8ec0b47e69">
-        <img src="https://github.com/user-attachments/assets/ae11bb4c-cfda-4180-9cf5-de8ec0b47e69" width="260" alt="Diagram 3">
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="https://github.com/user-attachments/assets/a9b4b754-fce5-4b52-b49d-46a778850831">
-        <img src="https://github.com/user-attachments/assets/a9b4b754-fce5-4b52-b49d-46a778850831" width="260" alt="Diagram 4">
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011">
-        <img src="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011" width="260" alt="Diagram 5">
-      </a>
-    </td>
-    <td>
-    </td>
-  </tr>
-</table>
-
 ## 4. Implemented Features (IF)
 
 This section presents all the functionalities implemented during **Sprint 2**, divided by subgroup.  
@@ -327,7 +290,7 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 When the backend notifies that an order is ready for pickup, the app triggers vibration using the `vibration` package.  
 This ensures tactile feedback even if the screen is off or the user is multitasking.
 
-*Insert image here*  
+<img width="485" height="434" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
 
 ---
 
