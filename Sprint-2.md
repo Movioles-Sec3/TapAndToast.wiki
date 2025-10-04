@@ -103,7 +103,7 @@ The Repository pattern centralizes data access through three main repositories (
 
 #### 3) Observer Pattern (Reactive with LiveData/Flow)
 
-<img width="921" height="821" alt="image" src="https://github.com/user-attachments/assets/a1d2d1de-8326-41ba-b7e8-476923d80034" />
+<img width="462" height="410" alt="image" src="https://github.com/user-attachments/assets/a1d2d1de-8326-41ba-b7e8-476923d80034" />
 
 **What observes**
 
@@ -133,7 +133,7 @@ The Repository pattern centralizes data access through three main repositories (
 ### 💡 Flutter Subgroup
 
 #### 4) Clean Architecture (Architectural)
-<img width="386" height="384" alt="imagen" src="https://github.com/user-attachments/assets/9e5e39df-4f9b-48b9-a209-f4c98c05e374" />
+<img width="567" height="384" alt="imagen" src="https://github.com/user-attachments/assets/9e5e39df-4f9b-48b9-a209-f4c98c05e374" />
 
 Extract from [The Clean Code Blog](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
 
