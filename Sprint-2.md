@@ -61,7 +61,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 <img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
 
-Diagram Description:
+**Diagram Description:**
 The MVVM architecture is reflected in the clear separation of Views (Activities), ViewModels, and Repositories layers. Each Activity observes the state of its corresponding ViewModel through LiveData/StateFlow, while ViewModels act as intermediaries that expose processed data from Repositories. This structure completely decouples presentation logic from the UI, allowing ViewModels to survive configuration changes and facilitating independent unit testing. The unidirectional data flow from Repositories to ViewModels and finally to Views ensures a reactive and maintainable architecture.
 
 ---
@@ -96,7 +96,7 @@ The MVVM architecture is reflected in the clear separation of Views (Activities)
 
 <img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
 
-Diagram Description:
+**Diagram Description:**
 The Repository pattern centralizes data access through three main repositories (AuthRepository, CatalogRepository, and OrdersRepository) that abstract the underlying data sources. The Data Sources showcase a multi-layered strategy: RemoteAuthDataSource and RemoteCatalogSource for API calls, and LocalCache for local persistence of preferences and cart. This abstraction allows ViewModels to obtain data without knowing its origin (network, cache, or local database), facilitating the change of data source implementations without affecting business logic. The External Services (Auth Service, Catalog API, Orders API) represent the REST APIs consumed by the remote data sources.
 
 ---
