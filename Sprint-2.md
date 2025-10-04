@@ -21,7 +21,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 ## 2. Analytics pipeline
 
 ## 3. Architectural Design — 6 Patterns/Architectures
-### Kotlin Subgroup
+### 🧩 Kotlin Subgroup
 
 #### 1) MVVM (Architecture) -> Asigned to: Andrés Camilo Caballero Ayala
 
@@ -85,7 +85,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 ---
 
-### Flutter Subgroup
+### 💡 Flutter Subgroup
 
 #### 4) Clean Architecture (Architectural)
 <img width="772" height="567" alt="imagen" src="https://github.com/user-attachments/assets/9e5e39df-4f9b-48b9-a209-f4c98c05e374" />
@@ -194,5 +194,124 @@ Extract from [geeksforgeeks](https://www.geeksforgeeks.org/system-design/depende
     <td></td>
   </tr>
 </table>
+
+## 4. Implemented Features (IF)
+
+This section presents all the functionalities implemented during **Sprint 2**, divided by subgroup.  
+Each functionality corresponds to one of the categories required for the Viva Voce evaluation.
+
+---
+
+### 🧩 Kotlin Subgroup
+
+#### a) Functionality that uses at least one sensor in the phone  
+**Feature:** Vibration alert when the order is ready  
+When an order changes its status to “Ready,” the app triggers the phone’s vibration motor using the Android `Vibrator` service.  
+This provides immediate feedback in loud environments where sound notifications might be missed.
+
+*Insert image here*  
+
+---
+
+#### b) Functionality that answers a Type 2 question  
+**Feature:** Waiting time measurement (Order Ready → Order Pickup)  
+The app records the exact timestamps when an order becomes ready and when it is picked up.  
+These values are stored and used to calculate the **median waiting time**, segmented by **peak vs. off-peak hours**, answering the BQ defined in Sprint 2.
+
+*Insert image here*  
+
+---
+
+#### c) Functionality that is context-aware  
+**Feature:** Adaptive brightness for QR pickup screen  
+When the user opens the pickup QR screen, the app automatically increases the device brightness using the `ScreenBrightness` API.  
+This ensures that the QR code remains clearly visible for scanning in bright environments.
+
+*Insert image here*  
+
+---
+
+#### d) Functionality considered a smart feature  
+**Feature:** Personalized product recommendations  
+The app analyzes the user’s previous orders and suggests frequently re-ordered products.  
+This feature enhances the user experience and supports data-driven upselling during events.
+
+*Insert image here*  
+
+---
+
+#### e) Functionality that allows user authentication  
+**Feature:** Account creation and login  
+Implemented with tokens using email and password.  
+Includes secure login, logout, and automatic session persistence.
+
+*Insert image here*  
+
+---
+
+#### f) Functionality that uses an external service  
+**Feature:** Currency conversion API integration  
+Integrated [ExchangeRate API](https://www.exchangerate-api.com/) to display product prices in different currencies.  
+The conversion is applied dynamically when the user accesses the catalog.
+
+*Insert image here*  
+
+---
+
+### 💡 Flutter Subgroup
+
+#### a) Functionality that uses at least one sensor in the phone  
+**Feature:** Vibration feedback when the order is ready  
+When the backend notifies that an order is ready for pickup, the app triggers vibration using the `vibration` package.  
+This ensures tactile feedback even if the screen is off or the user is multitasking.
+
+*Insert image here*  
+
+---
+
+#### b) Functionality that answers a Type 2 question  
+**Feature:** Analytics for waiting time (Ready → Pickup)  
+Implemented a timestamp-based tracking system that records user pickup times.  
+Data is then processed in the backend to calculate the **median waiting time** and displayed in the admin dashboard.
+
+*Insert image here*  
+
+---
+
+#### c) Functionality that is context-aware  
+**Feature:** Adaptive screen brightness for QR pickup screen  
+The app automatically adjusts the screen brightness to 100% when showing the pickup QR code, ensuring optimal readability under any light condition.
+
+*Insert image here*  
+
+---
+
+#### d) Functionality considered a smart feature  
+**Feature:** Recommended products for each user  
+Based on order history, the app recommends the most frequently purchased products by the same user.  
+This helps personalize the experience and increase order frequency.
+
+*Insert image here*  
+
+---
+
+#### e) Functionality that allows user authentication  
+**Feature:** Account creation, login, and logout  
+The Flutter app integrates with the backend authentication API.
+
+*Insert image here*  
+
+---
+
+#### f) Functionality that uses an external service  
+**Feature:** Dynamic currency conversion  
+Integrated [ExchangeRate API](https://www.exchangerate-api.com/) to show updated prices in different currencies (USD, EUR, COP).  
+Rates are fetched and displayed dynamically on app load.
+
+*Insert image here*  
+
+---
+
+
 
 
