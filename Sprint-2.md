@@ -85,14 +85,6 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 * **Local**: SharedPreferences for session management (`SessionManager`)
 * **Cache**: In-memory cart management (`CartManager`)
 
-**Error Handling**
-
-```kotlin
-sealed class Result<T> {
-    data class Success<T>(val data: T) : Result<T>()
-    data class Error<T>(val exception: Throwable) : Result<T>()
-    data class Loading<T>(val isLoading: Boolean = true) : Result<T>()
-}
 
 
 ### 💡 Flutter Subgroup
