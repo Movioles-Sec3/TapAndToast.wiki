@@ -27,63 +27,73 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 **Views → ViewModels**
 
-* `LoginActivity` → `LoginViewModel`
-* `HomeActivity` → `HomeViewModel` (lightweight; navigation/global state)
-* `CategoryActivity` → `CategoryViewModel`
-* `ProductActivity` → `ProductViewModel`
-* `OrderSummaryActivity` → `OrderSummaryViewModel`
-* `OrderPickupActivity` → `OrderPickupViewModel`
+* `LoginActivity` → `LoginViewModel` (handles authentication with JWT tokens)
+* `RegisterActivity` → `RegisterViewModel` (user registration flow)
+* `HomeActivity` → `HomeViewModel` (user profile, recommended products, logout)
+* `CategoryActivity` → `CategoryViewModel` (product categories navigation)
+* `ProductActivity` → `ProductoViewModel` (product listing and search)
+* `OrderSummaryActivity` → `CompraViewModel` (cart management and checkout)
+* `OrderPickupActivity` → `OrderPickupViewModel` (QR code generation and order status)
+* `OrderHistoryActivity` → `CompraViewModel` (order history retrieval)
+* `StaffValidationActivity` → `OrderPickupViewModel` (QR validation for staff)
 
 **Repositories**
 
-* `AuthRepository`, `CatalogRepository` (categories/products), `OrdersRepository`
+* `UsuarioRepository` (authentication, user profile, balance management)
+* `ProductoRepository` (categories, products, search functionality)  
+* `CompraRepository` (order creation, history, QR validation, status updates)
+
+**Data Models**
+
+* API Models: `Usuario`, `Producto`, `TipoProducto`, `Compra`, `DetalleCompra`, `QR`
+* Enums: `EstadoCompra`, `EstadoQR`
+* Request/Response DTOs for all API endpoints
 
 **Rationale**
 
-* Separates UI from logic and data; scales cleanly per screen.
+* Separates UI logic from business logic and data access
+* ViewModels survive configuration changes (screen rotations)
+* Reactive UI updates through LiveData/StateFlow
+* Clean testable architecture with clear separation of concerns
+* Scales cleanly per screen with independent ViewModels
 
 ---
 
-#### 2) Repository (Architectural) -> Andrés Chaparro
+#### 2) Repository Pattern (Architectural) -> Andrés Chaparro
 
-**Where it’s used**
+**Implementation Details**
 
-* `AuthRepository` (email/social auth)
-* `CatalogRepository` (categories, products)
-* `OrdersRepository` (create order, status, pickup code)
+* `UsuarioRepository` 
+  - Login/register with JWT authentication
+  - User profile management
+  - Balance recharge functionality
+  
+* `ProductoRepository` 
+  - Product catalog with categories
+  - Search and filtering capabilities
+  - Product recommendations
+  
+* `CompraRepository` 
+  - Shopping cart to order conversion
+  - Order history retrieval
+  - QR code generation and validation
+  - Order status tracking
 
-**Rationale**
+**Data Sources Integration**
 
-* Isolates data sources (REST/Firebase/mock). Views don’t need networking details.
+* **Remote**: REST API via Retrofit (`UsuarioApiService`, `ProductoApiService`, `CompraApiService`)
+* **Local**: SharedPreferences for session management (`SessionManager`)
+* **Cache**: In-memory cart management (`CartManager`)
 
----
+**Error Handling**
 
-#### 3) Observer (Reactive with LiveData/Flow)
+```kotlin
+sealed class Result<T> {
+    data class Success<T>(val data: T) : Result<T>()
+    data class Error<T>(val exception: Throwable) : Result<T>()
+    data class Loading<T>(val isLoading: Boolean = true) : Result<T>()
+}
 
-**What observes**
-
-* `vm.uiState.observe(this)` in all Activities.
-* Lists: `ProductActivity` and `OrderSummaryActivity` observe lists for the `RecyclerView` (e.g., `item_order_summary.xml`).
-
-**Rationale**
-
-* UI updates itself, lifecycle-aware, no polling.
-
----
-
-#### 4) State (Behavioral)
-
-**Per-screen sealed states**
-
-* `LoginUiState` = `Idle` / `Loading` / `Error` / `Success`
-* `CatalogUiState` = `Loading` / `Content` / `Error` (categories & products)
-* `OrderUiState` = `Loading` / `Content` / `Empty` / `Error` (summary, pickup)
-
-**Rationale**
-
-* Explicit states → predictable rendering (spinners/errors/empty states).
-
----
 
 ### 💡 Flutter Subgroup
 
