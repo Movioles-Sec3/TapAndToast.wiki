@@ -279,7 +279,7 @@ Includes secure login, logout, and automatic session persistence.
 The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to display product prices in multiple currencies (USD, EUR, COP). This external service enhances the user experience by providing real-time currency conversion when browsing the product catalog, making the TapAndToast platform accessible to an international audience. Users can seamlessly view prices in their preferred currency, with conversion rates updated dynamically to ensure accuracy.
 
 
-*Insert image here*  
+<img width="485" height="434" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
 
 ---
 
@@ -290,7 +290,6 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 When the backend notifies that an order is ready for pickup, the app triggers vibration using the `vibration` package.  
 This ensures tactile feedback even if the screen is off or the user is multitasking.
 
-<img width="485" height="434" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
 
 ---
 
