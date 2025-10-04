@@ -95,14 +95,14 @@
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h3>Diagrams (compact table)</h3>
-
+<!--StartFragment--><h3 data-start="0" data-end="28">Diagrams (compact table)</h3>
+<div class="_tableContainer_1rjym_1"><div tabindex="-1" class="group _tableWrapper_1rjym_13 flex w-fit flex-col-reverse">
   |   |  
 -- | -- | --
-  |   |  
-  |   |  
+<a href="https://github.com/user-attachments/assets/4af3ff2b-4dae-4271-bf0f-702cd4ee97e0"><img src="https://github.com/user-attachments/assets/4af3ff2b-4dae-4271-bf0f-702cd4ee97e0" width="260" /></a> | <a href="https://github.com/user-attachments/assets/9aab823d-817b-45ed-afd1-4d1ea68e1108"><img src="https://github.com/user-attachments/assets/9aab823d-817b-45ed-afd1-4d1ea68e1108" width="260" /></a> | <a href="https://github.com/user-attachments/assets/ae11bb4c-cfda-4180-9cf5-de8ec0b47e69"><img src="https://github.com/user-attachments/assets/ae11bb4c-cfda-4180-9cf5-de8ec0b47e69" width="260" /></a>
+<a href="https://github.com/user-attachments/assets/a9b4b754-fce5-4b52-b49d-46a778850831"><img src="https://github.com/user-attachments/assets/a9b4b754-fce5-4b52-b49d-46a778850831" width="260" /></a> | <a href="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011"><img src="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011" width="260" /></a>
 
-</body></html><!--EndFragment-->
+</div></div><!--EndFragment-->
 </body>
 </html>
 
