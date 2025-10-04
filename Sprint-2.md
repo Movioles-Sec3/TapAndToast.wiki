@@ -320,7 +320,7 @@ The app automatically adjusts the screen brightness to 100% when showing the pic
 Based on order history, the app recommends the most frequently purchased products by the same user.  
 This helps personalize the experience and increase order frequency.
 
-*Insert image here*  
+<img width="400" height="820" alt="image" src="https://github.com/user-attachments/assets/92facc7b-d0ef-4752-b70f-55fdaffe1ba6" /> 
 
 ---
 
