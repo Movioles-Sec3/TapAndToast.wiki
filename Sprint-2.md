@@ -18,10 +18,12 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 | **Q13** | What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations? | **Type 5 – Performance Sensitivity** | Since performance directly affects user retention, this metric identifies how fast the app becomes usable on different devices and networks. Tracking improvements after optimizations validates the technical quality of the app. |
 | **Q14** | What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class? | **Type 5 – Performance Sensitivity** | The payment stage is critical for conversion. Measuring delays between tapping “Pay” and confirmation helps ensure a seamless transaction flow, reduce user frustration, and detect network-related bottlenecks. |
 
+## 2. Analytics pipeline
 
-## Architectural Design — 6 Patterns/Architectures
+## 3. Architectural Design — 6 Patterns/Architectures
+### Kotlin Subgroup
 
-### 1) MVVM (Architecture) -> Asigned to: Andrés Camilo Caballero Ayala
+#### 1) MVVM (Architecture) -> Asigned to: Andrés Camilo Caballero Ayala
 
 **Views → ViewModels**
 
@@ -42,7 +44,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 ---
 
-### 2) Repository (Architectural) -> Andrés Chaparro
+#### 2) Repository (Architectural) -> Andrés Chaparro
 
 **Where it’s used**
 
@@ -56,7 +58,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 ---
 
-### 3) Observer (Reactive with LiveData/Flow)
+#### 3) Observer (Reactive with LiveData/Flow)
 
 **What observes**
 
@@ -69,7 +71,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 ---
 
-### 4) State (Behavioral)
+#### 4) State (Behavioral)
 
 **Per-screen sealed states**
 
@@ -83,29 +85,80 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 
 ---
 
-### 5) Factory (Creational)
+### Flutter Subgroup
 
-**Where**
+#### 4) Clean Architecture (Architectural)
+<img width="772" height="567" alt="imagen" src="https://github.com/user-attachments/assets/9e5e39df-4f9b-48b9-a209-f4c98c05e374" />
 
-* `ViewModelProvider.Factory` to inject repositories into each VM, e.g.
-  `LoginViewModel.factory(AuthRepository())`
+Extract from [The Clean Code Blog](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+
+**Layers Implemented**
+
+- **Core** → `core/api_client.dart`, `core/result.dart`  
+  Centralizes all HTTP communication, authentication headers, and unified error handling.  
+- **Domain** → Entities and use cases (`user.dart`, `product.dart`, `order.dart`, `login_usecase.dart`, etc.).  
+  Encapsulates business logic and abstract repositories.  
+- **Data** → Concrete repositories that consume the API and map responses to domain entities.  
+- **Dependency Injection (DI)** → `di/injector.dart` using *get_it* for dependency registration and initialization.  
+- **UI (Presentation)** → Pages consume use cases instead of calling HTTP directly. Example:  
+  - `login_page.dart` → `LoginUseCase`  
+  - `products_by_category_page.dart` → `GetProductsByCategoryUseCase`  
+  - `order_summary_page.dart` → `CreateOrderUseCase`  
+  - `profile_page.dart` → `GetMeUseCase`, `RechargeUseCase`  
 
 **Rationale**
 
-* Creates VMs with dependencies; enables tests/mocks without touching the UI.
+Clean Architecture was essential to decouple UI from networking and authentication logic.  
+Previously, pages mixed widget rendering, JSON parsing, and API calls, leading to duplicated code and low testability.  
+Now, each layer has a single responsibility:  
+- **UI** focuses only on state rendering.  
+- **Domain** concentrates on business rules and entities.  
+- **Data** handles the infrastructure and mapping logic.  
+- **Core** standardizes results and HTTP management.  
+
+This structure allows:
+- Easier backend changes without touching UI code.  
+- Centralized error and token handling in `ApiClient`.  
+- Reuse of use cases across multiple screens.  
+- Unit testing with mock repositories, without real network calls.  
 
 ---
 
-### 6) Strategy (Behavioral)
+#### 5) Strategy Pattern
+<img width="560" height="321" alt="imagen" src="https://github.com/user-attachments/assets/521cb993-9b0e-49b3-adcb-fb2552355584" />
 
-**Application**
+Extract from [Tutorials Point](https://www.tutorialspoint.com/design_pattern/strategy_pattern.htm)
 
-* Auth: `AuthProvider` (Strategy) with `EmailAuthProvider`, `GoogleAuthProvider`, …
-* Orders/Catalog (optional parallel): `DataSource` with `RemoteSource` and `MockSource`.
+**Use Cases**
+
+- **Payments** → Strategy classes for credit card, PayPal, or cash payments.  
+- **Validation** → Strategies for email, password, and phone number validation.  
+- **Caching** → Different strategies for memory, file, or hybrid storage.  
+- **UI Theming** → Allows runtime theme switching (Material / Cupertino / Custom).  
 
 **Rationale**
 
-* Swap provider/policy without changing VMs or Views.
+The Strategy Pattern allows dynamic behavior selection at runtime.  
+Each algorithm (payment, validation, caching, theming) is encapsulated in its own class, improving modularity and extensibility.  
+Adding new behavior (e.g., a new payment provider) doesn’t require modifying existing code — just adding a new strategy and registering it.  
+
+Combined with dependency injection, strategies can easily be swapped or mocked during testing, ensuring flexible and maintainable code.
+
+---
+
+#### 6) Dependency Injection (Structural) → Using get_it
+<img width="800" height="400" alt="imagen" src="https://github.com/user-attachments/assets/d8d6b432-8246-48ee-a4f7-f54c4611e466" />
+
+Extract from [geeksforgeeks](https://www.geeksforgeeks.org/system-design/dependency-injectiondi-design-pattern/)
+
+**Rationale**
+
+- Simplifies dependency management across layers.
+
+- Increases testability by allowing easy replacement of dependencies with mocks.
+
+- Reduces tight coupling between components, following the Inversion of Control principle.
+
 
 ### Diagrams
 
