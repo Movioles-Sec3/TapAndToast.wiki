@@ -111,6 +111,9 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
   - `CartManager` state observed across multiple activities for cart count updates
   - `SessionManager` token expiration observed for automatic logout
   - `AnalyticsLogger` events triggered on state changes
+
+---
+
 ### 💡 Flutter Subgroup
 
 #### 4) Clean Architecture (Architectural)
