@@ -142,6 +142,7 @@ The MVVM architecture is reflected in the clear separation of Views (Activities)
 <img width="313" height="440" alt="{94F8775B-E50F-4664-BC78-95CE39EC43B6}" src="https://github.com/user-attachments/assets/6906e361-4a77-4265-ac9e-a36f116e13d1" />
 
 This sequence diagram demonstrates the Observer pattern implementation using LiveData in our Android app. Activities observe ViewModels' LiveData objects to receive automatic UI updates. When data changes (user actions, API responses), the ViewModel updates the LiveData, which automatically notifies all active observers. The pattern is lifecycle-aware, meaning observations are automatically paused/resumed based on the Activity lifecycle, preventing memory leaks and ensuring UI updates only occur when the Activity is in an active state. This creates a reactive UI that automatically reflects data changes without manual polling or callback management.
+
 ---
 
 ### 💡 Flutter Subgroup
