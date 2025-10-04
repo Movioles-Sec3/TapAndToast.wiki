@@ -57,6 +57,11 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 * Clean testable architecture with clear separation of concerns
 * Scales cleanly per screen with independent ViewModels
 
+**Diagram implementation MVMM** 
+
+<img width="609" height="287" alt="{103122EF-ED70-4586-9D66-A2EE332D515D}" src="https://github.com/user-attachments/assets/e014f58a-3102-4e3b-bf19-15d0cadc4285" />
+
+**Diagram Description:** This diagram shows the MVVM architecture implementation in our TapAndToast mobile app. The View layer (Activities) communicates only with ViewModels, which handle business logic and state management. ViewModels interact with the Model layer (Repositories) that abstract data access from REST APIs and local storage. This separation ensures testability, maintainability, and lifecycle-aware UI updates through LiveData observations.
 **Respository + MVVMM + Data Sources**
 
 <img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
@@ -91,6 +96,12 @@ The MVVM architecture is reflected in the clear separation of Views (Activities)
 * **Remote**: REST API via Retrofit (`UsuarioApiService`, `ProductoApiService`, `CompraApiService`)
 * **Local**: SharedPreferences for session management (`SessionManager`)
 * **Cache**: In-memory cart management (`CartManager`)
+
+**Diagramn implementation Repository**
+
+<img width="626" height="282" alt="{855DAE00-2A3E-4E8B-BE6C-CFDD4934E1E4}" src="https://github.com/user-attachments/assets/20833be0-59eb-4077-81f2-5604f3c175a2" />
+
+**Diagram Description:** This class diagram illustrates the Repository pattern implementation that abstracts data access from ViewModels. Each repository (UsuarioRepository, ProductoRepository, CompraRepository) implements a common interface and encapsulates the logic for accessing different data sources (REST APIs, local storage). ViewModels depend only on repository interfaces, not concrete implementations, making the code more testable and flexible. The repositories handle error management and provide a consistent Result<t> API to ViewModels.
 
 **Respository + MVVMM + Data Sources**
 
@@ -128,6 +139,8 @@ The Repository pattern centralizes data access through three main repositories (
   - `SessionManager` token expiration observed for automatic logout
   - `AnalyticsLogger` events triggered on state changes
 
+<img width="313" height="440" alt="{94F8775B-E50F-4664-BC78-95CE39EC43B6}" src="https://github.com/user-attachments/assets/6906e361-4a77-4265-ac9e-a36f116e13d1" />
+**Diagram Description:** This sequence diagram demonstrates the Observer pattern implementation using LiveData in our Android app. Activities observe ViewModels' LiveData objects to receive automatic UI updates. When data changes (user actions, API responses), the ViewModel updates the LiveData, which automatically notifies all active observers. The pattern is lifecycle-aware, meaning observations are automatically paused/resumed based on the Activity lifecycle, preventing memory leaks and ensuring UI updates only occur when the Activity is in an active state. This creates a reactive UI that automatically reflects data changes without manual polling or callback management.
 ---
 
 ### 💡 Flutter Subgroup
