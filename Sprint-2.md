@@ -108,8 +108,7 @@ The MVVM architecture is reflected in the clear separation of Views (Activities)
 
 <img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
 
-**Diagram Description:**
-The Repository pattern centralizes data access through three main repositories (AuthRepository, CatalogRepository, and OrdersRepository) that abstract the underlying data sources. The Data Sources showcase a multi-layered strategy: RemoteAuthDataSource and RemoteCatalogSource for API calls, and LocalCache for local persistence of preferences and cart. This abstraction allows ViewModels to obtain data without knowing its origin (network, cache, or local database), facilitating the change of data source implementations without affecting business logic. The External Services (Auth Service, Catalog API, Orders API) represent the REST APIs consumed by the remote data sources.
+Diagram Description: The Repository pattern centralizes data access through three main repositories (AuthRepository, CatalogRepository, and OrdersRepository) that abstract the underlying data sources. The Data Sources showcase a multi-layered strategy: RemoteAuthDataSource and RemoteCatalogSource for API calls, and LocalCache for local persistence of preferences and cart. This abstraction allows ViewModels to obtain data without knowing its origin (network, cache, or local database), facilitating the change of data source implementations without affecting business logic. The External Services (Auth Service, Catalog API, Orders API) represent the REST APIs consumed by the remote data sources.
 
 ---
 
