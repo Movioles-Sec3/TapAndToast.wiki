@@ -232,7 +232,7 @@ Each functionality corresponds to one of the categories required for the Viva Vo
 **Feature:** Vibration alert on order status changes  
 The app uses the Android `Vibrator` service to provide haptic feedback every time an order changes its status (PAID→ PREPARATION→ READY → DELIVERED). This is implemented in `OrderPickupActivity` and `OrderHistoryActivity` where users can track their order progress. The vibration provides immediate tactile feedback in noisy environments where audio notifications might be missed, enhancing accessibility and user experience.
 
-<img width="393" height="450" alt="{181344E0-5581-4793-AF75-9F696A8A3EA3}" src="https://github.com/user-attachments/assets/c2b4c638-d09a-4ea7-833d-8d4bd3eda28b" />
+<img width="582" height="657" alt="{7ED153B7-9C7D-4CC9-AC8E-73F0F61AD06A}" src="https://github.com/user-attachments/assets/81382094-fa34-4ea9-a518-5c34c55a7282" />
 
 ---
 
@@ -241,7 +241,7 @@ The app uses the Android `Vibrator` service to provide haptic feedback every tim
 The app records the exact timestamps when an order becomes ready and when it is picked up.  
 These values are stored and used to calculate the **median waiting time**, segmented by **peak vs. off-peak hours**, answering the BQ defined in Sprint 
 
-<img width="381" height="438" alt="{8AA645A3-EB29-4D2D-B7C3-AA494DCCE0EE}" src="https://github.com/user-attachments/assets/26f5bafb-2575-4d45-a5a9-0f7a4ee44e9e" />
+<img width="572" height="657" alt="{8AA645A3-EB29-4D2D-B7C3-AA494DCCE0EE}" src="https://github.com/user-attachments/assets/26f5bafb-2575-4d45-a5a9-0f7a4ee44e9e" />
 
 ---
 
@@ -250,7 +250,7 @@ These values are stored and used to calculate the **median waiting time**, segme
 When the user opens the pickup QR screen, the app automatically increases the device brightness using the `ScreenBrightness` API.  
 This ensures that the QR code remains clearly visible for scanning in bright environments.
 
-<img width="475" height="443" alt="{EAFB3CE3-3F87-4DA7-B503-99C7C20A6365}" src="https://github.com/user-attachments/assets/c03722a6-42de-462a-9894-85afb58a8c63" />
+<img width="1008" height="656" alt="{2C7E6C6A-184F-4890-B377-9E9D5F0AF16D}" src="https://github.com/user-attachments/assets/65732606-1dcf-4538-a2c5-49386a7440fe" />
 
 ---
 
@@ -259,8 +259,7 @@ This ensures that the QR code remains clearly visible for scanning in bright env
 The app analyzes the user’s previous orders and suggests frequently re-ordered products.  
 This feature enhances the user experience and supports data-driven upselling during events.
 
-<img width="389" height="446" alt="{F425AE08-0337-459C-BA58-51000EDD2BB7}" src="https://github.com/user-attachments/assets/42264d5b-2c2d-44aa-914d-c15167bc78f8" />
- 
+<img width="584" height="669" alt="{F425AE08-0337-459C-BA58-51000EDD2BB7}" src="https://github.com/user-attachments/assets/42264d5b-2c2d-44aa-914d-c15167bc78f8" />
 
 ---
 
@@ -269,7 +268,7 @@ This feature enhances the user experience and supports data-driven upselling dur
 Implemented with tokens created with HS256 algorithm using email and password.  
 Includes secure login, logout, and automatic session persistence.
 
-<img width="456" height="440" alt="{2AEC4110-1BBB-4EDB-9E4E-8E0195E97236}" src="https://github.com/user-attachments/assets/65fb147b-07b8-44d8-b778-1c85d3db5d86" />
+<img width="684" height="660" alt="{2AEC4110-1BBB-4EDB-9E4E-8E0195E97236}" src="https://github.com/user-attachments/assets/65fb147b-07b8-44d8-b778-1c85d3db5d86" />
 
 ---
 
@@ -279,7 +278,7 @@ Includes secure login, logout, and automatic session persistence.
 The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to display product prices in multiple currencies (USD, EUR, COP). This external service enhances the user experience by providing real-time currency conversion when browsing the product catalog, making the TapAndToast platform accessible to an international audience. Users can seamlessly view prices in their preferred currency, with conversion rates updated dynamically to ensure accuracy.
 
 
-<img width="485" height="434" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
+<img width="728" height="651" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
 
 ---
 ### 💡 Flutter Subgroup
