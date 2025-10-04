@@ -62,6 +62,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 <img width="609" height="287" alt="{103122EF-ED70-4586-9D66-A2EE332D515D}" src="https://github.com/user-attachments/assets/e014f58a-3102-4e3b-bf19-15d0cadc4285" />
 
 **Diagram Description:** This diagram shows the MVVM architecture implementation in our TapAndToast mobile app. The View layer (Activities) communicates only with ViewModels, which handle business logic and state management. ViewModels interact with the Model layer (Repositories) that abstract data access from REST APIs and local storage. This separation ensures testability, maintainability, and lifecycle-aware UI updates through LiveData observations.
+
 **Respository + MVVMM + Data Sources**
 
 <img width="460" height="305" alt="image" src="https://github.com/user-attachments/assets/7b1061b9-6034-4271-8dea-a639c908b466" />
