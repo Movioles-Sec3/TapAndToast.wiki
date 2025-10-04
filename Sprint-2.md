@@ -349,7 +349,7 @@ The Flutter app integrates with the backend authentication API.
 Integrated [ExchangeRate API](https://www.exchangerate-api.com/) to show updated prices in different currencies (USD, EUR, COP).  
 Rates are fetched and displayed dynamically on app load.
 
-*Insert image here*  
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/1e1b2b2a-a313-4310-bb04-cb0dd6f9596a" /> 
 
 ---
 
