@@ -113,7 +113,7 @@ The Repository pattern centralizes data access through three main repositories (
 
 ---
 
-#### 3) Observer Pattern (Reactive with LiveData/Flow)
+#### 3) Observer Pattern (Reactive with LiveData/Flow) (David Mateo Barbosa Monsalve)
 
 <img width="462" height="410" alt="image" src="https://github.com/user-attachments/assets/a1d2d1de-8326-41ba-b7e8-476923d80034" />
 
