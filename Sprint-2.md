@@ -250,7 +250,7 @@ These values are stored and used to calculate the **median waiting time**, segme
 When the user opens the pickup QR screen, the app automatically increases the device brightness using the `ScreenBrightness` API.  
 This ensures that the QR code remains clearly visible for scanning in bright environments.
 
-<img width="1178" height="616" alt="{2C7E6C6A-184F-4890-B377-9E9D5F0AF16D}" src="https://github.com/user-attachments/assets/65732606-1dcf-4538-a2c5-49386a7440fe" />
+<img width="1248" height="616" alt="{2C7E6C6A-184F-4890-B377-9E9D5F0AF16D}" src="https://github.com/user-attachments/assets/65732606-1dcf-4538-a2c5-49386a7440fe" />
 
 ---
 
