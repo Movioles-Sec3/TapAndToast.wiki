@@ -86,7 +86,30 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 * **Cache**: In-memory cart management (`CartManager`)
 
 
+#### 3) Observer Pattern (Reactive with LiveData/Flow)
 
+**What observes**
+
+* **All Activities observe ViewModel state**: `vm.uiState.observe(this)` pattern implemented across:
+  - `LoginActivity` observes authentication state and validation errors
+  - `HomeActivity` observes user profile data and recommended products list
+  - `CategoryActivity` observes product categories and navigation state
+  - `ProductActivity` observes product lists for RecyclerView updates
+  - `OrderSummaryActivity` observes cart items, total calculations, and checkout status
+  - `OrderHistoryActivity` observes order history list and loading states
+  - `OrderPickupActivity` observes QR code generation and order status updates
+  - `StaffValidationActivity` observes QR validation results
+
+* **RecyclerView Lists observe data changes**:
+  - `ProductActivity` → `RecommendedProductsAdapter` observes product list updates
+  - `OrderSummaryActivity` → `CartItemsAdapter` observes cart modifications (add/remove items)
+  - `OrderHistoryActivity` → `OrderHistoryAdapter` observes order list refreshes
+  - Dynamic UI updates for quantity changes, item removal, and status changes
+
+* **Global State Observers**:
+  - `CartManager` state observed across multiple activities for cart count updates
+  - `SessionManager` token expiration observed for automatic logout
+  - `AnalyticsLogger` events triggered on state changes
 ### 💡 Flutter Subgroup
 
 #### 4) Clean Architecture (Architectural)
