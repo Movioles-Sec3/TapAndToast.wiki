@@ -282,13 +282,14 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 <img width="485" height="434" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
 
 ---
-
 ### 💡 Flutter Subgroup
 
 #### a) Functionality that uses at least one sensor in the phone  
 **Feature:** Vibration feedback when the order is ready  
 When the backend notifies that an order is ready for pickup, the app triggers vibration using the `vibration` package.  
 This ensures tactile feedback even if the screen is off or the user is multitasking.
+
+<img width="400" height="820" alt="imagen" src="https://github.com/user-attachments/assets/debac5e6-45df-4ff3-88a2-ff89fee1de2d" />
 
 
 ---
@@ -298,7 +299,12 @@ This ensures tactile feedback even if the screen is off or the user is multitask
 Implemented a timestamp-based tracking system that records user pickup times.  
 Data is then processed in the backend to calculate the **median waiting time** and displayed in the admin dashboard.
 
-*Insert image here*  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/33c808bf-0d15-4de2-bf1b-d622c667a403" alt="Screenshot 1" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/c95ac5f7-6e00-47ad-80e2-3b5b73973ae4" alt="Screenshot 2" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/cf44a1da-9035-4a82-b6c8-1683f9c5677b" alt="Screenshot 3" width="400" height="820">
+</p>
+
 
 ---
 
@@ -306,7 +312,7 @@ Data is then processed in the backend to calculate the **median waiting time** a
 **Feature:** Adaptive screen brightness for QR pickup screen  
 The app automatically adjusts the screen brightness to 100% when showing the pickup QR code, ensuring optimal readability under any light condition.
 
-*Insert image here*  
+<img width="400" height="820" alt="imagen" src="https://github.com/user-attachments/assets/debac5e6-45df-4ff3-88a2-ff89fee1de2d" />
 
 ---
 
@@ -323,7 +329,13 @@ This helps personalize the experience and increase order frequency.
 **Feature:** Account creation, login, and logout  
 The Flutter app integrates with the backend authentication API.
 
-*Insert image here*  
+ 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/36ddc4ea-d6d4-4c53-b66e-192f18e87609" alt="Screenshot 1" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/84e53ac2-ed2f-4eb8-954b-391b18f8620e" alt="Screenshot 2" width="400" height="820">
+  <img src="https://github.com/user-attachments/assets/e1aab22a-5f37-49f9-ae15-80c5a3b0315e" alt="Screenshot 3" width="400" height="820">
+</p>
+
 
 ---
 
