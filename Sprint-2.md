@@ -36,7 +36,7 @@ Q4: What is the median waiting time from “order ready” notification to “or
 
 ---
 
-### 2) Repository (Architectural)
+### 2) Repository (Architectural) -> Andrés Chaparro
 
 **Where it’s used**
 
