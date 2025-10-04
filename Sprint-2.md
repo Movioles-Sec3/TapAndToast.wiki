@@ -5,9 +5,19 @@
 
 # Sprint 2 (Delivery)
 
+## BQ Implements
+
+Q13: What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?
+Q14: What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
+Q2: In which step of the flow (menu, cart, payment, QR pickup) does the app register the highest error/failure rate, and with which device/OS combinations?
+
+Q4: What is the median waiting time from “order ready” notification to “order picked up,” segmented by peak vs. off-peak hours?
+Q13: What is the p95 app loading time (from open to usable menu) across device classes and network conditions, and how does it shift after performance optimizations?
+Q14: What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class?
+
 ## Architectural Design — 6 Patterns/Architectures
 
-### 1) MVVM (Architecture)
+### 1) MVVM (Architecture) -> Asigned to: Andrés Camilo Caballero Ayala
 
 **Views → ViewModels**
 
