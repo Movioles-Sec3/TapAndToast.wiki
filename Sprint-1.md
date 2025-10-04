@@ -1,4 +1,4 @@
-# Sprint 1
+[# Sprint 1
 
 *   [MS2: Problem Analysis & Interview Structure](MS2)
 *   [MS3: Defining a solution](MS3)
@@ -464,4 +464,4 @@ https://youtu.be/dzZYg2ew0MA
 
 ## Task Assignment
 
-For in depth information on task assignment inside the team, please refer to the kanban board on the projects section.
+For in depth information on task assignment inside the team, please refer to the kanban board on the projects section.](https://www.canva.com/design/DAGyHug-65I/Tr6jAFlkRf0RJJ8XcmmB4A/edit?utm_content=DAGyHug-65I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
