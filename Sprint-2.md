@@ -251,9 +251,6 @@ Extract from [geeksforgeeks](https://www.geeksforgeeks.org/system-design/depende
         <img src="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011" width="260" alt="Diagram 5">
       </a>
     </td>
-      <a href="https://github.com/user-attachments/assets/83a66ed6-a68a-4b59-a890-1464d5923011">
-        <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/ff2ae701-4826-48cf-8b31-5c800a8275a7" />
-      </a>
     <td>
     </td>
   </tr>
