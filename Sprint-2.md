@@ -85,6 +85,7 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 * **Local**: SharedPreferences for session management (`SessionManager`)
 * **Cache**: In-memory cart management (`CartManager`)
 
+---
 
 #### 3) Observer Pattern (Reactive with LiveData/Flow)
 
