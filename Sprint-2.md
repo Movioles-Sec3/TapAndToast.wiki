@@ -266,20 +266,19 @@ Each functionality corresponds to one of the categories required for the Viva Vo
 ### 🧩 Kotlin Subgroup
 
 #### a) Functionality that uses at least one sensor in the phone  
-**Feature:** Vibration alert when the order is ready  
-When an order changes its status to “Ready,” the app triggers the phone’s vibration motor using the Android `Vibrator` service.  
-This provides immediate feedback in loud environments where sound notifications might be missed.
+**Feature:** Vibration alert on order status changes  
+The app uses the Android `Vibrator` service to provide haptic feedback every time an order changes its status (PAID→ PREPARATION→ READY → DELIVERED). This is implemented in `OrderPickupActivity` and `OrderHistoryActivity` where users can track their order progress. The vibration provides immediate tactile feedback in noisy environments where audio notifications might be missed, enhancing accessibility and user experience.
 
-*Insert image here*  
+<img width="393" height="450" alt="{181344E0-5581-4793-AF75-9F696A8A3EA3}" src="https://github.com/user-attachments/assets/c2b4c638-d09a-4ea7-833d-8d4bd3eda28b" />
 
 ---
 
 #### b) Functionality that answers a Type 2 question  
 **Feature:** Waiting time measurement (Order Ready → Order Pickup)  
 The app records the exact timestamps when an order becomes ready and when it is picked up.  
-These values are stored and used to calculate the **median waiting time**, segmented by **peak vs. off-peak hours**, answering the BQ defined in Sprint 2.
+These values are stored and used to calculate the **median waiting time**, segmented by **peak vs. off-peak hours**, answering the BQ defined in Sprint 
 
-*Insert image here*  
+<img width="381" height="438" alt="{8AA645A3-EB29-4D2D-B7C3-AA494DCCE0EE}" src="https://github.com/user-attachments/assets/26f5bafb-2575-4d45-a5a9-0f7a4ee44e9e" />
 
 ---
 
@@ -288,7 +287,7 @@ These values are stored and used to calculate the **median waiting time**, segme
 When the user opens the pickup QR screen, the app automatically increases the device brightness using the `ScreenBrightness` API.  
 This ensures that the QR code remains clearly visible for scanning in bright environments.
 
-*Insert image here*  
+<img width="475" height="443" alt="{EAFB3CE3-3F87-4DA7-B503-99C7C20A6365}" src="https://github.com/user-attachments/assets/c03722a6-42de-462a-9894-85afb58a8c63" />
 
 ---
 
@@ -297,23 +296,25 @@ This ensures that the QR code remains clearly visible for scanning in bright env
 The app analyzes the user’s previous orders and suggests frequently re-ordered products.  
 This feature enhances the user experience and supports data-driven upselling during events.
 
-*Insert image here*  
+<img width="389" height="446" alt="{F425AE08-0337-459C-BA58-51000EDD2BB7}" src="https://github.com/user-attachments/assets/42264d5b-2c2d-44aa-914d-c15167bc78f8" />
+ 
 
 ---
 
 #### e) Functionality that allows user authentication  
 **Feature:** Account creation and login  
-Implemented with tokens using email and password.  
+Implemented with tokens created with HS256 algorithm using email and password.  
 Includes secure login, logout, and automatic session persistence.
 
-*Insert image here*  
+<img width="456" height="440" alt="{2AEC4110-1BBB-4EDB-9E4E-8E0195E97236}" src="https://github.com/user-attachments/assets/65fb147b-07b8-44d8-b778-1c85d3db5d86" />
 
 ---
 
 #### f) Functionality that uses an external service  
 **Feature:** Currency conversion API integration  
-Integrated [ExchangeRate API](https://www.exchangerate-api.com/) to display product prices in different currencies.  
-The conversion is applied dynamically when the user accesses the catalog.
+
+The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to display product prices in multiple currencies (USD, EUR, COP). This external service enhances the user experience by providing real-time currency conversion when browsing the product catalog, making the TapAndToast platform accessible to an international audience. Users can seamlessly view prices in their preferred currency, with conversion rates updated dynamically to ensure accuracy.
+
 
 *Insert image here*  
 
