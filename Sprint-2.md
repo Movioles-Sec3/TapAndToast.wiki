@@ -25,6 +25,28 @@ Below are the Business Questions implemented for Sprint 2, categorized by their 
 | **Q14** | What is the p95 time from “Pay” tap to confirmed payment, segmented by network type (Wi-Fi/4G/5G) and device class? | **Type 5 – Performance Sensitivity** | The payment stage is critical for conversion. Measuring delays between tapping “Pay” and confirmation helps ensure a seamless transaction flow, reduce user frustration, and detect network-related bottlenecks. |
 
 ## 2. Analytics pipeline
+![WhatsApp Image 2025-10-04 at 18 36 25_542f097d](https://github.com/user-attachments/assets/90f64a5b-bb66-434d-adff-dffd943334cc)
+
+
+1. Data Producers
+
+In this stage, the data that powers the entire system is generated. In a Flutter app, the sources include internal databases, application servers, logs, APIs, and user devices. For example, usage metrics, errors, response times, or banking information are collected through APIs. All this information represents the events that occur within the app.
+
+ 2. Data Pipeline (Using Firebase)
+
+Here, the collected data is processed, transformed, and centralized using Firebase as the main operational platform. Firebase Analytics gathers user interaction events, crash data, and performance metrics directly from the Flutter app. This data is then stored and synced in real time, allowing integration with BigQuery or other Google Cloud services for deeper analysis. The pipeline cleans, structures, and prepares the data to be distributed for different analytical needs.
+
+ 3. Data Lake and Data Warehouse
+
+The processed data is stored in two types of repositories:
+
+Data Lake: stores raw or semi-structured data, useful for machine learning or advanced analytics.
+
+Data Warehouse: organizes structured data, ready for fast queries and the creation of reports or dashboards.
+
+ 4. Data Consumers
+
+Finally, the data consumers use the information to generate value. Analytics teams apply machine learning on the data lake, business partners and vendors access relevant insights, and analysts or managers visualize results in dashboards or Business Intelligence (BI) tools such as Looker Studio or Google Data Studio to make data-driven decisions.
 
 ## 3. Architectural Design — 6 Patterns/Architectures
 ### 🧩 Kotlin Subgroup
