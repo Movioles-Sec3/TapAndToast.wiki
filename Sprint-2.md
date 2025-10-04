@@ -101,7 +101,7 @@ Q4: What is the median waiting time from “order ready” notification to “or
 
 * Swap provider/policy without changing VMs or Views.
 
-### Diagrams (compact grid)
+### Diagrams
 
 <table>
   <tr>
