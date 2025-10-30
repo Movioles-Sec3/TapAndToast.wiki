@@ -105,21 +105,6 @@ Tap&Toast is designed to work in environments with unreliable internet (crowded 
 2. **Clear Communication** - Users know when internet is needed
 3. **Zero Data Loss** - Carts and analytics are preserved
 
----
-
-## Data Freshness Strategy
-
-| Data Type | Cache Duration | Why |
-|-----------|---------------|-----|
-| Products | 1 hour | Prices/availability change |
-| Categories | 6 hours | Rarely change |
-| Conversions | 24 hours | Stable daily |
-| Order History | Forever | Historical data |
-
----
-
-## Behind-the-Scenes: Analytics
-
 **Problem:** Need complete user behavior data even offline
 
 **Solution:** Events queue locally, sync automatically when connected
@@ -146,31 +131,6 @@ Tap&Toast is designed to work in environments with unreliable internet (crowded 
 - Cart management
 - Order history
 - QR code display
-
----
-
-## User Communication
-
-**When Silent (Works Offline):**
-- Browsing products
-- Viewing cart
-- Checking conversions
-
-**When Explicit (Needs Internet):**
-- "No internet connection. Your cart has been saved."
-- "Cannot validate orders offline."
-- "Please check your network and try again."
-
-**Tone:** Friendly, clear, actionable (never blame user)
-
-
-## Cross-Platform
-
-**iOS and Android:**
-- Same offline capabilities
-- Same user messages
-- Same restrictions
-- Platform-native UI (alerts, dialogs)
 
 ## Local Storage 
 
