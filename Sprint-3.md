@@ -88,9 +88,8 @@ Both Android and iOS applications follow the same principles:
 
 ## Business Question (Andres Chaparro)
 
-## Caching 
+# Caching Strategy
 
-## Eventual Connectivity
 # Eventual Connectivity Strategy
 
 ## Overview
@@ -132,11 +131,11 @@ Tap&Toast is designed to work in environments with unreliable internet (crowded 
 - Order history
 - QR code display
 
-## Local Storage 
+# Local Storage Strategy
 
-## Multi-Threading
+# Multi-Threading Strategy
 
-## All Features
+# All Features
 #### a) Functionality that uses at least one sensor in the phone  
 **Feature:** Vibration alert on order status changes  
 The app uses the Android `Vibrator` service to provide haptic feedback every time an order changes its status (PAID→ PREPARATION→ READY → DELIVERED). This is implemented in `OrderPickupActivity` and `OrderHistoryActivity` where users can track their order progress. The vibration provides immediate tactile feedback in noisy environments where audio notifications might be missed, enhancing accessibility and user experience.
