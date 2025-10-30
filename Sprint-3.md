@@ -1,5 +1,3 @@
-# Sprint 3
-
 # Eventual Connectivity Strategy
 
 ## Introduction
