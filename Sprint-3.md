@@ -1,5 +1,3 @@
-# Sprint 3
-
 **First Load (Online):**
 ```
 Request Image → Download from Server → Save to Disk → Decode to Memory → Display
