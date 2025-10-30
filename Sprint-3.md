@@ -1,773 +1,494 @@
-**First Load (Online):**
-```
-Request Image → Download from Server → Save to Disk → Decode to Memory → Display
-```
+# Sprint 3
 
-**Subsequent Load (Offline):**
-```
-Request Image → Check Disk Cache → Found → Decode to Memory → Display
-```
+# Eventual Connectivity Strategy
 
-**Storage:**
-- Android: `/data/data/app.src/cache/image_manager_disk_cache/` (250 MB)
-- iOS: Library cache directory (150 MB)
-- OS automatically cleans when storage is low
+## Introduction
+
+The Tap&Toast application is designed to function seamlessly in environments where internet connectivity may be unreliable or intermittent. University cafeterias, coffee shops, and busy campus areas often experience network congestion, making it essential that our application continues to provide value to users even when offline.
+
+This document outlines our approach to handling eventual connectivity, the scenarios we address, and how the application behaves in each situation.
 
 ---
 
-## Android Implementation Details
+## Design Philosophy
 
-### Architecture Overview
+Our connectivity strategy is built on three core principles:
 
-**Repository Pattern with Offline-First Logic:**
+**1. Graceful Degradation**  
+The application should never feel "broken" when offline. Users can continue browsing products, viewing their order history, and accessing QR codes without internet connectivity.
 
-All data access flows through Repository classes that implement:
-1. Check internet connectivity
-2. If online → Fetch from API + Update cache
-3. If offline → Return cached data
-4. If API fails → Fallback to cache
+**2. Clear Communication**  
+When internet is required, the application provides clear, friendly messages explaining why the operation cannot be completed offline and what the user can do next.
 
-**Example Flow - Product Listing:**
-
-```
-ProductActivity requests products
-    ↓
-ProductRepository.listarProductos()
-    ↓
-Check NetworkUtils.isNetworkAvailable()
-    ↓
-    ├─ TRUE (Online)
-    │   ↓
-    │   Call API → Success?
-    │   ├─ YES: Cache data + Return
-    │   └─ NO: Check cache as fallback
-    │
-    └─ FALSE (Offline)
-        ↓
-        Check LruCacheManager
-        ↓
-        Data in cache?
-        ├─ YES: Return cached data
-        └─ NO: Return error "No internet and no cache"
-```
-
-### LRU Cache Manager
-
-**Implementation Structure:**
----
-**Singleton Pattern:**
-- Single instance across entire app
-- Thread-safe access
-- Initialized with calculated memory size
-
-**Separate Caches by Type:**
-- Products Cache (50% of allocation)
-- Conversions Cache (30% of allocation)
-- Individual Products Cache (15% of allocation)
-- Categories Cache (5% of allocation)
-## Cross-Platform Strategy
-**Why Separate?**
-Prevents one data type from evicting another. Example: Loading 100 products won't evict currency conversion rates.
-### Unified Approach
-**Cache Entry Wrapper:**
-Each cached item is wrapped with metadata:
-- Timestamp (for TTL validation)
-- Size in bytes (for accurate memory tracking)
-- Original data
-
-**Eviction Callback:**
-When LRU evicts an item (cache full), the system logs:
-- Which item was evicted
-- How old it was
-- Why it was chosen (oldest access time)
-
-This helps tune cache sizes and TTLs.
-
-### Connectivity Validation
-- Survives indefinitely
-**NetworkUtils Helper:**
----
-Provides single method: `isNetworkAvailable(context)`
-
-Checks:
-- Is there an active network?
-- Does it have internet capability?
-- Returns boolean: true/false
-7. Her cart is preserved - she can complete purchase when connection improves
-**Usage in Activities:**
-
-**Pre-flight Validation Pattern:**
-```
-User Action (Login/Register/Purchase/QR Scan)
-    ↓
-Check NetworkUtils.isNetworkAvailable()
-    ↓
-    ├─ FALSE → Show Toast/Dialog → Return early
-    │
-    └─ TRUE → Continue with operation
-App Launch → Check Cache → Products Available? → YES → Display Instantly
-                                                → NO → Show "Connect to refresh"
-**Implementation in 4 Critical Activities:**
-- LoginActivity (line 93): Validates before authentication
-- RegisterActivity (line 31): Validates before account creation  
-- OrderSummaryActivity (line 147): AlertDialog prevents purchase
-- StaffValidationActivity (line 40): Prevents QR validation
-
-### Offline Analytics System
-
-**Room Database Structure:**
-**User Experience:**
-**OfflineEvent Entity:**
-- Event type (e.g., "product_viewed")
-- Event properties (JSON)
-- Timestamp
-- User ID
-- Sync status
-
-**AnalyticsLogger Flow:**
-
-**Event Occurs:**
-```
-User action triggers analytics event
-    ↓
-AnalyticsLogger.logEvent()
-    ↓
-Check internet
-    ├─ Online: Send to Firebase immediately + Save locally (backup)
-    │
-    └─ Offline: Save to Room Database only
-                Schedule WorkManager sync job
-```
-
-**WorkManager Sync Job:**
-
-**Constraints:**
-- Requires network connectivity
-- Respects battery (won't run if battery critical)
-- Automatic retry with exponential backoff
-
-**Execution:**
-2. App detects no internet before attempting scan
-Internet detected
-    ↓
-SyncOfflineEventsWorker triggered
-    ↓
-Query all unsynced events from Room
-    ↓
-For each event:
-    Upload to Firebase
-    Mark as synced
-    Delete from local database
-    ↓
-Job completes
-```
-
-**Retry Logic:**
-- First retry: 5 minutes
-- Second retry: 10 minutes  
-- Third retry: 20 minutes
-- Eventually succeeds or user opens app (triggers manual check)
-
-### Image Caching with Glide
-
-**Configuration:**
-
-**DiskCacheStrategy.ALL:**
-- Caches original downloaded image
-- Caches transformed versions (resized, cropped)
-- Both available offline
-3. Dialog appears: "No internet connection. Cannot validate QR code without network access."
-**Usage in Adapters:**
-5. System prevents invalid order deliveries
-Three adapters use Glide:
-- ProductAdapter (product listings)
-- CartAdapter (shopping cart)
-- RecommendedProductsAdapter (home screen)
-- ✅ Prevents operational errors (delivering wrong orders)
-**Load Flow:**
-```
-Bind ViewHolder with product
-    ↓
-Glide.load(imageUrl)
-    ↓
-Check memory cache → Found? → Display
-    ↓ (miss)
-Check disk cache → Found? → Decode → Display
-    ↓ (miss)
-Download from network → Save to disk → Display
-```
-Scan QR → Check Internet → NO → Show Error Dialog → Return
-**Offline Behavior:**
-If network unavailable, Glide:
-1. Checks disk cache
-2. If found → Displays image normally
-3. If not found → Shows placeholder icon
-```
-### Repository Layer Details
----
-**ProductoRepository:**
-### Scenario 4: New User Trying to Register Offline
-**Methods:**
-- `listarProductos()` - Get product list with optional category filter
-- `obtenerProducto()` - Get single product details
-- `obtenerProductosRecomendados()` - Get recommended products for home screen
-- `obtenerConversiones()` - Get price conversions for a product
-**User Story:**
-**Each method follows same pattern:**
-1. Generate cache key (includes filters)
-2. Check internet
-3. Online → Fetch API, update cache, return
-4. Offline → Return cache or error
-3. App checks internet connection before sending data
-**CompraRepository:**
-5. Form data remains filled - nothing is lost
-**Special Handling for Purchases:**
-
-Purchases ALWAYS require internet (no offline fallback):
-- Need real-time inventory check
-- Need real-time balance verification
-- Need transaction atomicity
-- Generate QR code server-side
-Registration must:
-**Order History:**
-- CAN work offline
-- Cached after first load
-- Includes QR codes (saved with order)
-
-**ConversionesRepository:**
-
-**Long TTL Justified:**
-- Exchange rates stable within 24h
-- Non-critical data (approximate is fine)
-- Reduces API calls significantly
-
-### Performance Monitoring
-
-**Cache Statistics Tracked:**
-
-- Total hits (cache found data)
-- Total misses (cache didn't have data)
-- Total evictions (LRU removed old data)
-- Hit rate percentage
-- Average age of cache entries
-
-**Logs Example:**
-
-LruCacheManager: ✅ Cache HIT: productos_tipo_1 (age: 25 min, hit rate: 87%)
-LruCacheManager: ❌ Cache MISS: productos_tipo_5 (not cached yet)
-LruCacheManager: 🗑️ Evicted: productos_tipo_2 (age: 55 min, least recent)
-**What Happens (Behind the Scenes):**
-1. Laura views products → Event "product_viewed" queued locally
-**Production Metrics:**
-- Products: 87% hit rate
-- Categories: 94% hit rate
-- Order History: 78% hit rate
-- Overall: 85% average hit rate
-
-2. She taps on coffee → Event "product_detail_opened" queued
-3. She adds to cart → Event "add_to_cart" queued
-## iOS Implementation Approach
-5. She arrives at campus, connects to Wi-Fi
-### Equivalent Technologies
-7. Background job syncs all 4 queued events to Firebase
-**NSCache for Memory:**
-- Native iOS memory cache
-- Automatic eviction (LRU-like)
-- Thread-safe
-- Similar API to Android's LruCache
-
-**Core Data for Persistence:**
-- Apple's ORM framework
-- Stores offline analytics queue
-- Stores order history
-
-**Background Tasks API:**
-- iOS 13+ background processing
-- Replaces deprecated background fetch
-- Similar to WorkManager
-
-**Kingfisher for Images:**
-- Most popular iOS image library
-- Memory + disk cache
-- Similar to Glide
-
-### Implementation Strategy
-
-**Same Repository Pattern:**
-- View Controllers call Repositories
-- Repositories check Reachability (network)
-- Online → Fetch from API + update cache
-- Offline → Return cached data
-
-**Same User Feedback:**
-- UIAlertController instead of AlertDialog
-- Banner notifications instead of Toasts
-- Same messaging
-
-**Same Background Sync:**
-- BGProcessingTask scheduled on offline events
-- Waits for connectivity
-- Uploads batched events
-- Clears local queue
-
-### Platform Differences
-
-**Constraints:**
-- iOS background tasks more restricted (battery preservation)
-- iOS cache limits more conservative
-- iOS requires explicit user permission for some features
-
-**Advantages:**
-- NSCache automatically responds to memory warnings
-- iOS framework handles much of memory management
-- Better battery management
+**3. Zero Data Loss**  
+User actions (shopping cart contents, analytics events) are preserved and synchronized when connectivity is restored, ensuring no information is lost due to network issues.
 
 ---
 
-## Conclusion
+## Connectivity Scenarios
 
-### Strategy Summary
+### Scenario 1: Browsing the Menu Without Internet
 
-Our eventual connectivity strategy provides:
+**Context:**  
+A student enters the crowded university cafeteria during lunch rush. The Wi-Fi is overloaded with hundreds of simultaneous users, and their mobile data connection is slow or unavailable.
 
-**For Users:**
-- ✅ Seamless offline browsing experience
-- ✅ Access to order history and QR codes without internet
-- ✅ Clear communication when internet is required
-- ✅ No lost data (cart preserved, analytics queued)
+**User Journey:**
+1. Opens the Tap&Toast app to order lunch
+2. Sees the product catalog load instantly
+3. Browses through different categories (coffee, sandwiches, desserts)
+4. Views product details and price conversions
+5. Adds items to shopping cart
 
-**For Business:**
-- ✅ Complete analytics (no gaps in user journey)
-- ✅ Reduced server load (85% of requests served from cache)
-- ✅ Better user retention (app doesn't feel "broken" offline)
-- ✅ Operational integrity (critical operations require internet)
+**Application Behavior:**
+- Product information displays immediately from previously cached data
+- Product images load from local storage
+- Categories and pricing information are available
+- Shopping cart functions normally and persists locally
+- User can continue shopping without interruption
 
-**Technical Benefits:**
-- ✅ 85-90% cache hit rate
-- ✅ 100x faster loads from cache vs network
-- ✅ Minimal battery impact
-- ✅ Automatic cache management (no manual cleanup)
+**What Works Offline:**
+- ✅ Viewing all products and categories
+- ✅ Seeing product images and descriptions
+- ✅ Checking prices in different currencies
+- ✅ Adding/removing items from cart
+- ✅ Viewing cart total
 
-### Coverage by Scenario
+**What Requires Internet:**
+- ❌ Completing the purchase (payment processing)
+- ❌ Receiving real-time product availability updates
+- ❌ Getting the absolute latest prices (uses cached data up to 1 hour old)
 
-| Scenario | Solution | Status |
-|----------|----------|--------|
-| Browsing products offline | LRU memory cache + Glide disk cache | ✅ Fully supported |
-| Viewing order history offline | Room database + LRU cache | ✅ Fully supported |
-| Attempting purchase offline | Explicit validation + AlertDialog | ✅ Protected with clear feedback |
-| Tracking analytics offline | Room queue + WorkManager sync | ✅ Zero data loss |
-| Authentication offline | Explicit validation + Toast | ✅ Protected with clear feedback |
-
-### Platform Status
-9. Local queue is cleared
-
-- ✅ Fully implemented and tested
-- ✅ 500+ lines of cache management code
-- ✅ Room database for offline queue
-- ✅ WorkManager for background sync
-- ✅ Glide for image caching
-- ✅ 4 critical Activities protected
-User Action → Check Internet → NO → Save to Local Queue → Schedule Background Sync
-                             → YES → Send to Firebase Immediately
-- 📋 Design ready for implementation
-- 📋 Uses NSCache, Core Data, BGTask, Kingfisher
-- 📋 Same user experience as Android
-- 📋 Native iOS technologies
-                case .success(let products):
-### Key Design Decisions
-                    self?.cacheManager.saveProducts(products, forKey: cacheKey)
-**Why LRU over FIFO/LFU/Random?**
-- Adapts to changing user behavior (lunch menu → dinner menu)
-- Predictable eviction policy
-- Industry standard (Facebook, Instagram)
-- O(1) access time
-                    } else {
-**Why 12.5% memory allocation?**
-- Android/iOS recommendation (1/8 to 1/4)
-- Conservative to prevent crashes
-- Still excellent hit rates (85%+)
-- Works on low-end devices
-            if let cached = cacheManager.getProducts(forKey: cacheKey) {
-**Why separate caches?**
-- Products don't evict conversions
-- Different TTLs for different data
-- Easier to monitor and debug
-- Better control
-            } else {
-**Why queue analytics?**
-- Mobile connectivity unreliable
-- Business needs complete data
-- User experience shouldn't depend on analytics
-- Background sync is battery efficient
-            }
-**Why protect critical operations?**
-- Prevents operational errors
-- Maintains data integrity
-- Clear user communication
-- Professional UX
-            message: "Please check your network and try again."
-        )
-        return
-**Document Version:** 2.0 (Theoretical + Technical)  
-    
-**Platforms:** Android (Implemented) + iOS (Design Ready)  
-**Authors:** Tap&Toast Development Team
-}
-
-private func showAlert(title: String, message: String) {
-    let alert = UIAlertController(
-        title: title,
-        message: message,
-        preferredStyle: .alert
-    )
-    alert.addAction(UIAlertAction(title: "OK", style: .default))
-    present(alert, animated: true)
-}
-```
-
-#### 4. Background Sync (Swift)
-
-```swift
-// AppDelegate.swift
-import BackgroundTasks
-
-func application(_ application: UIApplication, didFinishLaunchingWithOptions...) -> Bool {
-    // Register background task
-    BGTaskScheduler.shared.register(
-        forTaskWithIdentifier: "com.tapandtoast.syncAnalytics",
-        using: nil
-    ) { task in
-        self.handleAnalyticsSync(task: task as! BGProcessingTask)
-    }
-    return true
-}
-
-func handleAnalyticsSync(task: BGProcessingTask) {
-    let queue = OfflineAnalyticsQueue.shared
-    
-    task.expirationHandler = {
-        task.setTaskCompleted(success: false)
-    }
-    
-    queue.syncOfflineEvents { success in
-        task.setTaskCompleted(success: success)
-        self.scheduleNextSync()
-    }
-}
-
-func scheduleNextSync() {
-    let request = BGProcessingTaskRequest(identifier: "com.tapandtoast.syncAnalytics")
-    request.requiresNetworkConnectivity = true
-    request.requiresExternalPower = false
-    
-    try? BGTaskScheduler.shared.submit(request)
-}
-```
-
-#### 5. Image Caching with Kingfisher
-
-```swift
-// ProductTableViewCell.swift
-import Kingfisher
-
-func configure(with product: Product) {
-    productImageView.kf.setImage(
-        with: URL(string: product.imageUrl),
-        placeholder: UIImage(named: "placeholder"),
-        options: [
-            .transition(.fade(0.2)),
-            .cacheOriginalImage, // Cache original
-            .diskCacheExpiration(.days(7))
-        ]
-    )
-}
-```
+**User Experience:**  
+Completely transparent - the user doesn't notice they're offline until they attempt to checkout. The browsing experience feels native and responsive.
 
 ---
 
-## Detailed Scenario Behaviors
+### Scenario 2: Accessing Order History and QR Codes Offline
 
-### Scenario 1: User Browses Products Without Internet
+**Context:**  
+A customer ordered breakfast 30 minutes ago and received a QR code. They're now in an elevator or basement area with no cell signal, heading to pick up their order.
 
-#### Cross-Platform Behavior
+**User Journey:**
+1. Opens the order history screen
+2. Sees a notification: "Offline Mode - Showing history from local storage"
+3. Views all past orders with complete details
+4. Taps on today's breakfast order
+5. QR code displays at full brightness for scanning
 
-**User Actions:**
-1. Opens HomeActivity/HomeViewController → Views recommended products
-2. Navigates to CategoryActivity/CategoryViewController → Browses categories
-3. Opens ProductActivity/ProductViewController → Views product details
-4. Clicks "Show Conversions" → Views price in different currencies
+**Application Behavior:**
+- Order history loads from local database
+- All order details (items, prices, timestamps) are available
+- QR codes are stored with each order and display offline
+- Visual indicator shows the app is in offline mode
+- Screen brightness automatically increases when showing QR code
 
-**App Response (Identical on Both Platforms):**
+**What Works Offline:**
+- ✅ Viewing complete order history
+- ✅ Accessing all order details
+- ✅ Displaying QR codes for pickup
+- ✅ Seeing order status (paid, ready, etc.)
 
-| Step | Data Source | Load Time | User Experience |
-|------|-------------|-----------|-----------------|
-| Home Screen | Memory Cache (Tier 1) | < 5ms | ✅ Instant load |
-| Product Images | Disk Cache (Tier 2) | 10-50ms | ✅ Fast display |
-| Category List | Memory Cache (Tier 1) | < 5ms | ✅ No delay |
-| Product Details | Memory Cache (Tier 1) | < 5ms | ✅ Full info visible |
-| Price Conversions | Memory Cache (Tier 1) | < 5ms | ✅ All currencies shown |
+**What Requires Internet:**
+- ❌ Refreshing order status in real-time
+- ❌ Receiving push notifications about order updates
+- ❌ Loading orders placed from other devices (if not yet synced)
 
-**Platform-Specific Logs:**
-
-Android:
-```
-D/ProductoRepository: 📵 No internet, checking LRU cache...
-D/LruCacheManager: 📦 Using 15 products from cache
-D/LruCacheManager: ✅ Cache HIT: productos_tipo_1 (age: 25 min)
-```
-
-iOS:
-```
-[ProductRepository] 📵 No internet, checking NSCache...
-[CacheManager] 📦 Using 15 products from cache
-[CacheManager] ✅ Cache HIT: productos_tipo_1 (age: 25 min)
-```
+**User Experience:**  
+The user receives a friendly notification that they're viewing cached data, but can complete their immediate goal (showing QR code to staff) without any barriers.
 
 ---
 
-### Scenario 2: User Views Order History Without Internet
+### Scenario 3: Attempting to Complete a Purchase Offline
 
-#### Cross-Platform Behavior
+**Context:**  
+A user has browsed the menu, added items to their cart, and is ready to checkout. However, they're in an area with poor connectivity or their internet connection has dropped.
 
-**Visual Feedback (Platform Conventions):**
+**User Journey:**
+1. Reviews items in shopping cart
+2. Taps "Checkout" button
+3. Sees a dialog: "No Internet Connection"
+4. Message explains: "We need an internet connection to process your payment. Your cart has been saved and will be ready when you reconnect."
+5. Acknowledges the message
+6. Continues browsing or waits for connection
 
-**Android:**
-```kotlin
-Toast.makeText(
-    this,
-    "📱 Offline Mode: Showing order history and QR codes from cache",
-    Toast.LENGTH_LONG
-).show()
-```
+**Application Behavior:**
+- Connection check happens before payment processing begins
+- Clear, non-technical error message displayed
+- Shopping cart contents are preserved automatically
+- User can return to browsing without losing their selections
+- When internet returns, user can complete purchase immediately
 
-**iOS:**
-```swift
-// Show banner notification at top
-let banner = NotificationBanner(
-    title: "Offline Mode",
-    subtitle: "Showing order history and QR codes from cache",
-    style: .info
-)
-banner.show()
-```
+**Why Internet is Required:**
+- Payment processing requires secure server communication
+- Real-time inventory verification prevents overselling
+- Account balance must be checked and updated
+- QR code generation happens server-side for security
+- Transaction logging ensures order accuracy
 
-**Data Flow (Identical Logic):**
-1. ✅ Check internet → FALSE
-2. ✅ Show platform-appropriate notification
-3. ✅ Load orders from cache (Memory → Disk fallback)
-4. ✅ Display QR codes (cached with order data)
-5. ✅ QR codes remain scannable
+**User Experience:**  
+Instead of a frustrating timeout or error after attempting payment, the user receives immediate, honest feedback about the situation. Their work (selecting items) is not lost, reducing frustration.
 
 ---
 
-### Scenario 3: User Attempts Purchase Without Internet
+### Scenario 4: Staff Validating Orders Without Internet
 
-#### Cross-Platform Behavior
+**Context:**  
+A café employee is using the staff validation screen to scan customer QR codes and mark orders as delivered. During peak hours, the café's internet connection becomes unstable.
 
-**Prevention Dialog (Platform Conventions):**
+**User Journey:**
+1. Customer presents QR code for pickup
+2. Staff member attempts to scan the code
+3. Application detects no internet connection
+4. Clear message appears: "Cannot validate orders offline"
+5. Staff politely asks customer to wait a moment
+6. Connection returns, validation completes successfully
 
-**Android (AlertDialog):**
-```kotlin
-AlertDialog.Builder(this)
-    .setTitle("No Internet Connection")
-    .setMessage("Cannot process purchase without internet connection.\n\n" +
-               "Your cart has been saved and will be available when you reconnect.")
-    .setIcon(android.R.drawable.ic_dialog_alert)
-    .setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
-    .show()
-```
+**Application Behavior:**
+- Pre-flight check prevents partial transactions
+- No order status changes are attempted offline
+- Clear error messaging for staff members
+- Prevents accidental duplicate order deliveries
+- Maintains order integrity and accuracy
 
-**iOS (UIAlertController):**
-```swift
-let alert = UIAlertController(
-    title: "No Internet Connection",
-    message: "Cannot process purchase without internet connection.\n\n" +
-             "Your cart has been saved and will be available when you reconnect.",
-    preferredStyle: .alert
-)
-alert.addAction(UIAlertAction(title: "OK", style: .default))
-present(alert, animated: true)
-```
+**Why Internet is Required:**
+- Must verify QR code hasn't been used previously
+- Order status must update in real-time across all systems
+- Inventory tracking requires immediate server updates
+- Prevents fraud (duplicate QR codes, forged codes)
+- Ensures delivery logs are complete and accurate
 
-**Cart Persistence:**
-- **Android:** SharedPreferences
-- **iOS:** UserDefaults
-- **Result:** Cart survives app restart on both platforms
+**Business Impact:**  
+This protection prevents operational errors that could lead to inventory discrepancies, customer disputes, or loss of revenue. The brief wait for connection is preferable to incorrect order handling.
 
 ---
 
-### Scenario 4: User Goes Offline, Then Reconnects
+### Scenario 5: New User Registration Without Internet
 
-#### Timeline (Cross-Platform)
+**Context:**  
+A student downloads Tap&Toast while commuting to campus. They want to create an account before arriving so they can order immediately upon entering the cafeteria.
 
-**T0: User Goes Offline**
-```
-📵 Internet connection lost
-📦 All data served from cache
-💾 Analytics events queued locally
-```
+**User Journey:**
+1. Opens app for first time
+2. Taps "Create Account"
+3. Fills in name, email, and password
+4. Taps "Register"
+5. Sees message: "No internet connection. Please check your network and try again."
+6. Form data remains filled (not lost)
+7. Arrives at campus with Wi-Fi
+8. Taps "Register" again - account created successfully
 
-**T1: User Interacts Offline**
-```
-Android: Room Database stores events
-iOS: Core Data stores events
+**Application Behavior:**
+- Registration attempt is blocked before sending any data
+- Form inputs are preserved locally
+- Clear, friendly error message
+- User can try again without re-entering information
+- Successful registration happens instantly when online
 
-Queued Events:
-├─ menu_viewed
-├─ product_tapped
-├─ cart_updated
-├─ category_browsed
-└─ price_conversion_viewed
-```
+**Why Internet is Required:**
+- Email uniqueness must be verified against database
+- Password security requires server-side hashing
+- User profile creation needs database transaction
+- Authentication token generation happens server-side
+- Account confirmation may trigger email verification
 
-**T2: Internet Returns**
-```
-🌐 Connectivity detected
-🔄 Background job triggered
-
-Android: WorkManager executes SyncOfflineEventsWorker
-iOS: BGProcessingTask executes syncAnalytics
-
-📤 5 events uploaded to Firebase Analytics
-✅ Events marked as synced
-🗑️ Local queue cleared
-🔄 Next API calls fetch fresh data
-📦 Cache refreshed with latest data
-```
-
-**Synchronization Logs (Similar Output):**
-
-```
-🔄 Syncing 5 offline events...
-✅ Event 'menu_viewed' → Firebase (200 OK)
-✅ Event 'product_tapped' → Firebase (200 OK)
-✅ Event 'cart_updated' → Firebase (200 OK)
-✅ Event 'category_browsed' → Firebase (200 OK)
-✅ Event 'price_conversion_viewed' → Firebase (200 OK)
-🎉 5/5 events synchronized successfully
-🗑️ Cleaning local queue...
-```
+**User Experience:**  
+Transparent feedback about why the action can't complete, with preserved form data making retry effortless. The user understands the situation without feeling blocked or frustrated.
 
 ---
 
-## Testing Guidelines
+## Behind-the-Scenes Functionality
 
-### Cross-Platform Test Scenarios
+### Analytics and Event Tracking
 
-| Test Case | Android Steps | iOS Steps | Expected Result |
-|-----------|--------------|-----------|-----------------|
-| **Cache Load** | Open app with internet → Close → Enable Airplane Mode → Reopen | Same | Products load instantly from cache |
-| **Offline Indicator** | Open Order History in Airplane Mode | Same | Toast/Banner shows "Offline Mode" |
-| **Purchase Block** | Add to cart → Airplane Mode → Checkout | Same | Dialog prevents purchase, cart saved |
-| **Analytics Sync** | Interact offline (5+ actions) → Reconnect → Wait 30s | Same | Events appear in Firebase Console |
-| **Login Block** | Logout → Airplane Mode → Try login | Same | Toast/Alert prevents login |
+**The Challenge:**  
+Understanding user behavior is crucial for business decisions, menu optimization, and improving the user experience. However, analytics shouldn't depend on constant connectivity or interrupt the user experience.
 
-### Manual Testing Checklist
+**Our Solution:**  
+Events are tracked regardless of connectivity state. When offline, events queue locally and automatically sync when connection is restored.
 
-#### Android
-- [ ] LRU cache hit rate > 80% (check logs)
-- [ ] WorkManager executes within 60s of reconnection
-- [ ] Glide loads images offline
-- [ ] Toast notifications appear correctly
-- [ ] AlertDialog blocks critical operations
+**Example User Journey:**
+- User browses coffee category (offline) → Event recorded locally
+- User views latte details (offline) → Event recorded locally
+- User adds to cart (offline) → Event recorded locally
+- User views price conversions (offline) → Event recorded locally
+- User arrives at Wi-Fi zone → All 4 events automatically upload
+- Analytics dashboard shows complete user journey with no gaps
 
-#### iOS
-- [ ] NSCache hit rate > 80% (check logs)
-- [ ] BGTask executes within 60s of reconnection
-- [ ] Kingfisher loads images offline
-- [ ] Banner notifications appear correctly
-- [ ] UIAlertController blocks critical operations
+**Business Benefits:**
+- Complete visibility into offline user behavior
+- No gaps in analytics data
+- Understanding of app usage in low-connectivity areas
+- Accurate conversion funnel tracking
+
+**User Impact:**  
+Completely invisible - users never know analytics are being tracked or synced. No performance impact, no battery drain, no interruptions.
 
 ---
 
-## Performance Metrics
+## Data Freshness Strategy
 
-### Cache Performance (Cross-Platform Targets)
+### How We Handle Stale Data
 
-| Metric | Android (Actual) | iOS (Target) | Benchmark |
-|--------|-----------------|--------------|-----------|
-| **Cache Hit Rate** | 87% (products) | 85%+ | Industry: 75-90% |
-| **Memory Usage** | 12.5% heap | 12.5% heap | iOS/Android max: 25% |
-| **Load Time (cached)** | 2-5ms | < 10ms | Network: 450ms |
-| **Load Time (network)** | 450ms | 400ms | 3G: 1200ms |
-| **Offline Capability** | 100% browsing | 100% browsing | Critical ops: 0% |
+Not all data ages the same way. We use different update strategies based on how quickly information becomes outdated:
 
-### Memory Footprint Comparison
+**Frequently Changing (1 hour cache):**
+- Product prices
+- Product availability
+- Menu items
 
-| Device Category | Android Allocation | iOS Allocation | Notes |
-|-----------------|-------------------|----------------|-------|
-| **Low-end** | 4 MB (min) | 4 MB (min) | 512MB RAM devices |
-| **Mid-range** | 64 MB (12.5%) | 64 MB (12.5%) | 2-3GB RAM devices |
-| **High-end** | 32 MB (max cap) | 32 MB (max cap) | 8GB+ RAM devices |
+*Rationale:* Prices can change during happy hours or promotions. Availability changes as items sell out.
 
-### Background Sync Performance
+**Moderately Stable (6 hours cache):**
+- Product categories
+- Menu structure
+- Restaurant information
 
-| Platform | Avg Sync Time | Success Rate | Retry Rate | Battery Impact |
-|----------|--------------|--------------|------------|----------------|
-| **Android (WorkManager)** | 1.8s | 99.2% | 0.8% | Minimal (<1%) |
-| **iOS (BGTask)** | ~2.0s (est.) | 98%+ | <2% | Minimal (<1%) |
+*Rationale:* The organization of the menu rarely changes. Categories are added/removed infrequently.
+
+**Daily Updates (24 hours cache):**
+- Currency exchange rates
+- Price conversions
+- Promotional banners
+
+*Rationale:* Exchange rates are stable within a day. Approximate conversions are acceptable for user decision-making.
+
+**Never Expires:**
+- Order history
+- User profile information
+- Past QR codes
+
+*Rationale:* Historical data is permanent. Past orders don't change.
+
+---
+
+## User Communication Approach
+
+### When Offline Mode is Transparent
+
+Users are NOT notified when:
+- Browsing products (data loads from cache)
+- Viewing their shopping cart
+- Looking at product images
+- Checking price conversions
+
+*Reasoning:* These actions work perfectly offline. Unnecessary notifications would create anxiety and diminish user experience.
+
+### When Offline Mode is Communicated
+
+Users ARE notified when:
+- Viewing order history (banner: "Showing history from local storage")
+- Attempting purchases (dialog: "Internet required for payment")
+- Trying to login/register (message: "Check your connection")
+- Staff validating orders (alert: "Cannot validate offline")
+
+*Reasoning:* These scenarios involve server operations. Honest communication prevents confusion and sets correct expectations.
+
+### Message Tone and Language
+
+**Principles:**
+- Never blame the user ("You are offline")
+- Explain the situation clearly ("No internet connection detected")
+- Provide actionable next steps ("Please check your network")
+- Preserve user work ("Your cart has been saved")
+- Use friendly, non-technical language
+
+**Bad Example:**  
+"ERROR: Network timeout. Code 503. Please check your internet connection and try again."
+
+**Good Example:**  
+"No internet connection. Your cart has been saved and will be ready when you reconnect."
+
+---
+
+## Comparative Analysis of Our Approach
+
+### What We Choose NOT To Do
+
+**Option 1: Block Everything When Offline**
+- Show "No Internet" screen immediately
+- Disable all features until connection returns
+
+*Why We Reject This:*  
+Creates unnecessarily poor user experience. Users should be able to browse and plan their order even without connectivity.
+
+**Option 2: Hide Offline State Completely**
+- Never inform users about connectivity status
+- All operations fail silently with generic errors
+
+*Why We Reject This:*  
+Creates confusion and frustration. Users don't understand why some actions work and others don't.
+
+**Option 3: Queue All Operations for Later**
+- Allow purchases offline
+- Process orders when connection returns
+
+*Why We Reject This:*  
+Risk of overselling limited items. Risk of account balance issues. Creates inventory management problems.
+
+### Why Our Hybrid Approach Works
+
+**We Allow Offline:**
+- Browsing and discovery (core value proposition)
+- Cart management (planning and decision-making)
+- Order history access (pickup and review)
+
+**We Require Online:**
+- Transactions (prevents business risks)
+- Authentication (security requirement)
+- Order validation (operational integrity)
+
+This balance maximizes user value while maintaining business requirements and operational safety.
+
+---
+
+## Real-World Usage Patterns
+
+### Peak Hour Scenario: Lunch Rush
+
+**Situation:**  
+Between 12:00 PM and 1:30 PM, 500+ students try to use Tap&Toast simultaneously in a cafeteria with limited Wi-Fi capacity.
+
+**Without Eventual Connectivity:**
+- App feels slow and unresponsive
+- Product images fail to load
+- Users abandon the app
+- Orders cluster at end of hour (when connectivity improves)
+
+**With Our Strategy:**
+- Users browse freely using cached data
+- Orders complete quickly when connectivity allows
+- Load is distributed across the hour
+- Staff can fulfill orders efficiently
+
+**Business Impact:**
+- Higher order completion rate
+- Better customer satisfaction
+- Smoother operational flow
+- Increased revenue
+
+### Commuter Scenario: Pre-Ordering
+
+**Situation:**  
+A student wants to order breakfast while on the bus (poor connectivity), so it's ready when they arrive at campus.
+
+**Without Eventual Connectivity:**
+- Cannot browse menu on bus
+- Must wait until arrival to place order
+- Loses time waiting in line
+- May skip ordering due to time constraints
+
+**With Our Strategy:**
+- Browses menu during commute
+- Prepares cart offline
+- Completes order immediately upon arrival
+- Picks up order without delay
+
+**User Value:**
+- Time savings
+- Convenience
+- Better experience
+- Repeat usage
+
+---
+
+## Success Metrics
+
+### How We Measure Effectiveness
+
+**User Experience Metrics:**
+- App responsiveness in offline mode
+- Time from open to browsing (should be < 1 second)
+- Percentage of sessions that involve offline browsing
+- User retention despite connectivity issues
+
+**Business Metrics:**
+- Order completion rate (online vs offline browsing)
+- Average order value when using offline browsing
+- Peak hour order distribution
+- Cart abandonment rate
+
+**Technical Metrics:**
+- Cache hit rate (target: 85%+)
+- Data synchronization success rate
+- Analytics completeness (no missing events)
+- Storage usage per user
+
+### Continuous Improvement
+
+We monitor these metrics to:
+- Identify which data should be cached longer/shorter
+- Understand usage patterns in low-connectivity areas
+- Optimize cache sizes for different device types
+- Improve messaging and user communication
+- Balance offline capability with data freshness
+
+---
+
+## Cross-Platform Consistency
+
+### iOS and Android Parity
+
+Both platforms implement identical strategies:
+- Same data caching rules
+- Same offline scenarios supported
+- Same user messaging and communication
+- Same restrictions on offline operations
+
+**Platform-Specific Adaptations:**
+- iOS uses system-native alert styles
+- Android uses material design dialogs
+- Each platform optimizes for device capabilities
+- Both provide equivalent functionality
+
+**User Expectation:**  
+A user switching from iPhone to Android (or vice versa) experiences the same offline capabilities and behaviors. This consistency builds trust and understanding.
+
+---
+
+## Future Considerations
+
+### Potential Enhancements
+
+**Progressive Web App Capabilities:**
+- Service workers for enhanced offline support
+- Background sync API for automatic updates
+- Web app manifest for installation
+
+**Smarter Caching:**
+- Machine learning to predict which items user will view
+- Pre-fetching based on time of day (breakfast vs lunch items)
+- Location-based cache warming (cafeteria-specific menus)
+
+**Offline Payments:**
+- Cryptocurrency or offline payment tokens
+- Would require significant security architecture
+- Currently not feasible due to fraud risk
+
+**Mesh Networking:**
+- Device-to-device order sharing
+- Collaborative caching between nearby users
+- Experimental technology, not production-ready
 
 ---
 
 ## Conclusion
 
-### Unified Strategy Summary
+Our eventual connectivity strategy prioritizes user experience while maintaining business integrity. By carefully choosing what works offline and what requires connectivity, we create an application that feels responsive and reliable even in challenging network conditions.
 
-Our eventual connectivity strategy successfully provides:
+The key insights driving our approach:
 
-1. ✅ **Consistent UX**: Same behavior across Android and iOS platforms
-2. ✅ **Native Implementation**: Platform-specific technologies for optimal performance
-3. ✅ **Comprehensive Coverage**: 5 key scenarios fully handled
-4. ✅ **Production Quality**: Battle-tested patterns from industry leaders
-5. ✅ **Complete Analytics**: No data loss through offline queue + sync
+1. **Users value browsing and discovery** - These should never be blocked by connectivity
+2. **Transactions require certainty** - Payments and validations must be online for accuracy
+3. **Communication builds trust** - Honest, clear messaging prevents frustration
+4. **Data preservation matters** - Nothing is more frustrating than lost work
+5. **Business needs data** - Complete analytics enable better decision-making
 
-### Platform Implementations
-
-| Aspect | Android Status | iOS Status |
-|--------|---------------|------------|
-| Memory Cache | ✅ Implemented (LruCache) | 📋 Ready to implement (NSCache) |
-| Offline Analytics | ✅ Implemented (Room + WorkManager) | 📋 Ready to implement (CoreData + BGTask) |
-| Image Cache | ✅ Implemented (Glide) | 📋 Ready to implement (Kingfisher) |
-| Connectivity Check | ✅ Implemented (NetworkUtils) | 📋 Ready to implement (Network framework) |
-| Critical Operation Protection | ✅ Implemented (3 Activities) | 📋 Ready to implement (ViewControllers) |
-
-### Key Achievements
-
-**Android Implementation:**
-- 📦 500+ lines of documented LRU cache code
-- 🔄 Automatic background sync with WorkManager
-- 🖼️ Glide disk cache with 250MB capacity
-- ✅ 3 critical Activities protected
-- 📊 87% cache hit rate in production
-
-**Cross-Platform Design:**
-- 📐 Architecture designed for both platforms
-- 🔄 Identical user experience
-- 📱 Native technologies used appropriately
-- 📈 Scalable to handle 500+ products
-- 🎯 Meets all eventual connectivity requirements
+This strategy has been designed to work identically across iOS and Android platforms, ensuring a consistent experience for all Tap&Toast users regardless of their device choice or network situation.
 
 ---
 
-## References
-
-### Documentation
-- [Android LruCache](https://developer.android.com/reference/android/util/LruCache)
-- [iOS NSCache](https://developer.apple.com/documentation/foundation/nscache)
-- [WorkManager Guide](https://developer.android.com/topic/libraries/architecture/workmanager)
-- [BGTaskScheduler](https://developer.apple.com/documentation/backgroundtasks/bgtaskscheduler)
-- [Glide Documentation](https://bumptech.github.io/glide/)
-- [Kingfisher Documentation](https://github.com/onevcat/Kingfisher)
-
-### Project Files
-- `LRU_CACHE_DOCUMENTATION.md` - Detailed Android cache implementation
-- `PERFORMANCE_METRICS_GUIDE.md` - Performance measurement system
-- `app/src/utils/cache/` - Android cache implementation
-- `app/src/data/repositories/` - Android repository layer
-- `app/src/utils/AnalyticsDatabase.kt` - Offline analytics storage
-
----
-
-**Document Version:** 2.0 (Cross-Platform Edition)  
+**Document Version:** 1.0  
 **Last Updated:** October 30, 2024  
-**Platforms Covered:** Android (Implemented) + iOS (Design Ready)  
+**Applicable Platforms:** iOS and Android  
+**Status:** Implemented (Android), Design Ready (iOS)
+
