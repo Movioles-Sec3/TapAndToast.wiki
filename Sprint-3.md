@@ -86,6 +86,8 @@ Both Android and iOS applications follow the same principles:
 
 ## Business Question (Andres Chaparro)
 
+**How often do users add products to their cart directly from the "Recommended" section on the main screen?**
+
 # Caching Strategy
 
 Our caching strategy follows a **multi-tier approach** to balance speed, reliability, and offline capability. It combines three layers optimized for different data types:
