@@ -87,7 +87,6 @@ Both Android and iOS applications follow the same principles:
 ## Business Question (Andres Chaparro)
 
 # Caching Strategy
-# Caching Strategies - Tap&Toast
 
 Our caching strategy follows a **multi-tier approach** to balance speed, reliability, and offline capability. It combines three layers optimized for different data types:
 
