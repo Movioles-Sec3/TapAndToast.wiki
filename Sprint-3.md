@@ -86,6 +86,16 @@ Both Android and iOS applications follow the same principles:
 
 # Kotlin App
 
+## Business Question (Andres Chaparro)
+
+## Caching 
+
+## Eventual Connectivity
+
+## Local Storage 
+
+## Multi-Threading
+
 ## All Features
 #### a) Functionality that uses at least one sensor in the phone  
 **Feature:** Vibration alert on order status changes  
