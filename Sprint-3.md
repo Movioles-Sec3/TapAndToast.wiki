@@ -147,10 +147,10 @@ Our caching strategy follows a **multi-tier approach** to balance speed, reliabi
 
 # All Features
 #### a) Functionality that uses at least one sensor in the phone  
-**Feature:** Vibration alert on order status changes  
-The app uses the Android `Vibrator` service to provide haptic feedback every time an order changes its status (PAID→ PREPARATION→ READY → DELIVERED). This is implemented in `OrderPickupActivity` and `OrderHistoryActivity` where users can track their order progress. The vibration provides immediate tactile feedback in noisy environments where audio notifications might be missed, enhancing accessibility and user experience.
+**Feature:** Camera Photo to put in Profile
+The app uses the Android `Camera` service to provide photo in the profile of the user
 
-<img width="582" height="657" alt="{7ED153B7-9C7D-4CC9-AC8E-73F0F61AD06A}" src="https://github.com/user-attachments/assets/81382094-fa34-4ea9-a518-5c34c55a7282" />
+<img width="208" height="440" alt="{E55E7490-B5AA-4713-9476-8C1A3C2ACDAE}" src="https://github.com/user-attachments/assets/ccf243fa-5373-4c2d-bcaa-7d3216d4c54d" />
 
 ---
 
