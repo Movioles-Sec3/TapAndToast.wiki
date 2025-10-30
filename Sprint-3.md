@@ -90,12 +90,6 @@ Both Android and iOS applications follow the same principles:
 
 # Eventual Connectivity Strategy
 
-## Overview
-
-Tap&Toast is designed to work in environments with unreliable internet (crowded cafeterias, basements, elevators). Users can browse products and view orders offline, while critical operations like purchases require connectivity.
-
----
-
 ## Design Principles
 
 1. **Graceful Degradation** - App continues working offline for browsing
@@ -105,15 +99,6 @@ Tap&Toast is designed to work in environments with unreliable internet (crowded 
 **Problem:** Need complete user behavior data even offline
 
 **Solution:** Events queue locally, sync automatically when connected
-
-**Example:**
-- User browses offline → 5 events queued
-- User connects to Wi-Fi → Events upload automatically
-- Analytics dashboard shows complete journey
-
-**User Impact:** Invisible, no performance hit
-
----
 
 ## Protected Views
 
