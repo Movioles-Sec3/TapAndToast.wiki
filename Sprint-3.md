@@ -87,6 +87,34 @@ Both Android and iOS applications follow the same principles:
 ## Business Question (Andres Chaparro)
 
 # Caching Strategy
+# Caching Strategies - Tap&Toast
+
+Our caching strategy follows a **multi-tier approach** to balance speed, reliability, and offline capability. It combines three layers optimized for different data types:
+
+---
+
+### 1. LRU Memory Cache (API Data)
+- **Purpose:** Store frequently accessed data such as products, categories, and price conversions in fast memory.
+- **Mechanism:** Least Recently Used (LRU) algorithm automatically evicts old entries.
+- **TTL:** Short-lived data (1–6 hours) refreshed periodically.
+- **Benefit:** Instant data access and minimal network usage.
+
+---
+
+### 2. Disk Cache (Images)
+- **Purpose:** Persist product and category images locally.
+- **Mechanism:** Two-level caching — memory for quick reuse, disk for persistence.
+- **Behavior:** Images load from disk when offline; system cleans automatically if storage is low.
+- **Benefit:** Fast image loading, offline availability, reduced bandwidth use.
+
+---
+
+### 3. Database Cache (Structured Data)
+- **Purpose:** Store order history, QR codes, and analytics for offline access.
+- **Mechanism:** Local database (Room/Core Data) syncs with server when online.
+- **Benefit:** Reliable offline experience, data persistence, and background synchronization.
+
+---
 
 # Eventual Connectivity Strategy
 
