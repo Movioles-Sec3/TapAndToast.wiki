@@ -462,3 +462,35 @@ This application leverages Flutter's asynchronous primitives (**Isolate**, **Fut
 - Uses async calls for brightness boost/restore
 - Triggers haptics when the order becomes ready
 - Operations don't block the UI
+
+### 4. Home (Recommendations)
+
+#### Future + async/await + handler
+- Loads recommendations asynchronously using `Future` and `async/await`, ensuring the main UI thread remains free.
+- Wraps potential failures with a **centralized error handler** to display friendly and consistent error messages.
+- Implements explicit **loading** and **retry** states to maintain a smooth user experience during network fluctuations.
+- Integrates seamlessly with the existing **Strategy Cache Context**, without requiring structural changes to the Home page.
+
+---
+
+### 5. Cart Badge (Home AppBar)
+
+#### Stream
+- The cart’s total item count is exposed as a **broadcast stream** and consumed reactively by the AppBar badge.
+- Automatically updates in real time as cart operations emit new values, eliminating manual state wiring.
+- Ensures **instant, jank-free updates** and keeps the UI **decoupled** from cart internals.
+- Scales efficiently as more cart-driven UI elements (e.g., mini-cart, quick actions) are introduced.
+
+---
+
+### 6. Products by Category
+
+#### Isolate (compute)
+- Offloads **category filtering** of the complete product list to a background isolate using `compute`.
+- Prevents UI hitches on large datasets by running heavy logic off the main thread.
+- Uses a **pure, top-level function** with serializable arguments for cross-device safety and performance.
+- Returns only the filtered subset to the main isolate, minimizing main-thread processing before rendering.
+
+#### Future + async/await + handler
+- Fetches and processes category results asynchronously using `async/await` combined with a **common error handler**.
+- Provides **consistent error messages**, structured **loading/retry flows**, and ensures smooth rendering without blocking the UI.
