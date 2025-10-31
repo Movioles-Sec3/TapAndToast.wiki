@@ -360,6 +360,31 @@ This question addresses operational performance by anticipating supply chain or 
 
 ![ordpuec](https://github.com/user-attachments/assets/4fbd889b-c9ae-49d4-95f9-3f27ad9e01af)
 
+---
+
+### **Home Page**
+Displays an **offline banner** exclusively on this screen while continuing to render cached content such as **banners, categories, and recommendations**.  
+Uses **Hive snapshots** (`home:feed`, `home:layout`, and `home:recommended`) with a *read-before-network* approach for instant offline loading and *persist-after-success* behavior to update cache on successful requests.  
+**Images** are cached both in **memory and disk**, allowing the visual content to load even without an internet connection.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bd1633bc-eb62-4a6e-bf09-7a490364c60b" alt="Home Page Screenshot" width="350">
+</p>
+
+---
+
+### **Category Products**
+Shows an **offline banner** only on this screen and displays the **cached product list** when the network is unavailable or fails.  
+Uses **Hive page snapshots** (`category:{id}:products:page:1`) with the same *read-before-network* and *persist-after-success* caching pattern.  
+**Images** are cached (memory + disk), and **Add to Cart** continues to work offline to preserve user interaction consistency.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c7e28977-726b-47ee-bc8a-d30ca6d3f8f7" alt="Category Products Screenshot" width="350">
+</p>
+
+---
+
+
 # Local Storage Strategy
 
 This application implements a multi-layered caching approach combining **Relational DB (SQLite)** and **Key/Value + File cache (Strategy Cache Context)** to ensure offline functionality and data persistence.
