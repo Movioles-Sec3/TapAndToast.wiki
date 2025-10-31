@@ -204,6 +204,18 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 
 # Flutter App
 
+## Features for Sprint 2
+
+| **Feature** | **Description** |
+|--------------|----------------|
+| **Functionality that uses at least one sensor in the phone** | Vibration feedback when the order is ready. When the backend notifies that an order is ready for pickup, the app triggers vibration using the vibration package. This ensures tactile feedback even if the screen is off or the user is multitasking. |
+| **Functionality that answers a Type 2 question** | Analytics for waiting time (Ready → Pickup). Implemented a timestamp-based tracking system that records user pickup times. Data is then processed in the backend to calculate the median waiting time and displayed in the admin dashboard. |
+| **Functionality that is context-aware** | Adaptive screen brightness for QR pickup screen. The app automatically adjusts the screen brightness to 100% when showing the pickup QR code, ensuring optimal readability under any light condition. |
+| **Functionality considered a smart feature** | Recommended products for each user. Based on order history, the app recommends the most frequently purchased products by the same user. This helps personalize the experience and increase order frequency. |
+| **Functionality that allows user authentication** | Account creation, login, and logout. The Flutter app integrates with the backend authentication API. |
+| **Functionality that uses an external service** | Dynamic currency conversion. Integrated ExchangeRate API to show updated prices in different currencies (USD, EUR, COP). Rates are fetched and displayed dynamically on app load. |
+
+
 ## Business Questions
 
 **What are the peak order hours, and how do order volumes vary throughout the day?** Type 2 (Daniel Arias)
