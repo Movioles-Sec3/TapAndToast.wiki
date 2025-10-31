@@ -314,48 +314,52 @@ This question addresses operational performance by anticipating supply chain or 
 ## Protected Views
 
 -Order Summary: The app shows a message that there is no connection when trying to put an order, and saves it to complete it as soon as the connection is restablished.
+
 ![ordsumec](https://github.com/user-attachments/assets/0c242a9e-4af8-4208-8177-49a4d99b175e)
 
+
 -Orders page: The app shows a message saying there is no internet connection and also shows the orders that are cached.
+
 ![ordersec](https://github.com/user-attachments/assets/f9194f25-f87c-4ba6-9d32-a10b226ddd80)
 
 -Order pickup: The app shows a message saying there is no internet connection and that the status of the order will be updated as soon as there is connection again. 
+
 ![ordpuec](https://github.com/user-attachments/assets/4fbd889b-c9ae-49d4-95f9-3f27ad9e01af)
 
 # Local Storage Strategy
 
 This application implements a multi-layered caching approach combining **Relational DB (SQLite)** and **Key/Value + File cache (Strategy Cache Context)** to ensure offline functionality and data persistence.
 
-1. Order Summary Page
+### 1. Order Summary Page
 
- Relational DB (sqflite)
+ #### Relational DB (sqflite)
 - Saves confirmed orders and items to `orders` and `order_items` tables
 - Provides offline retention and enables future order lookups
 
- Key/Value + File Cache (Strategy Cache Context)
+ ####Key/Value + File Cache (Strategy Cache Context)
 - Stores `last_order` for quick access
 - Updates `orders_list` via `CacheContext`
 - Supports interchangeable strategies: Preferences, File, Memory, and Hybrid
 - Enables fast data restoration
 
-2. Orders Page
+###2. Orders Page
 
- Relational DB (sqflite)
+ #### Relational DB (sqflite)
 - Persists successfully fetched orders to `orders` table
 - Acts as primary fallback on network failures
 - Displays offline orders when online fetch fails
 
-Key/Value + File Cache (Strategy Cache Context)
+#### Key/Value + File Cache (Strategy Cache Context)
 - Serves as secondary fallback when DB contains no data
 - Uses `orders_list` for offline order display
 
-3. Order Pickup Page
+### 3. Order Pickup Page
 
- Relational DB (sqflite)
+ #### Relational DB (sqflite)
 - Updates order status (e.g., LISTO/ENTREGADO) in `orders` table
 - Persists latest timestamps for status changes
 
- Key/Value Cache (Strategy Cache Context)
+ #### Key/Value Cache (Strategy Cache Context)
 - Maintains `last_order` for quick screen reopening
 - Ensures continuity during active pickup sessions
 
@@ -365,37 +369,37 @@ Key/Value + File Cache (Strategy Cache Context)
 
 This application leverages Flutter's asynchronous primitives (**Isolate**, **Future**, **Stream**, **async/await**) to maintain UI responsiveness and handle background tasks efficiently.
 
-1. Order Summary (order_summary_page.dart)
+### 1. Order Summary (order_summary_page.dart)
 
-Isolate (compute)
+#### Isolate (compute)
 - Subtotal calculation runs in a background isolate using `compute`
 - Keeps UI thread responsive while summing potentially large carts
 - Uses `FutureBuilder` to render subtotal/total once the isolate returns the result
 
- Future + FutureBuilder
+ #### Future + FutureBuilder
 - Currency conversion dialog calls `ExchangeRateService.getRates()` (returns `Future<Map<String,double>>`)
 - Displays results with `FutureBuilder`, showing a spinner until rates arrive
 
- Async/await (order creation)
+ #### Async/await (order creation)
 - On "Confirm Order", awaits `CreateOrderUseCase` to create the order
 - Navigates to the pickup page on success
 
-2. Orders (orders_page.dart)
+### 2. Orders (orders_page.dart)
 
- Future with handlers (then/catchError)
+#### Future with handlers (then/catchError)
 - The `_load()` method uses `useCase().then(...).catchError(...)` to fetch user's orders
 - Updates loading/error states without `async/await`
 - Pull-to-refresh reuses the same loader
 - Other actions like "reorder" use `async/await` where appropriate
 
-3. Order Pickup (order_pickup_page.dart)
+### 3. Order Pickup (order_pickup_page.dart)
 
- Stream + StreamSubscription
+#### Stream + StreamSubscription
 - Polling for order status implemented with `Stream.periodic(Duration(seconds: 5))`
 - `StreamSubscription` triggers a fetch method on each tick to get the latest order
 - Updates UI when status changes
 
- Async side-effects
+#### Async side-effects
 - Uses async calls for brightness boost/restore
 - Triggers haptics when the order becomes ready
 - Operations don't block the UI
