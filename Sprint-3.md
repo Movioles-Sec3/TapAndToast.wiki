@@ -398,6 +398,31 @@ This application implements a multi-layered caching approach combining **Relatio
 - Ensures continuity during active pickup sessions
 
 
+### 4. Home and Categories
+
+#### Key/Value (Hive)
+- Migrated catalog snapshots to **Hive (catalog box)** with **TTL envelopes** for automatic expiration.
+- **Keys:**
+  - `home:feed:v1`, `home:layout:v1`
+  - `categories:list:v1`
+  - `category:{id}:products:page:{n}:v1`
+  - `home:recommended:v1`, `category:{id}:recommended:v1`
+- **Behavior:**
+  - *Read-before-network* for fast offline rendering.
+  - *Persist-after-success* to store successful fetches for future offline access.
+  - **TTLs:**
+    - 30 min → feed, layout, and recommendations  
+    - 10 min → category pages
+
+#### File Cache (Images)
+- Cached images stored on disk via dedicated cache managers:
+  - **Banners:** 7 days → `bannersCache`
+  - **Product images:** 2 days → `productImagesCache`
+- **Benefits:**
+  - Smooth offline image rendering  
+  - Reduced network usage and improved loading performance
+
+
 
 # Multi-Threading Strategy
 
