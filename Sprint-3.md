@@ -252,10 +252,42 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 
 
 
+## Business Questions for Sprint 3
 
-## Business Questions
+### Type 1 - App’s Telemetry *(Sergio Gonzalez)*
 
-**What are the peak order hours, and how do order volumes vary throughout the day?** Type 2 (Daniel Arias)
+**How many unique users top up their account each week?**
+
+**Objective:**  
+Measure the number of distinct users who perform a top-up transaction every week to monitor user activity and financial engagement. This helps assess the consistency of user interactions with the payment system and identify trends in recharge frequency.
+
+**Justification:**  
+This question provides insights into user behavior regarding account funding, which directly reflects engagement and potential revenue stability. It belongs to the telemetry domain since it measures internal app metrics related to user activity. Tracking this data over time supports retention analysis and helps evaluate the impact of promotional strategies or UX improvements on top-up behavior.
+
+---
+
+### Type 2 - User Experience Optimization *(Daniel Arias)*
+
+**What are the peak order hours, and how do order volumes vary throughout the day?**
+
+**Objective:**  
+Identify the hours when users place the most orders to understand daily activity patterns and optimize backend resource allocation, notification timing, and staff availability during high-demand periods.
+
+**Justification:**  
+This question enhances operational efficiency and user satisfaction by revealing behavioral trends throughout the day. Understanding order peaks supports data-driven decisions such as adjusting promotions or improving service responsiveness. It focuses on improving the direct user experience by adapting system performance and communications to real usage cycles.
+
+---
+
+### Type 4 - Benefits from Data *(Tomas Pardo)*
+
+**Which product is most likely to experience a stockout?**
+
+**Objective:**  
+Detect products with the highest frequency or probability of running out of stock to improve inventory planning and ensure product availability during demand peaks.
+
+**Justification:**  
+This question addresses operational performance by anticipating supply chain or stock management issues. Identifying high-risk products for stockouts allows proactive measures such as dynamic restocking, supplier alerts, or safety stock adjustments. It contributes to minimizing lost sales and maintaining user trust through reliable product availability.
+
 
 # Caching Strategy
 
