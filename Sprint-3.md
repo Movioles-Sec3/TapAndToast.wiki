@@ -231,3 +231,14 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 **Solution:** Events queue locally, sync automatically when connected
 
 ## Protected Views
+
+-Order Summary: The app shows a message that there is no connection when trying to put an order, and saves it to complete it as soon as the connection is restablished.
+![ordsumec](https://github.com/user-attachments/assets/0c242a9e-4af8-4208-8177-49a4d99b175e)
+
+-Orders page: The app shows a message saying there is no internet connection and also shows the orders that are cached.
+![ordersec](https://github.com/user-attachments/assets/f9194f25-f87c-4ba6-9d32-a10b226ddd80)
+
+-Order pickup: The app shows a message saying there is no internet connection and that the status of the order will be updated as soon as there is connection again. 
+![ordpuec](https://github.com/user-attachments/assets/4fbd889b-c9ae-49d4-95f9-3f27ad9e01af)
+
+
