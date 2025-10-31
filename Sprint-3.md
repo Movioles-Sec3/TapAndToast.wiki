@@ -336,13 +336,13 @@ This application implements a multi-layered caching approach combining **Relatio
 - Saves confirmed orders and items to `orders` and `order_items` tables
 - Provides offline retention and enables future order lookups
 
- ####Key/Value + File Cache (Strategy Cache Context)
+ #### Key/Value + File Cache (Strategy Cache Context)
 - Stores `last_order` for quick access
 - Updates `orders_list` via `CacheContext`
 - Supports interchangeable strategies: Preferences, File, Memory, and Hybrid
 - Enables fast data restoration
 
-###2. Orders Page
+### 2. Orders Page
 
  #### Relational DB (sqflite)
 - Persists successfully fetched orders to `orders` table
