@@ -216,6 +216,43 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 | **Functionality that uses an external service** | Dynamic currency conversion. Integrated ExchangeRate API to show updated prices in different currencies (USD, EUR, COP). Rates are fetched and displayed dynamically on app load. |
 
 
+## Other features
+
+| **Feature** | **Description** |
+|--------------|----------------|
+| **Auto day/night theming** | Automatically switches between light and dark themes based on local time, with scheduled updates at 07:00 and 19:00. |
+| **Promotions carousel on Home** | Displays promotional banners with smooth loading and persistent offline image caching. |
+| **Categories navigation** | Presents categories and navigates to product listings by category. |
+| **Nearby venues section** | Shows a “Near Me” section with cached images for quick reloading. |
+| **Inline search bar (UI)** | Provides a Home search input for quick product discovery (UI placeholder). |
+| **Offline status banner** | Displays an inline banner when offline using connectivity monitoring. |
+| **Products by category (offline-first)** | Loads products per category, preferring cached data with graceful error handling and fallback. |
+| **Add to cart from listings** | Adds products to the cart directly from category lists with feedback. |
+| **Editable cart in Order Summary** | Lets users increase, decrease, or remove items before checkout. |
+| **Fast subtotal calculation** | Computes subtotal in a background isolate and caches results for snappy updates. |
+| **Order creation flow** | Submits orders and transitions to the pickup screen upon success. |
+| **Offline outbox for orders** | Queues orders when offline and auto-submits once connectivity is restored. |
+| **Orders list with resiliency** | Shows past orders with status; falls back to local cache/SQLite when offline. |
+| **Reorder from past order** | Re-adds items from a previous order into the cart in one tap. |
+| **QR-based pickup screen** | Renders a scannable QR code for order pickup with clear order details. |
+| **Live order status polling** | Periodically refreshes order status while online for timely updates. |
+| **SQLite persistence for orders** | Persists orders and items locally to allow offline browsing of history. |
+| **Catalog caching (Hive)** | Caches home, categories, and product pages with TTL to speed up browsing. |
+| **Tuned image caching** | Uses dedicated cache managers for banners and product images; increases Flutter image cache limits. |
+| **Centralized API client** | Standardizes GET/POST with JSON parsing and optional auth header injection. |
+| **Dependency injection (GetIt)** | Wires repositories, use cases, and strategy contexts for modularity. |
+| **Session token storage** | Stores and retrieves auth tokens in Hive with simple helpers. |
+| **Profile screen** | Displays user info (ID, email, balance) with clean UI cards. |
+| **Add funds flow** | Adds balance via a backend use case with success/error feedback. |
+| **Seat-delivery survey** | Collects and submits user interest and feedback for a potential feature. |
+| **Profile photo update** | Captures a new profile photo via front camera and keeps it in memory while the app runs. |
+| **Offline notice components** | Reusable OfflineNotice widget and contextual headers in lists. |
+| **Strategy-based caching** | LRU, memory, file, and hybrid caches selected by key prefix; unified CacheContext. |
+| **Strategy-based error handling** | Normalizes exceptions into user-friendly messages across views. |
+
+
+
+
 ## Business Questions
 
 **What are the peak order hours, and how do order volumes vary throughout the day?** Type 2 (Daniel Arias)
