@@ -297,7 +297,41 @@ This question addresses operational performance by anticipating supply chain or 
 - **TTL:** Short-lived data (1–6 hours) refreshed periodically.
 - **Benefit:** Instant data access and minimal network usage.
 
---
+### 2. Hive Key/Value Cache (Catalog Snapshots)
+- Purpose: Offline-fast snapshots for home feed/layout, categories list, category pages, and recommendations.
+- Mechanism: Hive box (`catalog`) storing JSON envelopes `{ data, exp }` with TTL on read.
+- TTL: 30m (feed/layout/recommendations), 10m (category pages).
+- Benefit: Instant offline rendering with predictable expiry.
+
+### 3. Disk Image Cache (CachedNetworkImage + CacheManager)
+- Purpose: Persist banner and product images for fast/offline loads.
+- Mechanism: `cached_network_image` with two `CacheManager`s:
+  - Banners: 7d stale period, 150 objects
+  - Product images: 2d stale period, 400 objects
+  - Plus `memCacheWidth/Height` to reduce RAM per image.
+- Benefit: Smoother scrolling, fewer network hits, robust offline experience.
+
+### 4. Global Image Memory Cache (NSCache-like)
+- Purpose: Bound image memory while keeping hot assets resident.
+- Mechanism: Tuned Flutter `ImageCache` to ~300 images and ~150MB.
+- Benefit: Prevents spikes/OOM while preserving performance.
+
+### 5. Cache Key Prefix Routing (StrategyFactory)
+- Purpose: Ensure hot catalog keys hit the in-memory LRU first.
+- Mechanism: Extended LRU prefixes: `home:`, `categories:`, `category:`, `products:`.
+- Benefit: Faster access for common lookups before falling back to disk/network.
+
+### 6. Stable Keys & Versioning
+- Purpose: Safe invalidation and evolvable cache schema.
+- Mechanism: Versioned keys like `home:feed:v1`, `category:{id}:products:page:{n}:v1`.
+- Benefit: Avoids stale data bleed during schema changes or feature flags.
+
+### 7. Offline-first Read Order (Data + Images)
+- Purpose: Keep UI responsive without connectivity.
+- Mechanism: Read cache first (Hive/memory/disk), then network; on failures continue with cached content.
+- Benefit: Predictable, low-latency UX under poor or no connectivity.
+
+---
 
 # Eventual Connectivity Strategy
 
