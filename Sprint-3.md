@@ -200,3 +200,34 @@ The app integrates the [ExchangeRate-API](https://www.exchangerate-api.com/) to 
 
 <img width="728" height="651" alt="{9AA4E94F-E0CC-4413-98B0-ACE1EA460C7B}" src="https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7" />
 
+---
+
+# Flutter App
+
+## Business Questions
+
+**What are the peak order hours, and how do order volumes vary throughout the day?** Type 2 (Daniel Arias)
+
+# Caching Strategy
+
+### 1. LRU Memory Cache (API Data)
+- **Purpose:** Store frequently accessed data such as products, categories, and price conversions in fast memory.
+- **Mechanism:** Least Recently Used (LRU) algorithm automatically evicts old entries.
+- **TTL:** Short-lived data (1–6 hours) refreshed periodically.
+- **Benefit:** Instant data access and minimal network usage.
+
+--
+
+# Eventual Connectivity Strategy
+
+## Design Principles
+
+1. **Graceful Degradation** - App continues working offline for browsing
+2. **Clear Communication** - Users know when internet is needed
+3. **Zero Data Loss** - Carts and analytics are preserved
+
+**Problem:** Need complete user behavior data even offline
+
+**Solution:** Events queue locally, sync automatically when connected
+
+## Protected Views
