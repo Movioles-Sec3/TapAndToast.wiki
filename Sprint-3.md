@@ -496,3 +496,10 @@ Uso de **Isolate**, **Future**, **Stream**, **async/await**:
   - Fetch/processing con `async/await` y handler común
 
 ---
+
+# Ethical Video
+
+Video:https://youtu.be/FhGIteyzAnY
+
+Canva: https://www.canva.com/design/DAGyHug-65I/Tr6jAFlkRf0RJJ8XcmmB4A/edit?utm_content=DAGyHug-65I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+
