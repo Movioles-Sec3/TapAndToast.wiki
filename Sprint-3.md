@@ -493,7 +493,28 @@ Uses **Hive page snapshots** (`category:{id}:products:page:1`) with the same *re
 </p>
 
 ---
+### **The login and sign-up**
+views were protected, informing users that even without an internet connection, the credentials they entered will be saved.
 
+<p align="center">
+<img width="350"  alt="image" src="https://github.com/user-attachments/assets/c74e063d-30a1-4edb-9df0-f5379f9b91d7" />
+</p>
+<p align="center">
+<img width="350"  alt="image" src="https://github.com/user-attachments/assets/8e4172ba-887b-4997-9eae-38becd6d1b85" />
+</p>
+
+---
+### **Profile Page**
+The user is informed that they are viewing saved data. In this context, the profile-picture upload button and the add-funds button are also disabled. 
+
+
+<p align="center">
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/99986302-c8db-4f98-be83-b08728dfa325" />
+</p>
+<p align="center">
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/fbfafcb5-79c4-4d84-a17f-8d0c53c92639" />
+</p>
+---
 
 # Local Storage Strategy
 
@@ -649,6 +670,22 @@ This application leverages Flutter's asynchronous primitives (**Isolate**, **Fut
 #### Future + async/await + handler
 - Fetches and processes category results asynchronously using `async/await` combined with a **common error handler**.
 - Provides **consistent error messages**, structured **loading/retry flows**, and ensures smooth rendering without blocking the UI.
+
+---
+
+### 6. Porfile photo
+
+#### Isolate
+- spins up a separate background isolate to read the photo file bytes. This keeps the heavy disk I/O off the main isolate so the UI stays responsive while the photo loads.
+-The rest of the logic (fetching profile data, updating state) relies on async/await Futures
+
+---
+
+### 6. Log-In
+
+#### Future
+- To repopulate the email and password text controllers, the restored cache is defined as a Future<void> and the method awaits it, allowing the event loop to run while the cached draft is retrieved. Once the future completes, execution resumes on the UI thread and the controllers are populated with the restored values.
+
 
 ---
 
