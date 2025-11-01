@@ -332,168 +332,323 @@ Real-time USD/EUR/COP conversions in catalog browsing.
 ![fx](https://github.com/user-attachments/assets/94950d4c-31ef-4c8c-9af8-8941f746fca7)
 
 ---
-
 # Flutter App
 
 ## Features for Sprint 2
 
-| Feature          | Description                                                       |
-|------------------|-------------------------------------------------------------------|
-| Phone sensor     | Vibration feedback when an order is ready.                        |
-| Type 2 question  | Analytics for waiting time (Ready → Pickup); median in dashboard. |
-| Context-aware    | Screen brightness to 100% on QR pickup screen.                    |
-| Smart feature    | Recommended products per user based on history.                   |
-| Authentication   | Account creation, login, logout (backend auth API).               |
-| External service | ExchangeRate-API for USD/EUR/COP dynamic prices.                  |
+| **Feature** | **Description** |
+|--------------|----------------|
+| **Functionality that uses at least one sensor in the phone** | Vibration feedback when the order is ready. When the backend notifies that an order is ready for pickup, the app triggers vibration using the vibration package. This ensures tactile feedback even if the screen is off or the user is multitasking. |
+| **Functionality that answers a Type 2 question** | Analytics for waiting time (Ready → Pickup). Implemented a timestamp-based tracking system that records user pickup times. Data is then processed in the backend to calculate the median waiting time and displayed in the admin dashboard. |
+| **Functionality that is context-aware** | Adaptive screen brightness for QR pickup screen. The app automatically adjusts the screen brightness to 100% when showing the pickup QR code, ensuring optimal readability under any light condition. |
+| **Functionality considered a smart feature** | Recommended products for each user. Based on order history, the app recommends the most frequently purchased products by the same user. This helps personalize the experience and increase order frequency. |
+| **Functionality that allows user authentication** | Account creation, login, and logout. The Flutter app integrates with the backend authentication API. |
+| **Functionality that uses an external service** | Dynamic currency conversion. Integrated ExchangeRate API to show updated prices in different currencies (USD, EUR, COP). Rates are fetched and displayed dynamically on app load. |
 
-## Other Features
 
-| Feature                              | Description                               |
-|--------------------------------------|-------------------------------------------|
-| Auto day/night theming               | Switches themes at 07:00 and 19:00.       |
-| Promotions carousel                  | Offline image caching, smooth loading.    |
-| Categories navigation                | Category list + product navigation.       |
-| Nearby venues                        | “Near Me” with cached images.             |
-| Inline search bar (UI)               | Home search input (placeholder).          |
-| Offline status banner                | Connectivity monitoring + inline banner.  |
-| Products by category (offline-first) | Cache-first with graceful fallback.       |
-| Add to cart from listings            | Direct add from category lists.           |
-| Editable cart                        | Increase/decrease/remove before checkout. |
-| Fast subtotal                        | Background isolate + cached totals.       |
-| Order creation flow                  | Submit order → pickup screen.             |
-| Offline outbox for orders            | Queue & auto-submit on reconnection.      |
-| Orders list resiliency               | Falls back to SQLite when offline.        |
-| Reorder from past order              | One-tap re-add of previous items.         |
-| QR-based pickup                      | Scannable QR with order details.          |
-| Live status polling                  | Periodic refresh while online.            |
-| SQLite persistence                   | Orders/items stored locally.              |
-| Catalog caching (Hive)               | TTL snapshots for speed.                  |
-| Tuned image caching                  | Cache managers for banners/products.      |
-| Centralized API client               | Standardized GET/POST + auth header.      |
-| Dependency injection                 | GetIt wiring of repos/use cases.          |
-| Session token storage                | Tokens persisted in Hive.                 |
-| Profile screen                       | ID, email, balance cards.                 |
-| Add funds flow                       | Balance top-up with feedback.             |
-| Seat-delivery survey                 | Interest & feedback capture.              |
-| Profile photo update                 | Front camera capture (in-memory).         |
-| Offline notice components            | Reusable `OfflineNotice` + headers.       |
-| Strategy-based caching               | LRU/memory/file/hybrid via key prefix.    |
-| Strategy-based errors                | Friendly, normalized error messages.      |
+## Other features
 
----
+| **Feature** | **Description** |
+|--------------|----------------|
+| **Auto day/night theming** | Automatically switches between light and dark themes based on local time, with scheduled updates at 07:00 and 19:00. |
+| **Promotions carousel on Home** | Displays promotional banners with smooth loading and persistent offline image caching. |
+| **Categories navigation** | Presents categories and navigates to product listings by category. |
+| **Nearby venues section** | Shows a “Near Me” section with cached images for quick reloading. |
+| **Inline search bar (UI)** | Provides a Home search input for quick product discovery (UI placeholder). |
+| **Offline status banner** | Displays an inline banner when offline using connectivity monitoring. |
+| **Products by category (offline-first)** | Loads products per category, preferring cached data with graceful error handling and fallback. |
+| **Add to cart from listings** | Adds products to the cart directly from category lists with feedback. |
+| **Editable cart in Order Summary** | Lets users increase, decrease, or remove items before checkout. |
+| **Fast subtotal calculation** | Computes subtotal in a background isolate and caches results for snappy updates. |
+| **Order creation flow** | Submits orders and transitions to the pickup screen upon success. |
+| **Offline outbox for orders** | Queues orders when offline and auto-submits once connectivity is restored. |
+| **Orders list with resiliency** | Shows past orders with status; falls back to local cache/SQLite when offline. |
+| **Reorder from past order** | Re-adds items from a previous order into the cart in one tap. |
+| **QR-based pickup screen** | Renders a scannable QR code for order pickup with clear order details. |
+| **Live order status polling** | Periodically refreshes order status while online for timely updates. |
+| **SQLite persistence for orders** | Persists orders and items locally to allow offline browsing of history. |
+| **Catalog caching (Hive)** | Caches home, categories, and product pages with TTL to speed up browsing. |
+| **Tuned image caching** | Uses dedicated cache managers for banners and product images; increases Flutter image cache limits. |
+| **Centralized API client** | Standardizes GET/POST with JSON parsing and optional auth header injection. |
+| **Dependency injection (GetIt)** | Wires repositories, use cases, and strategy contexts for modularity. |
+| **Session token storage** | Stores and retrieves auth tokens in Hive with simple helpers. |
+| **Profile screen** | Displays user info (ID, email, balance) with clean UI cards. |
+| **Add funds flow** | Adds balance via a backend use case with success/error feedback. |
+| **Seat-delivery survey** | Collects and submits user interest and feedback for a potential feature. |
+| **Profile photo update** | Captures a new profile photo via front camera and keeps it in memory while the app runs. |
+| **Offline notice components** | Reusable OfflineNotice widget and contextual headers in lists. |
+| **Strategy-based caching** | LRU, memory, file, and hybrid caches selected by key prefix; unified CacheContext. |
+| **Strategy-based error handling** | Normalizes exceptions into user-friendly messages across views. |
 
-## Caching Strategy (Flutter)
 
-1. **LRU Memory Cache (API Data)**  
-   Short TTL (1–6 h) for products, categories, FX.
 
-2. **Hive Key/Value Cache (Catalog Snapshots)**  
-   Box `catalog` con TTL envelopes `{data, exp}`.
-   - TTL: 30 min (feed/layout/recommendations), 10 min (category pages).
-   - Read-before-network + persist-after-success.
+## Business Questions for Sprint 3
 
-3. **Disk Image Cache**  
-   `cached_network_image` + dos `CacheManager`s:
-   - Banners: 7 d, 150 objetos
-   - Product images: 2 d, 400 objetos  
-     Mem cache ajustada con `memCacheWidth/Height`.
+### Type 1 - App’s Telemetry *(Sergio Gonzalez)*
 
-4. **Global Image Memory Cache**  
-   Límite ~300 imágenes / ~150 MB para prevenir OOM.
+**How many unique users top up their account each week?**
 
-5. **Cache Key Prefix Routing**  
-   Prefijos: `home:`, `categories:`, `category:`, `products:` → golpean LRU primero.
+**Objective:**  
+Measure the number of distinct users who perform a top-up transaction every week to monitor user activity and financial engagement. This helps assess the consistency of user interactions with the payment system and identify trends in recharge frequency.
 
-6. **Stable Keys & Versioning**  
-   Claves versionadas (`home:feed:v1`, `category:{id}:products:page:{n}:v1`) para invalidación segura.
-
-7. **Offline-first Read Order**  
-   Cache → red; ante fallo, mantener UI con cache.
+**Justification:**  
+This question provides insights into user behavior regarding account funding, which directly reflects engagement and potential revenue stability. It belongs to the telemetry domain since it measures internal app metrics related to user activity. Tracking this data over time supports retention analysis and helps evaluate the impact of promotional strategies or UX improvements on top-up behavior.
 
 ---
 
-## Eventual Connectivity Strategy (Flutter)
+### Type 2 - User Experience Optimization *(Daniel Arias)*
 
-### Protected Views
+**What are the peak order hours, and how do order volumes vary throughout the day?**
 
-- **Order Summary:** si no hay conexión al confirmar, se muestra aviso y se guarda en outbox para completar al restablecerse la red.  
-  ![orders-summary](https://github.com/user-attachments/assets/0c242a9e-4af8-4208-8177-49a4d99b175e)
+**Objective:**  
+Identify the hours when users place the most orders to understand daily activity patterns and optimize backend resource allocation, notification timing, and staff availability during high-demand periods.
 
-- **Orders page:** banner sin conexión y lista desde cache/SQLite.  
-  ![orders-page](https://github.com/user-attachments/assets/f9194f25-f87c-4ba6-9d32-a10b226ddd80)
-
-- **Order pickup:** banner sin conexión; el estado se actualizará automáticamente al volver la red.  
-  ![order-pickup](https://github.com/user-attachments/assets/4fbd889b-c9ae-49d4-95f9-3f27ad9e01af)
-
-### Home Page
-
-- **Offline banner** exclusivo en Home.  
-- **Hive snapshots** (`home:feed`, `home:layout`, `home:recommended`).  
-- **Imágenes** cacheadas en memoria + disco para render incluso sin red.
-
-![home](https://github.com/user-attachments/assets/bd1633bc-eb62-4a6e-bf09-7a490364c60b)
-
-### Category Products
-
-- **Offline banner** y **lista cacheada** ante falla de red.  
-- **Hive page snapshots** (`category:{id}:products:page:1`).  
-- **Add to Cart** funciona offline (persistencia local + sync).
-
-![category](https://github.com/user-attachments/assets/c7e28977-726b-47ee-bc8a-d30ca6d3f8f7)
+**Justification:**  
+This question enhances operational efficiency and user satisfaction by revealing behavioral trends throughout the day. Understanding order peaks supports data-driven decisions such as adjusting promotions or improving service responsiveness. It focuses on improving the direct user experience by adapting system performance and communications to real usage cycles.
 
 ---
 
-## Local Storage Strategy (Flutter)
+### Type 4 - Benefits from Data *(Tomas Pardo)*
 
-**Relational DB (SQLite) + Key/Value/File cache (Strategy Cache Context):**
+**Which product is most likely to experience a stockout?**
 
-- **Order Summary Page**
-  - SQLite: `orders`, `order_items`
-  - Key/Value + File: `last_order`, `orders_list` (CacheContext)
-  - Outbox de pedidos para envío diferido
+**Objective:**  
+Detect products with the highest frequency or probability of running out of stock to improve inventory planning and ensure product availability during demand peaks.
 
-- **Orders Page**
-  - SQLite como fuente principal offline
-  - Key/Value como segundo fallback
+**Justification:**  
+This question addresses operational performance by anticipating supply chain or stock management issues. Identifying high-risk products for stockouts allows proactive measures such as dynamic restocking, supplier alerts, or safety stock adjustments. It contributes to minimizing lost sales and maintaining user trust through reliable product availability.
 
-- **Order Pickup**
-  - SQLite: estados/timestamps (READY/DELIVERED)
-  - Key/Value: `last_order` para reabrir rápido
 
-- **Home y Categorías**
-  - **Hive** (`catalog` box) con TTL envelopes
-  - Claves: `home:feed:v1`, `home:layout:v1`, `categories:list:v1`, `category:{id}:products:page:{n}:v1`, `home:recommended:v1`, `category:{id}:recommended:v1`
-  - **File cache (images):** banners 7 d, productos 2 d
+# Caching Strategy
+
+### 1. LRU Memory Cache (API Data)
+- **Purpose:** Store frequently accessed data such as products, categories, and price conversions in fast memory.
+- **Mechanism:** Least Recently Used (LRU) algorithm automatically evicts old entries.
+- **TTL:** Short-lived data (1–6 hours) refreshed periodically.
+- **Benefit:** Instant data access and minimal network usage.
+
+### 2. Hive Key/Value Cache (Catalog Snapshots)
+- Purpose: Offline-fast snapshots for home feed/layout, categories list, category pages, and recommendations.
+- Mechanism: Hive box (`catalog`) storing JSON envelopes `{ data, exp }` with TTL on read.
+- TTL: 30m (feed/layout/recommendations), 10m (category pages).
+- Benefit: Instant offline rendering with predictable expiry.
+
+### 3. Disk Image Cache (CachedNetworkImage + CacheManager)
+- Purpose: Persist banner and product images for fast/offline loads.
+- Mechanism: `cached_network_image` with two `CacheManager`s:
+  - Banners: 7d stale period, 150 objects
+  - Product images: 2d stale period, 400 objects
+  - Plus `memCacheWidth/Height` to reduce RAM per image.
+- Benefit: Smoother scrolling, fewer network hits, robust offline experience.
+
+### 4. Global Image Memory Cache (NSCache-like)
+- Purpose: Bound image memory while keeping hot assets resident.
+- Mechanism: Tuned Flutter `ImageCache` to ~300 images and ~150MB.
+- Benefit: Prevents spikes/OOM while preserving performance.
+
+### 5. Cache Key Prefix Routing (StrategyFactory)
+- Purpose: Ensure hot catalog keys hit the in-memory LRU first.
+- Mechanism: Extended LRU prefixes: `home:`, `categories:`, `category:`, `products:`.
+- Benefit: Faster access for common lookups before falling back to disk/network.
+
+### 6. Stable Keys & Versioning
+- Purpose: Safe invalidation and evolvable cache schema.
+- Mechanism: Versioned keys like `home:feed:v1`, `category:{id}:products:page:{n}:v1`.
+- Benefit: Avoids stale data bleed during schema changes or feature flags.
+
+### 7. Offline-first Read Order (Data + Images)
+- Purpose: Keep UI responsive without connectivity.
+- Mechanism: Read cache first (Hive/memory/disk), then network; on failures continue with cached content.
+- Benefit: Predictable, low-latency UX under poor or no connectivity.
 
 ---
 
-## Multi-Threading Strategy (Flutter)
+# Eventual Connectivity Strategy
 
-Uso de **Isolate**, **Future**, **Stream**, **async/await**:
+## Design Principles
 
-- **Order Summary**
-  - Subtotal en `compute` (isolate)
-  - `FutureBuilder` para FX rates
-  - `async/await` para crear orden
+1. **Graceful Degradation** - App continues working offline for browsing
+2. **Clear Communication** - Users know when internet is needed
+3. **Zero Data Loss** - Carts and analytics are preserved
 
-- **Orders**
-  - Loader con `then/catchError`; *pull-to-refresh* reutiliza loader
-  - Reorder con `async/await`
+**Problem:** Need complete user behavior data even offline
 
-- **Order Pickup**
-  - `Stream.periodic` para polling de estado
-  - Side-effects asíncronos (brillo/haptics)
+**Solution:** Events queue locally, sync automatically when connected
 
-- **Home (Recommendations)**
-  - `Future` + `async/await` + handler de errores central
-  - Estados de loading/retry explícitos
+## Protected Views
 
-- **Cart Badge (AppBar)**
-  - Broadcast stream con conteo de ítems → UI reactiva
+-Order Summary: The app shows a message that there is no connection when trying to put an order, and saves it to complete it as soon as the connection is restablished.
 
-- **Products by Category**
-  - Filtro en `compute` (isolate)
-  - Fetch/processing con `async/await` y handler común
+![ordsumec](https://github.com/user-attachments/assets/0c242a9e-4af8-4208-8177-49a4d99b175e)
+
+
+-Orders page: The app shows a message saying there is no internet connection and also shows the orders that are cached.
+
+![ordersec](https://github.com/user-attachments/assets/f9194f25-f87c-4ba6-9d32-a10b226ddd80)
+
+-Order pickup: The app shows a message saying there is no internet connection and that the status of the order will be updated as soon as there is connection again. 
+
+![ordpuec](https://github.com/user-attachments/assets/4fbd889b-c9ae-49d4-95f9-3f27ad9e01af)
+
+---
+
+### **Home Page**
+Displays an **offline banner** exclusively on this screen while continuing to render cached content such as **banners, categories, and recommendations**.  
+Uses **Hive snapshots** (`home:feed`, `home:layout`, and `home:recommended`) with a *read-before-network* approach for instant offline loading and *persist-after-success* behavior to update cache on successful requests.  
+**Images** are cached both in **memory and disk**, allowing the visual content to load even without an internet connection.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/bd1633bc-eb62-4a6e-bf09-7a490364c60b" alt="Home Page Screenshot" width="350">
+</p>
+
+---
+
+### **Category Products**
+Shows an **offline banner** only on this screen and displays the **cached product list** when the network is unavailable or fails.  
+Uses **Hive page snapshots** (`category:{id}:products:page:1`) with the same *read-before-network* and *persist-after-success* caching pattern.  
+**Images** are cached (memory + disk), and **Add to Cart** continues to work offline to preserve user interaction consistency.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c7e28977-726b-47ee-bc8a-d30ca6d3f8f7" alt="Category Products Screenshot" width="350">
+</p>
+
+---
+
+
+# Local Storage Strategy
+
+This application implements a multi-layered caching approach combining **Relational DB (SQLite)** and **Key/Value + File cache (Strategy Cache Context)** to ensure offline functionality and data persistence.
+
+### 1. Order Summary Page
+
+ #### Relational DB (sqflite)
+- Saves confirmed orders and items to `orders` and `order_items` tables
+- Provides offline retention and enables future order lookups
+
+ #### Key/Value + File Cache (Strategy Cache Context)
+- Stores `last_order` for quick access
+- Updates `orders_list` via `CacheContext`
+- Supports interchangeable strategies: Preferences, File, Memory, and Hybrid
+- Enables fast data restoration
+
+### 2. Orders Page
+
+ #### Relational DB (sqflite)
+- Persists successfully fetched orders to `orders` table
+- Acts as primary fallback on network failures
+- Displays offline orders when online fetch fails
+
+#### Key/Value + File Cache (Strategy Cache Context)
+- Serves as secondary fallback when DB contains no data
+- Uses `orders_list` for offline order display
+
+### 3. Order Pickup Page
+
+ #### Relational DB (sqflite)
+- Updates order status (e.g., LISTO/ENTREGADO) in `orders` table
+- Persists latest timestamps for status changes
+
+ #### Key/Value Cache (Strategy Cache Context)
+- Maintains `last_order` for quick screen reopening
+- Ensures continuity during active pickup sessions
+
+
+### 4. Home and Categories
+
+#### Key/Value (Hive)
+- Migrated catalog snapshots to **Hive (catalog box)** with **TTL envelopes** for automatic expiration.
+- **Keys:**
+  - `home:feed:v1`, `home:layout:v1`
+  - `categories:list:v1`
+  - `category:{id}:products:page:{n}:v1`
+  - `home:recommended:v1`, `category:{id}:recommended:v1`
+- **Behavior:**
+  - *Read-before-network* for fast offline rendering.
+  - *Persist-after-success* to store successful fetches for future offline access.
+  - **TTLs:**
+    - 30 min → feed, layout, and recommendations  
+    - 10 min → category pages
+
+#### File Cache (Images)
+- Cached images stored on disk via dedicated cache managers:
+  - **Banners:** 7 days → `bannersCache`
+  - **Product images:** 2 days → `productImagesCache`
+- **Benefits:**
+  - Smooth offline image rendering  
+  - Reduced network usage and improved loading performance
+
+
+
+# Multi-Threading Strategy
+
+This application leverages Flutter's asynchronous primitives (**Isolate**, **Future**, **Stream**, **async/await**) to maintain UI responsiveness and handle background tasks efficiently.
+
+### 1. Order Summary (order_summary_page.dart)
+
+#### Isolate (compute)
+- Subtotal calculation runs in a background isolate using `compute`
+- Keeps UI thread responsive while summing potentially large carts
+- Uses `FutureBuilder` to render subtotal/total once the isolate returns the result
+
+ #### Future + FutureBuilder
+- Currency conversion dialog calls `ExchangeRateService.getRates()` (returns `Future<Map<String,double>>`)
+- Displays results with `FutureBuilder`, showing a spinner until rates arrive
+
+ #### Async/await (order creation)
+- On "Confirm Order", awaits `CreateOrderUseCase` to create the order
+- Navigates to the pickup page on success
+
+### 2. Orders (orders_page.dart)
+
+#### Future with handlers (then/catchError)
+- The `_load()` method uses `useCase().then(...).catchError(...)` to fetch user's orders
+- Updates loading/error states without `async/await`
+- Pull-to-refresh reuses the same loader
+- Other actions like "reorder" use `async/await` where appropriate
+
+### 3. Order Pickup (order_pickup_page.dart)
+
+#### Stream + StreamSubscription
+- Polling for order status implemented with `Stream.periodic(Duration(seconds: 5))`
+- `StreamSubscription` triggers a fetch method on each tick to get the latest order
+- Updates UI when status changes
+
+#### Async side-effects
+- Uses async calls for brightness boost/restore
+- Triggers haptics when the order becomes ready
+- Operations don't block the UI
+
+### 4. Home (Recommendations)
+
+#### Future + async/await + handler
+- Loads recommendations asynchronously using `Future` and `async/await`, ensuring the main UI thread remains free.
+- Wraps potential failures with a **centralized error handler** to display friendly and consistent error messages.
+- Implements explicit **loading** and **retry** states to maintain a smooth user experience during network fluctuations.
+- Integrates seamlessly with the existing **Strategy Cache Context**, without requiring structural changes to the Home page.
+
+---
+
+### 5. Cart Badge (Home AppBar)
+
+#### Stream
+- The cart’s total item count is exposed as a **broadcast stream** and consumed reactively by the AppBar badge.
+- Automatically updates in real time as cart operations emit new values, eliminating manual state wiring.
+- Ensures **instant, jank-free updates** and keeps the UI **decoupled** from cart internals.
+- Scales efficiently as more cart-driven UI elements (e.g., mini-cart, quick actions) are introduced.
+
+---
+
+### 6. Products by Category
+
+#### Isolate (compute)
+- Offloads **category filtering** of the complete product list to a background isolate using `compute`.
+- Prevents UI hitches on large datasets by running heavy logic off the main thread.
+- Uses a **pure, top-level function** with serializable arguments for cross-device safety and performance.
+- Returns only the filtered subset to the main isolate, minimizing main-thread processing before rendering.
+
+#### Future + async/await + handler
+- Fetches and processes category results asynchronously using `async/await` combined with a **common error handler**.
+- Provides **consistent error messages**, structured **loading/retry flows**, and ensures smooth rendering without blocking the UI.
 
 ---
 
