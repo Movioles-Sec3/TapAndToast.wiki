@@ -569,6 +569,8 @@ This application implements a multi-layered caching approach combining **Relatio
     - 30 min → feed, layout, and recommendations  
     - 10 min → category pages
 
+
+
 #### File Cache (Images)
 - Cached images stored on disk via dedicated cache managers:
   - **Banners:** 7 days → `bannersCache`
@@ -577,7 +579,25 @@ This application implements a multi-layered caching approach combining **Relatio
   - Smooth offline image rendering  
   - Reduced network usage and improved loading performance
 
+### 5. profile Page
+#### Relational DB (SQLite)
+- SQLite stores the latest profile data so the screen can show that cached version when the next API call fails or the device is offline.
+- **Benefits:**
+ - Ensures consistent profile data in offline mode and prevents redundant network calls while connectivity is recovering, displaying a  “profile saved” snackbar when appropriate.
+- **TTl:**
+  - No automatic expiration; the record is replaced on the next successful synchronization.
 
+### 5. Session management
+#### Key/Value (Hive)
+- After a successful login, the access_token and token_type pair is stored in Hive
+- **Benefits:**
+  - Faster app startup and reduced authentication requests.
+- **Porpouse:**
+  - Cache credentials to reuse the session without requiring repeated logins.
+- **Mechanism:**
+  - Encrypted Hive key-value storage with lazy access.
+- **TTL:**
+  - Permanent until logout or manual data clearing..
 
 # Multi-Threading Strategy
 
