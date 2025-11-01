@@ -270,26 +270,6 @@ Use of **Kotlin Coroutines**, **Flow**, **WorkManager**, and `Dispatchers.IO/Mai
 ### 6) Categories (heavy filters)
 - Filters run on `Dispatchers.Default`; rendering happens on Main with pre-filtered results.
 
-**Control vs Treatment Snippet**
-kotlin
-// Sequential (control)
-suspend fun loadHomeSequential() {
-  val catalog = repo.fetchHomeCatalog()
-  ui.render(catalog)
-  imagePrefetcher.prefetch(catalog.thumbnails) // waits
-  ui.enableInteraction()
-}
-
-// Parallel (treatment)
-suspend fun loadHomeParallel() = coroutineScope {
-  val catalogDef = async { repo.fetchHomeCatalog() }
-  val thumbsDef  = async { imagePrefetcher.prefetchHomeThumbs() }
-  val catalog = catalogDef.await()
-  ui.render(catalog)
-  thumbsDef.await()
-  ui.enableInteraction()
-}
-
 
 ---
 
