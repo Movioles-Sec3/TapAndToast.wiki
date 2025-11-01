@@ -204,79 +204,79 @@ Both Android and iOS applications follow the same principles:
 
 ## Local Storage Strategy (Kotlin)
 
-Almacenamiento en **tres capas**: **Room (relacional)**, **DataStore (key/value)** y **Coil/OkHttp (imágenes)**. Replica la lógica de Flutter (SQLite/Hive) adaptada a Android.
+Storage in **three layers**: **Room (relational)**, **DataStore (key/value)**, and **Coil/OkHttp (images)**. Mirrors Flutter’s logic (SQLite/Hive) adapted for Android.
 
-### 1) Order Summary (confirmación)
+### 1) Order Summary (confirmation)
 - **Room**  
-  Tablas: `orders`, `order_items`.  
-  Guarda órdenes confirmadas e ítems; consulta offline.  
-  Esquema sugerido:
+  Tables: `orders`, `order_items`.  
+  Stores confirmed orders and items; allows offline queries.  
+  Suggested schema:
   - `orders(id, status, total, createdAt, readyAt, deliveredAt)`
   - `order_items(orderId, productId, name, qty, price)`
 - **DataStore (Preferences)**  
-  Clave `last_order_id` para reapertura rápida + snapshot ligero de totales.
+  Key `last_order_id` for quick reopening + lightweight totals snapshot.
 - **Outbox (Room)**  
-  `order_outbox(id, payload_json, createdAt, retries)` para colas sin red.  
-  **WorkManager** reintenta con *backoff* exponencial.
+  `order_outbox(id, payload_json, createdAt, retries)` for offline queues.  
+  **WorkManager** retries with exponential *backoff*.
 
-### 2) Orders (historial)
+### 2) Orders (history)
 - **Room**  
-  Persistencia de órdenes del backend; fallback primario cuando falla la red.
+  Persists backend orders; acts as the primary fallback when the network fails.
 - **DataStore**  
-  `orders_list_digest` como 2º fallback si DB está vacío (primer arranque).
+  `orders_list_digest` as a secondary fallback if the DB is empty (first launch).
 
-### 3) Order Pickup (QR y estados)
+### 3) Order Pickup (QR and states)
 - **Room**  
-  Actualiza `orders.status` (READY/DELIVERED), guarda `readyAt`, `deliveredAt` para métricas Ready→Pickup.
+  Updates `orders.status` (READY/DELIVERED), stores `readyAt`, `deliveredAt` for Ready→Pickup metrics.
 - **DataStore**  
-  `last_active_pickup_order_id` para re-abrir rápido la pantalla de QR.
+  `last_active_pickup_order_id` for fast reopening of the QR screen.
 
-### 4) Home y Categorías (catálogo)
-- **Room (snapshots versionados)**  
-  `catalog_pages(key TEXT PRIMARY KEY, json TEXT, expiresAt INTEGER)`
-  - Claves: `home:feed:v1`, `home:layout:v1`, `categories:list:v1`,  
+### 4) Home and Categories (catalog)
+- **Room (versioned snapshots)**  
+  `catalog_pages(key TEXT PRIMARY KEY, json TEXT, expiresAt INTEGER)`  
+  - Keys: `home:feed:v1`, `home:layout:v1`, `categories:list:v1`,  
     `category:{id}:products:page:{n}:v1`, `home:recommended:v1`, `category:{id}:recommended:v1`
 - **TTL**  
-  30 min → feed/layout/recommended; 10 min → páginas de categoría.
-- **Lectura**  
-  *Read-before-network*: primero Room; si expirado, mostrar y refrescar en background; *persist-after-success* al completar.
-- **Imágenes (Coil/OkHttp)**  
-  Banners 7 d, productos 2 d; *prefetch* en background (clave para el experimento paralelo).
+  30 min → feed/layout/recommended; 10 min → category pages.
+- **Read**  
+  *Read-before-network*: first from Room; if expired, display and refresh in background; *persist-after-success* when completed.
+- **Images (Coil/OkHttp)**  
+  Banners 7 days, products 2 days; background *prefetch* (key for parallel experiment).
 
 ---
 
 ## Multi-Threading Strategy (Kotlin)
 
-Uso de **Kotlin Coroutines**, **Flow**, **WorkManager** y `Dispatchers.IO/Main`.
+Use of **Kotlin Coroutines**, **Flow**, **WorkManager**, and `Dispatchers.IO/Main`.
 
 ### 1) Order Summary
-- Subtotales en `Dispatchers.Default` con `withContext` para listas grandes.
-- Confirmación con `suspend` use case; guarda en Room y encola en **outbox** si no hay red.
+- Subtotals computed in `Dispatchers.Default` with `withContext` for large lists.
+- Confirmation via a `suspend` use case; saves to Room and enqueues in **outbox** if offline.
 
-### 2) Orders (historial)
-- Loader con `viewModelScope.launch { ... }` → primero Room, luego red; `pull-to-refresh` reutiliza el loader.
+### 2) Orders (history)
+- Loader using `viewModelScope.launch { ... }` → first Room, then network; `pull-to-refresh` reuses the same loader.
 
 ### 3) Order Pickup
-- Polling con `flow { emitAll(tickerFlow(5.seconds)) }` → fetch de estado periódico.
-- Side-effects (brillo/hápticos/sonidos) asíncronos, no bloqueantes.
+- Polling with `flow { emitAll(tickerFlow(5.seconds)) }` → periodic state fetching.
+- Side effects (brightness/haptics/sounds) are asynchronous and non-blocking.
 
-### 4) Home (feed/recomendados)
-- **Parallel load** (para la BQ de performance) vía `async {}` en `coroutineScope`.
-- **Central error handler** mapea excepciones a mensajes de UI consistentes.
+### 4) Home (feed/recommended)
+- **Parallel load** (for performance benchmarking) using `async {}` inside `coroutineScope`.
+- **Central error handler** maps exceptions to consistent UI messages.
 
 ### 5) Cart Badge (AppBar)
-- **StateFlow** del total de ítems; la AppBar colecta y renderiza en tiempo real.
+- **StateFlow** of total items; the AppBar collects and renders it in real time.
 
-### 6) Categorías (filtros pesados)
-- Filtros en `Dispatchers.Default`; render en Main con resultados ya filtrados.
+### 6) Categories (heavy filters)
+- Filters run on `Dispatchers.Default`; rendering happens on Main with pre-filtered results.
 
-**Snippet control vs tratamiento**
+**Control vs Treatment Snippet**
 ```kotlin
 // Sequential (control)
 suspend fun loadHomeSequential() {
   val catalog = repo.fetchHomeCatalog()
   ui.render(catalog)
-  imagePrefetcher.prefetch(catalog.thumbnails) // espera
+  imagePrefetcher.prefetch(catalog.thumbnails) // waits
   ui.enableInteraction()
 }
 
@@ -289,7 +289,7 @@ suspend fun loadHomeParallel() = coroutineScope {
   thumbsDef.await()
   ui.enableInteraction()
 }
-```
+
 
 ---
 
