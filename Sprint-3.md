@@ -271,7 +271,7 @@ Use of **Kotlin Coroutines**, **Flow**, **WorkManager**, and `Dispatchers.IO/Mai
 - Filters run on `Dispatchers.Default`; rendering happens on Main with pre-filtered results.
 
 **Control vs Treatment Snippet**
-```kotlin
+kotlin
 // Sequential (control)
 suspend fun loadHomeSequential() {
   val catalog = repo.fetchHomeCatalog()
