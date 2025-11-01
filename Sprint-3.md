@@ -291,6 +291,6 @@ Cache → red; ante fallo, mantener UI con cache.</p>
 </li>
 </ul>
 <hr>
-<p><em></em></p></body></html><!--EndFragment-->
+<p><em>Última actualización: 2025-11-01</em></p></body></html><!--EndFragment-->
 </body>
 </html>
