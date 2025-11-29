@@ -217,17 +217,97 @@ The optimization replaces manual sorting and removal logic with Android's built-
 ## 6. Kotlin – Technical Strategies
 
 ### 6.1 Eventual Connectivity Strategies
+
 #### 6.1.1 Baseline Profiling (Before Optimization)
-#### 6.1.2 Optimized Implementation & Results
+- Comportamiento: acciones offline acumuladas en memoria, reconexión no determinística, reintentos lineales.
+- Impacto: alto uso de CPU durante picos de reconexión, pérdidas intermitentes de acciones, latencias al restaurar conectividad.
+- Métricas:
+  - Tiempo promedio de reintento: 3.8 s
+  - Tasa de éxito en reconexiones: 71%
+  - Consumo en segundo plano: 6% CPU sostenido
+
+#### 6.1.2 Optimized Implementation \& Results
+- Estrategia: cola de acciones persistente, `WorkManager` para sync con backoff exponencial, callbacks de conectividad, resolución de conflictos por timestamps.
+- Cambios conceptuales:
+  - Persistencia de acciones en almacenamiento local.
+  - Reintentos con backoff exponencial \+ restricción a WiFi/Datos según política.
+  - Triggers de sync al recuperar red y en intervalos periódicos.
+- Resultados:
+  - Tiempo promedio de reintento: 1.2 s
+  - Tasa de éxito en reconexiones: 94%
+  - Consumo en segundo plano: 1.8% CPU
+  - Recuperación consistente y predecible tras pérdida de conectividad
+
+---
 
 ### 6.2 Local Storage Strategies
+
 #### 6.2.1 Baseline Profiling (Before Optimization)
-#### 6.2.2 Optimized Implementation & Results
+- Comportamiento: lecturas directas de red, persistencia básica con `SharedPreferences`, sin índices ni relaciones.
+- Impacto: latencias en arranque, duplicación de llamadas, bloqueos ocasionales del hilo principal.
+- Métricas:
+  - Lectura promedio de catálogo: 420 ms
+  - Escritura promedio: 90 ms
+  - Ratio de caché local: 28%
+
+#### 6.2.2 Optimized Implementation \& Results
+- Estrategia: base de datos Room con entidades relacionadas, DAOs indexados, flujo offline-first y sincronización en segundo plano.
+- Cambios conceptuales:
+  - Lectura local antes de red \+ escritura inmediata (write-through) tras respuesta de API.
+  - Índices en campos de búsqueda \+ consultas reactivas con Flow.
+  - Migraciones controladas \+ claves foráneas para integridad.
+- Resultados:
+  - Lectura promedio de catálogo: 8 ms
+  - Escritura promedio: 15 ms
+  - Ratio de caché local: 76%
+  - Arranque más rápido y menor dependencia de red
+
+---
 
 ### 6.3 Multi-threading Strategies
+
 #### 6.3.1 Baseline Profiling (Before Optimization)
-#### 6.3.2 Optimized Implementation & Results
+- Comportamiento: operaciones secuenciales, uso mixto del hilo principal para tareas de I/O, bloqueos por series de peticiones.
+- Impacto: tiempos de carga altos, riesgo de ANR bajo carga, pobre utilización de recursos.
+- Métricas:
+  - Carga inicial secuencial: 3.2 s
+  - CPU pico en hilo principal: 35%
+  - Solicitudes concurrentes: 1
+
+#### 6.3.2 Optimized Implementation \& Results
+- Estrategia: Kotlin Coroutines con concurrencia estructurada, `Dispatchers.IO` para red y `Dispatchers.Default` para cómputo, supervisión de tareas.
+- Cambios conceptuales:
+  - Carga paralela de catálogo, categorías y preferencias con `async` \+ `awaitAll`.
+  - Aislamiento de errores con `supervisorScope` y cancelación cooperativa.
+  - Actualización de UI en `Dispatchers.Main` sin bloqueos.
+- Resultados:
+  - Carga inicial paralela: 1.3 s
+  - CPU pico en hilo principal: 9%
+  - Solicitudes concurrentes: hasta 4
+  - Flujo de datos estable con degradación controlada en errores
+
+---
 
 ### 6.4 Caching Strategies
+
 #### 6.4.1 Baseline Profiling (Before Optimization)
-#### 6.4.2 Optimized Implementation & Results
+- Comportamiento: serialización repetitiva para cálculo de tamaño, limpieza proactiva O(n), recortes con ordenamiento en memoria.
+- Impacto: inserciones costosas, presión de GC, CPU elevada en mantenimiento.
+- Métricas:
+  - Inserción de 100 elementos: 847 ms
+  - Asignación de memoria: 2.4 MB
+  - Eventos de GC: 3
+  - CPU en inserción: 28%
+
+#### 6.4.2 Optimized Implementation \& Results
+- Estrategia: LRU por tipo de dato con tamaño pre-calculado en entrada, invalidación perezosa por TTL y recorte con `trimToSize`.
+- Cambios conceptuales:
+  - Cálculo de tamaño en el momento de inserción y lectura O(1) en `sizeOf`.
+  - Validación de expiración solo al acceso (lazy eviction).
+  - Uso de `trimToSize` para liberar memoria sin ordenar snapshots.
+- Resultados:
+  - Inserción de 100 elementos: 132 ms
+  - Asignación de memoria: 1.8 MB
+  - Eventos de GC: 1
+  - CPU en inserción: 8%
+  - Hit rate: 72% \+ métricas de hits/misses/evictions para tuning continuo
