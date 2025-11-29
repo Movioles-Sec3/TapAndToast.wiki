@@ -188,7 +188,13 @@ The optimization replaces manual sorting and removal logic with Android's built-
 #### 4.1.3 Sprint 4 Business Questions
 
 ### 4.2 Kotlin Business Questions
-#### 4.2.1 Sprint 2 Business Questions
+#### 4.2.1 Sprint 2 Business Questions - Andres Chaparro 
+### **Type 3 – New or Updated Features**
+
+**Q16: What percentage of add-to-cart actions originate from the "Recommended" section versus the "General Catalog"?**
+
+**Explanation:**  
+This question falls under **Type 3** because it specifically measures the adoption and effectiveness of the **Personalized Recommendations (Smart Feature)** implemented in Sprint 2. By tracking the source of the `add_to_cart` event (`home_recommendations` vs. `general_catalog`), we can determine if the algorithm actually streamlines the user journey or if users prefer standard browsing, validating the ROI of the new feature.
 #### 4.2.2 Sprint 3 Business Questions
 #### 4.2.3 Sprint 4 Business Questions
 
