@@ -142,7 +142,7 @@ The optimization replaces manual sorting and removal logic with Android's built-
 ### Baseline App Profiling – Flutter (Before) 
 
 #### 1. Profiling Setup  
-A baseline profiling session was run using Flutter DevTools while a typical user flow was exercised (navigation between screens and basic interactions). The capture lasted approximately 3.4 seconds and recorded CPU, memory, and frame timing data, providing a representative snapshot of the app’s runtime behaviour under normal usage.
+A baseline profiling session was run using Flutter DevTools while a typical user flow was exercised (navigation between screens and basic interactions). The capture lasted approximately 30 seconds and recorded CPU, memory, and frame timing data, providing a representative snapshot of the app’s runtime behaviour under normal usage.
 
 #### 2. Memory Behaviour  
 The memory chart shows a stable heap line that remains almost flat throughout the session, oscillating in a narrow band around ~150–200 MB and staying well below the reference limits shown in the tool. Several garbage collection (GC) events appear during the run; after each GC, the used memory either decreases slightly or stabilises instead of growing continuously. This pattern indicates that memory is being reclaimed correctly and that, for this scenario, there is no evidence of a progressive heap growth that would suggest memory leaks.
