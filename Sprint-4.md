@@ -336,20 +336,43 @@ This question falls under **Type 3** because it specifically measures the adopti
 ## 5. Flutter – Technical Strategies
 
 ### 5.1 Eventual Connectivity Strategies
-#### 5.1.1 Baseline Profiling (Before Optimization)
-#### 5.1.2 Optimized Implementation & Results
+Our eventual connectivity strategy is cache then network designed to ensure that the application remains operational and consistent even when the user temporarily loses internet access. The system monitors real-time network status through a global ConnectivityService, which exposes a reactive stream (online$) consumed by multiple UI components. When connectivity is lost, the UI immediately displays an OfflineNotice widget and screens automatically switch to locally cached data sources.
+
+Pending operations particularly order submissions are handled through an outbox mechanism implemented in OrdersSyncService. Every time an order cannot be transmitted due to connectivity issues, its payload is added to a persistent queue stored locally. Once the network becomes available again, the service automatically drains the outbox, attempting to resend each item using the appropriate use case (CreateOrderUseCase). Successfully synchronized orders are persisted to SQLite and local caches, ensuring consistency across the system.
+
+This strategy provides fault tolerance and guarantees that user actions (e.g., placing orders) are never lost, delivering a seamless offline-first experience.
 
 ### 5.2 Local Storage Strategies
-#### 5.2.1 Baseline Profiling (Before Optimization)
-#### 5.2.2 Optimized Implementation & Results
+The app uses a hybrid local storage architecture combining key–value stores, TTL-based caches, and relational databases:
+
+- **Hive + SharedPreferences:** Used for session tokens and lightweight metadata (`SessionManager`, `LocalCatalogStorage`).
+- **SQLite:** Stores structured data such as orders, order items, products, and favorites via `OrdersDb` and `ProductLocalStorage`.
+- **JSON caches with TTL:** Implemented in `LocalOrdersStorage` and catalog storage for list-based data (e.g., categories, order lists) with automatic expiration.
+- **Hybrid approach:** Combines JSON caches for fast reads with relational persistence for offline browsing and synchronization.
+
+This structure guarantees high availability of data across sessions, fast access times, and strong offline behavior.
+
 
 ### 5.3 Multi-threading Strategies
-#### 5.3.1 Baseline Profiling (Before Optimization)
-#### 5.3.2 Optimized Implementation & Results
+The app employs a controlled concurrency model using Flutter isolates and asynchronous primitives:
+
+- **Heavy CPU work** (large product filtering, segmentation) is delegated to isolates via `compute()`, preventing UI thread blocking.
+- **Async I/O operations** (network calls, JSON parsing, synchronization) use async/await alongside broadcast `StreamController` and `StreamSubscription` for reactive flows.
+- **Background tasks** (order syncing, connectivity monitoring) run through stream subscriptions, avoiding manual thread management.
+
+This approach maintains UI responsiveness while safely distributing workload across background isolates.
 
 ### 5.4 Caching Strategies
-#### 5.4.1 Baseline Profiling (Before Optimization)
-#### 5.4.2 Optimized Implementation & Results
+Caching relies on a strategy-based architecture implemented through `StrategyFactory`, enabling dynamic selection of memory, disk, preferences, or hybrid caching:
+
+- **LRU Memory Caches:** Used for frequently accessed data such as `PreparedProductData`, evicting the least recently used entries.
+- **Hybrid memory+file caching:** Balances fast reads with persistence across sessions, suitable for lists like orders and categories.
+- **File-based caches:** Managed through `flutter_cache_manager` for product and banner images with long stale periods.
+- **Preference caching:** Stores lightweight configuration or metadata values.
+- **TTL-based JSON caches:** Ensure freshness of categories, orders, and catalog metadata by automatically invalidating expired data.
+
+Screens follow an offline-first approach: data is read from cache first and refreshed from the network only when available, ensuring consistent performance even under poor connectivity.
+
 
 ---
 
