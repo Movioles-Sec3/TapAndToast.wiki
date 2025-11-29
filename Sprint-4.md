@@ -2,7 +2,7 @@
 
 ## 1. Value Proposition
 
-## 2. micro-optimization strategies
+## 2. micro-optimization strategies and profiling
 
 ## 2.1 Kotlin Micro-optimization
 
@@ -134,6 +134,33 @@ The optimization replaces manual sorting and removal logic with Android's built-
 - Avoid additional memory allocation during low-memory conditions
 - Leverage Android's optimized LRU implementation
 ---
+
+## 2.2 Flutter Micro-optimization
+
+## 2.3 Flutter Profiling
+
+### Baseline App Profiling – Flutter (Before) 
+
+#### 1. Profiling Setup  
+A baseline profiling session was run using Flutter DevTools while a typical user flow was exercised (navigation between screens and basic interactions). The capture lasted approximately 3.4 seconds and recorded CPU, memory, and frame timing data, providing a representative snapshot of the app’s runtime behaviour under normal usage.
+
+#### 2. Memory Behaviour  
+The memory chart shows a stable heap line that remains almost flat throughout the session, oscillating in a narrow band around ~150–200 MB and staying well below the reference limits shown in the tool. Several garbage collection (GC) events appear during the run; after each GC, the used memory either decreases slightly or stabilises instead of growing continuously. This pattern indicates that memory is being reclaimed correctly and that, for this scenario, there is no evidence of a progressive heap growth that would suggest memory leaks.
+
+
+<img width="1331" height="225" alt="image" src="https://github.com/user-attachments/assets/b0daf5d6-5fbf-49d9-83bd-aa6a89406c91" />
+
+
+#### 3. Frame Rendering Performance  
+The Flutter frames view reports the time spent per frame on the UI thread and on the raster (GPU) thread. A number of frames on the UI thread exceed the 16 ms budget required to maintain 60 FPS, with some frames approaching values close to 27 ms, while a significant portion remains well below the threshold. Raster times stay consistently lower than UI times. Overall, the app behaves responsively in this flow, but the presence of several “slow” frames implies that short periods of jank can appear when the UI performs heavier work, and that the main bottleneck is located on the UI thread.
+
+<img width="1321" height="213" alt="image" src="https://github.com/user-attachments/assets/bb6e613e-d573-4fdc-ad56-da3f7e4097ab" />
+
+
+#### 4. CPU Usage 
+The CPU flame chart confirms that most of the sampled time is spent inside Flutter’s standard rendering pipeline. Functions such as `_drawFrame`, `SchedulerBinding.handleDrawFrame`, `RendererBinding.drawFrame`, `BuildOwner.buildScope`, `Element.rebuild`, `StatefulElement.performRebuild`, and the various `RenderObject.paint` and `PaintingContext.paintChild` calls dominate the chart. Towards the end of the timeline, additional stacks related to gesture handling and scrolling are visible, matching the user interactions performed during profiling. No single custom function from the application logic appears as an isolated hotspot; CPU cost is mainly associated with widget rebuilds, layout and paint operations triggered by user input.
+
+<img width="1419" height="773" alt="image" src="https://github.com/user-attachments/assets/14f5e7ad-4c62-4c94-9ed8-72d9f1521dee" />
 
 ## 3. Features Implemented per Sprint
 ### 3.1 Flutter Features
