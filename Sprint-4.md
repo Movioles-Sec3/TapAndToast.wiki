@@ -401,5 +401,6 @@ This question falls under **Type 3** because it specifically measures the adopti
 - Strategy: Per\-type LRU with pre\-accounted size, TTL with lazy validation, trimming by LRU order.
 - Components: O\(1\) `sizeOf`, `evictExpired\(\)`, `trimToSize`, keys by filters and productId.
 
---- 7. Ethical Video
+---
+## 7. Ethical Video
 [Video](https://youtu.be/xooX19ju88E)
