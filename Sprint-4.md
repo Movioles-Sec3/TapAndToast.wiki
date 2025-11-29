@@ -295,6 +295,17 @@ Image fade-in animations were using a 500-millisecond duration that caused exten
 | Extended order information | Adds additional data fields to each order to improve clarity and traceability. |
 
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3dfc57c3-3b14-477b-8cd6-91a0849a6e28" width="200" />
+  <img src="https://github.com/user-attachments/assets/3aab1d33-9b46-4df6-beb8-b6673d31bb18" width="200" />
+  <img src="https://github.com/user-attachments/assets/3e7b60ab-1491-4e6a-81ef-a5db0afa18f9" width="200" />
+  <img src="https://github.com/user-attachments/assets/170abf84-d822-4228-8cf5-1df3a0045c53" width="200" />
+  <img src="https://github.com/user-attachments/assets/d3becead-23a8-485b-a60d-0455088d2690" width="200" />
+  <img src="https://github.com/user-attachments/assets/339ceb41-79a5-4c10-9699-89c360696ce2" width="200" />
+  <img src="https://github.com/user-attachments/assets/66688954-cb2d-45b9-9da4-ae038e031943" width="200" />
+</p>
+
+
 ### 3.2 Kotlin Features
 #### 3.2.1 Sprint 2 Features
 - Product Catalog Browsing  
