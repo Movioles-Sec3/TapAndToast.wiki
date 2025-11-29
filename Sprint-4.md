@@ -26,7 +26,6 @@ We used Android Studio Profiler to measure:
 - **CPU Usage:** 28%  
 - **sizeOf() calls:** 100 (JSON serialization por llamada)
 
----
 
 ### Operation: Cache Retrieval (100 queries)
 - **Total Time:** 124 ms  
@@ -34,16 +33,12 @@ We used Android Studio Profiler to measure:
 - **GC Events:** 1  
 - **CPU Usage:** 12%
 
----
 
 ### Overall Cache Stats
 - **Hit Rate:** 67%  
 - **Average Retrieval Time:** 1.24 ms  
 - **Average Insertion Time:** 8.47 ms  
 - **Memory Overhead:** High (por uso de JSON serialization)
-
-**Screenshot Evidence:**
-![Profiler Before Optimization](profiler_before.png)
 
 #### Identified Bottlenecks
 
@@ -76,8 +71,6 @@ The `trimCacheByAge()` method created sorted copies of the entire cache when mem
 - O(n log n) sorting operation on potentially large datasets
 - Creates intermediate data structures that increase GC pressure
 
----
-
 ### 2. Optimization Implementation
 
 #### Optimization #1: Pre-calculated Size in CacheEntry
@@ -100,8 +93,6 @@ The optimization moves the JSON serialization and size calculation from the `siz
 - Eliminate redundant serialization operations
 - Decrease GC pressure significantly
 
----
-
 #### Optimization #2: Lazy Eviction Strategy
 
 **Justification:**
@@ -123,8 +114,6 @@ The optimization removes the expensive `evictExpired()` method from regular exec
 - Eliminate unnecessary cache iterations
 - Allow Android's LRU implementation to handle memory efficiently
 
----
-
 #### Optimization #3: Optimized Memory Trimming
 
 **Justification:**
@@ -144,8 +133,6 @@ The optimization replaces manual sorting and removal logic with Android's built-
 - Reduce trim operation time by approximately 95%
 - Avoid additional memory allocation during low-memory conditions
 - Leverage Android's optimized LRU implementation
-
----
 
 ### 3. Performance Results - AFTER Optimization
 
