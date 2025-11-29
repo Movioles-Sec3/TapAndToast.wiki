@@ -458,3 +458,19 @@ Screens follow an offline-first approach: data is read from cache first and refr
 ---
 ## 7. Ethical Video
 [Video](https://youtu.be/xooX19ju88E)
+
+---
+## 8. TapAndToast APK
+
+You can download the latest testing build of the app from Firebase App Distribution:
+
+**[Download APK (Firebase App Distribution)](https://appdistribution.firebase.google.com/testerapps/1:713153654067:android:03e10747a85747a5bf6246/releases/34srgt0do6frg?utm_source=firebase-console)**
+
+---
+
+### ⚠️ Important Note
+
+To run the app from the APK, you must:
+
+- **Start the backend**, and  
+- **Update the API base URL in the Flutter project to your local backend IP** before building the APK.
