@@ -133,17 +133,9 @@ The optimization replaces manual sorting and removal logic with Android's built-
 - Reduce trim operation time by approximately 95%
 - Avoid additional memory allocation during low-memory conditions
 - Leverage Android's optimized LRU implementation
-
-### 3. Performance Results - AFTER Optimization
-
-#### Profiling Results - AFTER Optimization
-
-#### Profiling Results - BEFORE Optimization
-
 ---
 
 ## 3. Features Implemented per Sprint
-
 ### 3.1 Flutter Features
 #### 3.1.1 Sprint 2 Features
 #### 3.1.2 Sprint 3 Features
@@ -151,8 +143,40 @@ The optimization replaces manual sorting and removal logic with Android's built-
 
 ### 3.2 Kotlin Features
 #### 3.2.1 Sprint 2 Features
+- Product Catalog Browsing  
+  Concept: Browsing with category filters, availability toggle, and pull-to-refresh using MVVM and repository pattern.
+- Product Detail View  
+  Concept: Detailed product page with images, pricing, and info; image loading via Coil.
+- Shopping Cart Management  
+  Concept: Add/remove/update quantities, real-time price calculations, session persistence.
+- User Authentication  
+  Concept: Email/password login and registration using Firebase Auth with secure token handling.
+- Order History  
+  Concept: Chronological history with expandable details and status tracking.
+
 #### 3.2.2 Sprint 3 Features
+- Multi-Currency Support  
+  Concept: Automatic price conversion using live exchange rates with preference persistence.
+- Advanced Product Search  
+  Concept: Full-text search, multi-filter and sort options, search suggestions and history.
+- Product Recommendations  
+  Concept: Behavior-based suggestions using analytics and purchase history.
+- Offline Mode Foundation  
+  Concept: Local caching and basic offline browsing with connectivity monitoring.
+- Push Notifications  
+  Concept: FCM integration for order updates and promotions with deep links.
+
 #### 3.2.3 Sprint 4 Features
+- Enhanced Caching System (Requirement c)  
+  Concept: LRU caches per data type with TTL, size accounting, lazy eviction, and performance metrics.
+- Concurrent Data Loading (Requirement a)  
+  Concept: Kotlin Coroutines for parallel fetching and structured concurrency with proper dispatchers.
+- Local Database Integration (Requirement b)  
+  Concept: Room-based offline-first storage, DAOs, migrations, and reactive queries.
+- Eventual Connectivity Strategy (Requirement d)  
+  Concept: Offline queue, background sync with WorkManager, retry policies, and conflict resolution.
+- Real-time Analytics Dashboard  
+  Concept: Local event and performance tracking with periodic batch uploads.
 
 ---
 
