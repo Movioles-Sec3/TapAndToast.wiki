@@ -162,6 +162,32 @@ The CPU flame chart confirms that most of the sampled time is spent inside Flutt
 
 <img width="1419" height="773" alt="image" src="https://github.com/user-attachments/assets/14f5e7ad-4c62-4c94-9ed8-72d9f1521dee" />
 
+
+### Baseline App Profiling – Flutter (After) 
+
+#### 1. Profiling Setup  
+After applying the micro-optimisations on the native side, a new profiling session was recorded using Android Studio’s CPU Profiler, in **System Trace** and **Callstack Sample** modes. The trace spans several tens of seconds of real interaction with the application and captures CPU usage, frame activity and per-thread behaviour for the main process and its worker threads.
+
+#### 2. CPU Usage and Frame Activity 
+In the System Trace view, the global CPU usage timeline shows a moderate load with short, well-delimited peaks rather than long periods of saturation. The “All frames” row displays a dense and regular sequence of frame markers, without extended gaps that would indicate freezes or missed frames. This pattern suggests that, under the optimised implementation, the app is able to keep up with the display’s VSync and maintain a stable frame cadence during normal interaction.
+
+![WhatsApp Image 2025-11-29 at 03 35 29 (1)](https://github.com/user-attachments/assets/a119890e-056e-4ea7-a9b7-f6a9bac5a2db)
+
+
+#### 3. Thread Behaviour and Work Distribution  
+The Callstack Sample view reveals how CPU work is distributed across the different threads of the application. The **main thread** (`com.example...`) presents many short bursts of activity interleaved with idle periods, instead of long continuous stretches of CPU occupancy. This indicates that the main/UI thread is mainly coordinating input handling and UI updates, remaining responsive and free of heavy blocking tasks.
+
+
+
+Below the main thread, the **RenderThread** and the **raster/IO threads** show activity concentrated in small spikes associated with rendering and compositing operations. These spikes are frequent but brief, which is consistent with a rendering pipeline that redraws the UI efficiently without monopolising the CPU.
+
+Several **DartWorker** and background threads also exhibit significant, but fragmented, activity across the timeline. This distribution reflects that computational work and asynchronous tasks have been moved off the main thread and are now executed in parallel on worker threads. The presence of a dedicated **Connectivity** thread further confirms that network-related operations are handled away from the UI thread, reducing the risk of jank due to blocking I/O.
+![WhatsApp Image 2025-11-29 at 03 35 29](https://github.com/user-attachments/assets/b93a5d00-b5b9-45e3-a1e8-50ff45d6ade9)
+
+
+#### 4. Overall Assessment  
+The post-optimisation profile shows a healthier CPU usage pattern compared with a typical non-optimised baseline. CPU load is spread across multiple worker threads, rendering work is performed in short bursts on the RenderThread and raster threads, and the main thread remains mostly free of long-running operations. The regular frame markers in the System Trace and the absence of prolonged high-usage segments on the main thread suggest improved responsiveness and a reduced likelihood of noticeable stutters during user interaction. These results indicate that the micro-optimisations have been effective in offloading work from the UI thread and in making better use of concurrency on the Android side.
+
 ## 3. Features Implemented per Sprint
 ### 3.1 Flutter Features
 #### 3.1.1 Sprint 2 Features
