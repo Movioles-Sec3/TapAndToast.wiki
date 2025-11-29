@@ -19,9 +19,28 @@ We used Android Studio Profiler to measure:
 - GC (Garbage Collection) frequency
 - Method execution times
 
-Operation: Cache Insertion (100 productos) ├─ Total Time: 847ms ├─ Memory Allocated: 2.4 MB ├─ GC Events: 3 ├─ CPU Usage: 28% └─ sizeOf() calls: 100 (JSON serialization per call)
-Operation: Cache Retrieval (100 queries) ├─ Total Time: 124ms ├─ Memory Allocated: 340 KB ├─ GC Events: 1 └─ CPU Usage: 12%
-Overall Cache Stats: ├─ Hit Rate: 67% ├─ Average Retrieval Time: 1.24ms ├─ Average Insertion Time: 8.47ms └─ Memory Overhead: High (JSON serialization)
+### Operation: Cache Insertion (100 productos)
+- **Total Time:** 847 ms  
+- **Memory Allocated:** 2.4 MB  
+- **GC Events:** 3  
+- **CPU Usage:** 28%  
+- **sizeOf() calls:** 100 (JSON serialization por llamada)
+
+---
+
+### Operation: Cache Retrieval (100 queries)
+- **Total Time:** 124 ms  
+- **Memory Allocated:** 340 KB  
+- **GC Events:** 1  
+- **CPU Usage:** 12%
+
+---
+
+### Overall Cache Stats
+- **Hit Rate:** 67%  
+- **Average Retrieval Time:** 1.24 ms  
+- **Average Insertion Time:** 8.47 ms  
+- **Memory Overhead:** High (por uso de JSON serialization)
 
 **Screenshot Evidence:**
 ![Profiler Before Optimization](profiler_before.png)
