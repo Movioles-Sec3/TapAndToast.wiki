@@ -191,8 +191,66 @@ The post-optimisation profile shows a healthier CPU usage pattern compared with 
 ## 3. Features Implemented per Sprint
 ### 3.1 Flutter Features
 #### 3.1.1 Sprint 2 Features
+| **Feature** | **Description** |
+|--------------|----------------|
+| **Functionality that uses at least one sensor in the phone** | Vibration feedback when the order is ready. When the backend notifies that an order is ready for pickup, the app triggers vibration using the vibration package. This ensures tactile feedback even if the screen is off or the user is multitasking. |
+| **Functionality that answers a Type 2 question** | Analytics for waiting time (Ready → Pickup). Implemented a timestamp-based tracking system that records user pickup times. Data is then processed in the backend to calculate the median waiting time and displayed in the admin dashboard. |
+| **Functionality that is context-aware** | Adaptive screen brightness for QR pickup screen. The app automatically adjusts the screen brightness to 100% when showing the pickup QR code, ensuring optimal readability under any light condition. |
+| **Functionality considered a smart feature** | Recommended products for each user. Based on order history, the app recommends the most frequently purchased products by the same user. This helps personalize the experience and increase order frequency. |
+| **Functionality that allows user authentication** | Account creation, login, and logout. The Flutter app integrates with the backend authentication API. |
+| **Functionality that uses an external service** | Dynamic currency conversion. Integrated ExchangeRate API to show updated prices in different currencies (USD, EUR, COP). Rates are fetched and displayed dynamically on app load. |
+
+
+
 #### 3.1.2 Sprint 3 Features
+| **Feature** | **Description** |
+|--------------|----------------|
+| **Auto day/night theming** | Automatically switches between light and dark themes based on local time, with scheduled updates at 07:00 and 19:00. |
+| **Promotions carousel on Home** | Displays promotional banners with smooth loading and persistent offline image caching. |
+| **Categories navigation** | Presents categories and navigates to product listings by category. |
+| **Nearby venues section** | Shows a “Near Me” section with cached images for quick reloading. |
+| **Inline search bar (UI)** | Provides a Home search input for quick product discovery (UI placeholder). |
+| **Offline status banner** | Displays an inline banner when offline using connectivity monitoring. |
+| **Products by category (offline-first)** | Loads products per category, preferring cached data with graceful error handling and fallback. |
+| **Add to cart from listings** | Adds products to the cart directly from category lists with feedback. |
+| **Editable cart in Order Summary** | Lets users increase, decrease, or remove items before checkout. |
+| **Fast subtotal calculation** | Computes subtotal in a background isolate and caches results for snappy updates. |
+| **Order creation flow** | Submits orders and transitions to the pickup screen upon success. |
+| **Offline outbox for orders** | Queues orders when offline and auto-submits once connectivity is restored. |
+| **Orders list with resiliency** | Shows past orders with status; falls back to local cache/SQLite when offline. |
+| **Reorder from past order** | Re-adds items from a previous order into the cart in one tap. |
+| **QR-based pickup screen** | Renders a scannable QR code for order pickup with clear order details. |
+| **Live order status polling** | Periodically refreshes order status while online for timely updates. |
+| **SQLite persistence for orders** | Persists orders and items locally to allow offline browsing of history. |
+| **Catalog caching (Hive)** | Caches home, categories, and product pages with TTL to speed up browsing. |
+| **Tuned image caching** | Uses dedicated cache managers for banners and product images; increases Flutter image cache limits. |
+| **Centralized API client** | Standardizes GET/POST with JSON parsing and optional auth header injection. |
+| **Dependency injection (GetIt)** | Wires repositories, use cases, and strategy contexts for modularity. |
+| **Session token storage** | Stores and retrieves auth tokens in Hive with simple helpers. |
+| **Profile screen** | Displays user info (ID, email, balance) with clean UI cards. |
+| **Add funds flow** | Adds balance via a backend use case with success/error feedback. |
+| **Seat-delivery survey** | Collects and submits user interest and feedback for a potential feature. |
+| **Profile photo update** | Captures a new profile photo via front camera and keeps it in memory while the app runs. |
+| **Offline notice components** | Reusable OfflineNotice widget and contextual headers in lists. |
+| **Strategy-based caching** | LRU, memory, file, and hybrid caches selected by key prefix; unified CacheContext. |
+| **Strategy-based error handling** | Normalizes exceptions into user-friendly messages across views. |
+
+
 #### 3.1.3 Sprint 4 Features
+
+| **Feature** | **Description** |
+|-------------|-----------------|
+| Hybrid search (local + API) | Performs search locally first and then in the API with a slight delay to avoid overload. Stores the search history for fast reuse. |
+| Toggle out-of-stock products | Allows showing or hiding products without stock while keeping progress indicators visible. |
+| Recent search chips | Displays recent search terms as chips so users can relaunch them or delete them easily. |
+| Favorites panel | Provides a dedicated favorites section with actions to view, clear, or purchase items directly from the panel. |
+| Rich search results | Each result card includes photo, price, availability, detail access, and buttons for favorites and cart. |
+| Product search by name | Enables searching products using full or partial names. |
+| Price and category filtering | Allows filtering products by price ranges within each category. |
+| Smart category ordering | When opening a category, products the user orders most frequently appear first. |
+| Product order frequency | Shows how many times each product has been ordered historically. |
+| Extended order information | Adds additional data fields to each order to improve clarity and traceability. |
+
 
 ### 3.2 Kotlin Features
 #### 3.2.1 Sprint 2 Features
